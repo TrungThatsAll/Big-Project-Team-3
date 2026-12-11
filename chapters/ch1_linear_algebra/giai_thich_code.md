@@ -1,300 +1,423 @@
 # Giải thích mã nguồn – Chương 1: Ma trận và Định thức
 
-Tài liệu hỗ trợ tự học và vấn đáp, dựa trên `src/ch1.py` của bản V2. Đây là giải thích do AI hỗ trợ, không phải chứng nhận sinh viên đã tự hiểu mã (Gate 2). Mỗi hàm dưới đây có ví dụ nhỏ để tự tính trước khi chạy. Các Oracle thư viện chỉ dùng trong kiểm thử; không dùng thay cho thuật toán tự cài.
+Tài liệu trình bày cơ sở toán học, cách cài đặt và kết quả kiểm chứng các thuật toán trong `src/ch1.py` (Chapter 1, bản V2). Các phép toán được tự cài đặt bằng Python và NumPy cơ bản. Kết quả được đối chiếu với ví dụ tính tay và các Oracle độc lập trong thư mục `tests/`. Quá trình sử dụng AI và sửa lỗi được ghi trong `PROMPT_LOG.md`.
 
-## 1. Kiến trúc và quy ước
+## 1. Tổ chức mã nguồn và quy ước
 
-- `src/ch1.py`: 20 hàm công khai và một hàm hỗ trợ `_matrix`.
-- `tests/test_ch1.py`: kiểm thử ban đầu; `test_ch1_oracles.py`: kiểm thử độc lập theo từng API; `test_numerical.py`: regression, ổn định số học và bài tập.
-- `run_examples.py`: bảy nhóm ví dụ; `benchmark_ch1.py`: đo thời gian và điều kiện số học. `results/` lưu đầu ra thực nghiệm.
-- Chỉ số Python bắt đầu từ 0. Ma trận A có m hàng, n cột; A[i,j] là phần tử ở hàng i, cột j. Các số thực được chuyển sang float64. Chuyển vị liên hợp và Hermitian hỗ trợ complex128; các phép toán còn lại chỉ hỗ trợ số thực.
-- `tol` kiểm tra dạng là ngưỡng tuyệt đối; `tol` cho pivot là ngưỡng tương đối sau khi chia ma trận cho phần tử có trị tuyệt đối lớn nhất. Ngưỡng pivot mặc định 1e-12, riêng rank là 1e-10. Đây là quyết định số học, không phải phép chứng minh suy biến chính xác.
+| Thành phần | Chức năng |
+|---|---|
+| `src/ch1.py` | Cài đặt 20 hàm chính và hàm hỗ trợ `_matrix`. |
+| `tests/test_ch1.py` | Kiểm thử ban đầu. |
+| `tests/test_ch1_oracles.py` | Đối chiếu từng hàm với Oracle độc lập. |
+| `tests/test_numerical.py` | Kiểm tra dung sai, lỗi số học và các trường hợp hồi quy. |
+| `run_examples.py` | Chạy 7 nhóm bài tập minh họa. |
+| `benchmark_ch1.py` | So sánh thời gian tính định thức và khảo sát sai số nghịch đảo. |
+| `results/` | Lưu số liệu, biểu đồ và kết quả thực nghiệm. |
+
+Trong Python, chỉ số hàng và cột bắt đầu từ 0. Ma trận $A$ có $m$ hàng, $n$ cột được biểu diễn bằng mảng hai chiều có `shape = (m, n)`. Dữ liệu thực được chuyển sang `float64`; riêng chuyển vị liên hợp và kiểm tra Hermitian hỗ trợ `complex128` để không làm mất phần ảo.
+
+Các hàm nhận dạng ma trận sử dụng dung sai tuyệt đối mặc định $10^{-10}$. Với thuật toán khử Gauss, dung sai được xét trên ma trận đã chuẩn hóa theo phần tử có trị tuyệt đối lớn nhất. Ngưỡng mặc định là $10^{-12}$, riêng `rank_gauss` dùng $10^{-10}$.
 
 ### Hàm hỗ trợ `_matrix(A, complex_ok=False)`
-- `np.asarray(A)` nhận dạng dữ liệu; `ndim != 2` loại vector/scalar. `np.iscomplexobj` từ chối số phức nếu hàm không hỗ trợ. `np.array(..., copy=True)` tạo bản sao để phép đổi hàng, chia pivot không sửa dữ liệu gốc. `np.isfinite` kiểm tra NaN/Inf.
-- Đầu ra: ndarray (m,n), float64 hoặc complex128. Chi phí O(mn) thời gian và bộ nhớ. Ví dụ `[[1,2]]` hợp lệ, `[1,2]` bị từ chối; ma trận chứa NaN bị từ chối.
-- Tự giải thích: tại sao `copy=True` quan trọng? Vì thao tác in-place trên bản sao không làm biến đổi mảng mà người gọi sở hữu.
 
-## 2. Phép toán ma trận
+Hàm này chuẩn bị dữ liệu trước khi thực hiện các phép toán. `np.asarray` chuyển dữ liệu sang mảng; `ndim` kiểm tra đầu vào có hai chiều hay không. `np.iscomplexobj` giúp phát hiện số phức, còn `np.isfinite` loại dữ liệu chứa NaN hoặc vô cực.
 
-### 2.1 `transpose(A)` – Chuyển vị
-- **Công thức, I/O:** B[j,i]=A[i,j]; (m,n) → (n,m).
-- **Code:** `_matrix` kiểm tra; `m,n=a.shape`; `out=np.zeros((n,m))` cấp phát đúng chiều; vòng i duyệt hàng và j duyệt cột, gán `out[j,i]=a[i,j]`.
-- **Tính tay:** [[1,2,3],[4,5,6]] → [[1,4],[2,5],[3,6]]. Chuyển vị hai lần trở lại A.
-- **Oracle:** `A.T`; test 1×1, input 1D sai, ma trận ngẫu nhiên. O(mn), bộ nhớ O(mn).
-- **Vấn đáp:** Nếu A không vuông thì sao? Vẫn chuyển vị được; đổi kích thước, không cần det.
+Việc sử dụng `np.array(..., copy=True)` tạo một bản sao của ma trận. Nhờ đó, các thao tác đổi hàng và khử phần tử không làm thay đổi dữ liệu ban đầu. Ví dụ, `[[1, 2]]` là đầu vào hợp lệ, trong khi `[1, 2]` không phải ma trận hai chiều và sẽ gây `ValueError`.
 
-### 2.2 `conjugate_transpose(A)` – Chuyển vị liên hợp
-- **Công thức, I/O:** B[j,i]=conj(A[i,j]); (m,n) thực/phức → (n,m) phức.
-- **Code:** `_matrix(..., complex_ok=True)` giữ phần ảo; `np.result_type` chọn kiểu đủ chứa số phức; vòng lặp như transpose nhưng gán `np.conjugate(a[i,j])`.
-- **Tính tay:** [[1+2j,3]] → [[1-2j],[3]]. Không chỉ đổi vị trí mà còn đổi dấu phần ảo.
-- **Oracle:** `A.conj().T`; 1×1 phức, dữ liệu thực, input 1D không hợp lệ. O(mn).
-- **Vấn đáp:** Vì sao không ép mọi ma trận sang float64? Làm vậy mất phần ảo, khiến phép liên hợp/Hermitian sai.
+Chi phí kiểm tra và sao chép là $O(mn)$ về thời gian và bộ nhớ.
 
-### 2.3 `add(A,B)` – Cộng
-- **Công thức:** C[i,j]=A[i,j]+B[i,j]; hai input cùng (m,n), output (m,n).
-- **Code:** tạo hai bản sao; so `a.shape != b.shape` để chặn broadcasting; cấp phát out, duyệt từng phần tử và cộng.
-- **Tính tay:** [[1,2],[3,4]] + [[2,0],[1,2]] = [[3,2],[4,6]].
-- **Oracle:** `A+B` trên hai mảng cùng shape. Kiểm tra ma trận chữ nhật, 1×1, shape lệch phải ValueError. O(mn).
-- **Vấn đáp:** Tại sao không cho NumPy broadcasting? Cộng ma trận theo định nghĩa yêu cầu cùng số hàng và cột; broadcasting có thể tạo kết quả không đúng bài toán.
+## 2. Các phép toán ma trận
 
-### 2.4 `multiply(A,B)` – Nhân
-- **Công thức:** C[i,j]=Σ(k=0..n−1) A[i,k]B[k,j]. A(m,n), B(n,p), C(m,p).
-- **Code:** `n2,p=b.shape`; kiểm tra n=n2. Hai vòng ngoài chọn ô (i,j); `total=0.0` khởi tạo tổng riêng cho từng ô; vòng k cộng tích hàng i của A với cột j của B; gán kết quả khi hết k.
-- **Tính tay:** A=[[1,2],[3,4]], B=[[2,0],[1,2]] → C=[[4,4],[10,8]], C[0,0]=1×2+2×1=4.
-- **Oracle:** `A@B` trong tests; thử (3,2)×(2,3), ma trận zero, lệch chiều, random. O(mnp), output O(mp) ngoài bản sao input.
-- **Vấn đáp:** Tại sao không dùng `@`? Đề yêu cầu tự cài theo tổng tích. AB thường không bằng BA, thậm chí BA có thể không xác định.
+### 2.1. Chuyển vị – `transpose(A)`
 
-### 2.5 `matrix_power(A,k)` – Lũy thừa
-- **Công thức:** A⁰=I; Aᵏ với k nguyên không âm. Input vuông (n,n), output (n,n).
-- **Code:** loại ma trận không vuông và k âm/không nguyên/bool; `result=I`, `base=A`, `exp=k`; nếu exp lẻ nhân result với base; chia nguyên exp cho 2; bình phương base khi còn số mũ. Bất biến: result·base^exp=A^k trước mỗi vòng.
-- **Tính tay:** diag(2,−3)^4=diag(16,81). Khi k=0, vòng while không chạy, trả I.
-- **Oracle:** `np.linalg.matrix_power` trong tests; k=0, âm, random. O(n³ log(k+1)+n²), bộ nhớ O(n²).
-- **Vấn đáp:** Bình phương nhanh khác nhân k lần thế nào? Số lần nhân giảm còn O(log k) nhờ phân tích nhị phân; không tự hỗ trợ số mũ âm.
+Chuyển vị là phép đổi vị trí hàng và cột: $b_{ji}=a_{ij}$. Ma trận đầu vào có kích thước $m\times n$, đầu ra có kích thước $n\times m$.
 
-## 3. Nhận dạng ma trận
+Sau khi kiểm tra đầu vào, chương trình cấp phát `out` với kích thước `(n, m)`. Hai vòng lặp duyệt qua các phần tử của ma trận và thực hiện phép gán `out[j, i] = a[i, j]`.
 
-Tất cả trả về bool. Các hàm kiểm tra dạng có `tol=1e-10` và từ chối tol âm/không hữu hạn. Ma trận không vuông trả False cho tam giác, chéo, đối xứng, Hermitian. Dạng bậc thang cho phép ma trận chữ nhật.
-
-### 3.1 `is_square(A)`
-- **Định nghĩa/code:** m=n; `_matrix` kiểm tra dữ liệu và `return a.shape[0] == a.shape[1]`. Không yêu cầu det khác 0.
-- **Ví dụ:** [[1,2],[3,4]] → True; [[1,2,3]] → False.
-- **Oracle:** so hai chiều shape; 1×1, input 1D. So chiều O(1) nhưng tổng thời gian O(mn) do kiểm tra/sao chép.
-- **Vấn đáp:** Ma trận vuông có chắc khả nghịch? Không; ví dụ ma trận zero vuông suy biến.
-
-### 3.2 `is_upper_triangular(A,tol)`
-- **Định nghĩa/code:** a[i,j]≈0 nếu i>j; i chạy từ 1, j chạy `range(i)`. Gặp trị tuyệt đối >tol thì False; nếu duyệt hết thì True.
-- **Ví dụ:** [[1,2],[0,3]] → True; [[1,2],[4,3]] → False.
-- **Oracle:** so với `np.triu(A)` bằng dung sai tuyệt đối; zero, không vuông. O(n²) đối với ma trận vuông (O(mn) gồm kiểm tra dữ liệu).
-- **Vấn đáp:** Phần tử trên đường chéo có phải khác 0? Không. Chỉ yêu cầu bên dưới bằng 0.
-
-### 3.3 `is_lower_triangular(A,tol)`
-- **Định nghĩa/code:** a[i,j]≈0 nếu j>i; j chạy từ i+1 đến hết hàng; nếu vi phạm trả False.
-- **Ví dụ:** [[1,0],[4,3]] → True; [[1,2],[0,3]] → False.
-- **Oracle:** `np.tril(A)`; zero, không vuông. O(n²) với ma trận vuông, O(mn) gồm kiểm tra dữ liệu.
-- **Vấn đáp:** Vì sao vòng j bắt đầu i+1? Để chỉ kiểm tra phía trên đường chéo, không buộc đường chéo bằng 0.
-
-### 3.4 `is_diagonal(A,tol)`
-- **Định nghĩa/code:** mọi phần tử ngoài đường chéo bằng 0; dùng `is_upper_triangular(...) and is_lower_triangular(...)`, tận dụng hai hàm có sẵn.
-- **Ví dụ:** diag(2,0,−1) → True; [[1,0],[2,3]] → False.
-- **Oracle:** so với `np.diag(np.diag(A))`; 1×1, chữ nhật. O(n²) với ma trận vuông, O(mn) gồm kiểm tra dữ liệu.
-- **Vấn đáp:** Ma trận chéo có thể suy biến không? Có nếu một phần tử đường chéo bằng 0. Ma trận đơn vị là trường hợp đường chéo toàn 1.
-
-### 3.5 `is_symmetric(A,tol)`
-- **Định nghĩa/code:** A=Aᵀ; kiểm tra từng cặp `abs(a[i,j]-a[j,i]) > tol`; nếu có vi phạm trả False. Hàm dùng số thực.
-- **Ví dụ:** [[2,1],[1,3]] → True; [[2,1],[0,3]] → False.
-- **Oracle:** `np.allclose(A,A.T,atol=tol,rtol=0)`; 1×1, chữ nhật, random AᵀA. O(n²) với ma trận vuông, O(mn) gồm kiểm tra dữ liệu.
-- **Vấn đáp:** Có thể chỉ duyệt nửa trên? Có, vì cặp (i,j) và (j,i) đối xứng nhau; code hiện tại kiểm tra cả hai cho dễ hiểu.
-
-### 3.6 `is_hermitian(A,tol)`
-- **Định nghĩa/code:** A=Aᴴ; `complex_ok=True`, so a[i,j] với `np.conjugate(a[j,i])`. Đường chéo phải là số thực trong dung sai.
-- **Ví dụ:** [[2,1+2j],[1−2j,3]] → True; [[1j]] → False.
-- **Oracle:** `np.allclose(A,A.conj().T,atol=tol,rtol=0)`; đường chéo ảo, chữ nhật, random. O(n²) với ma trận vuông, O(mn) gồm kiểm tra dữ liệu.
-- **Vấn đáp:** Với số thực, Hermitian và đối xứng có khác không? Không, vì liên hợp số thực không đổi.
-
-### 3.7 `is_row_echelon(A,tol)` – Bậc thang
-- **Định nghĩa:** hàng zero ở cuối; vị trí phần tử khác 0 đầu tiên (pivot) của hàng dưới nằm bên phải pivot hàng trên; dưới pivot phải zero.
-- **Code:** `prev=-1` lưu cột pivot trước; `zero_seen` đánh dấu đã gặp hàng zero. Tạo danh sách `nz` gồm cột có trị tuyệt đối >tol. Hàng có nz rỗng thì ghi nhận zero; nếu hàng khác zero xuất hiện sau hàng zero hoặc `nz[0]<=prev` thì False; cập nhật prev và kiểm tra phần tử dưới pivot.
-- **Ví dụ:** [[1,2,3],[0,1,4],[0,0,0]] → True; [[0,0],[0,1]] → False.
-- **Oracle:** xác định cột khác zero đầu tiên của từng hàng độc lập, kiểm tra chỉ số tăng và zero ở cuối. O(mn) (số pivot kiểm tra thêm không vượt min(m,n)); bộ nhớ tạm O(n) ngoài bản sao.
-- **Vấn đáp:** Bậc thang khác bậc thang rút gọn? Bậc thang không bắt pivot bằng 1 và không bắt phía trên pivot bằng 0; RREF có hai yêu cầu đó.
-
-## 4. Định thức và hạng
-
-### 4.1 `determinant_laplace(A)`
-- **Công thức:** det(A)=Σ_j(−1)^j a[0,j] det(M₀ⱼ), M₀ⱼ bỏ hàng đầu và cột j. Input vuông, output float.
-- **Code:** n=0 trả 1 theo quy ước định thức rỗng; n=1 trả phần tử duy nhất; n=2 trả ad−bc. Với n lớn, `np.delete` tạo minor và gọi chính hàm đệ quy; `total` cộng có dấu luân phiên. Không dùng solver.
-- **Tính tay:** [[2,1],[1,2]] → 4−1=3. Ma trận 3×3 [[1,2,−1],[1,2,1],[2,3,0]] có det=−3+4+1=2.
-- **Oracle:** `np.linalg.det`; ma trận suy biến, 1×1, đổi hàng, random. O(n!) do T(n)=nT(n−1)+O(n³); chi phí lưu các minor trên một nhánh có thể O(n³).
-- **Vấn đáp:** Vì sao không dùng Laplace cho n lớn? Số nhánh đệ quy tăng theo giai thừa, trong khi khử Gauss O(n³).
-
-### 4.2 `determinant_gauss(A,tol=1e-12)`
-- **Công thức:** det(A)=sⁿ det(A/s), s=max|aᵢⱼ|. Sau khử Gauss, det(A/s)=(-1)^q × tích pivot, q là số lần đổi hàng.
-- **Code:** kiểm tra vuông và tol; n=0 trả 1, s=0 trả 0. Chia a cho s. Mỗi cột chọn `pivot_row=max(..., key=abs(...))`; pivot ≤tol thì trả 0 theo quy ước số học. Đổi hàng thì nhân `det` với −1, nhân tiếp với pivot. Với mỗi hàng r phía dưới, tính `factor=a[r,col]/pivot`, trừ factor lần hàng pivot trên các cột bên phải, đặt cột pivot về 0. Cuối cùng nhân lại sⁿ; tích pivot dùng `np.longdouble` trước khi chuyển float.
-- **Tính tay:** [[0,1],[2,3]] đổi hàng thành [[2,3],[0,1]], det=−2×1=−2. Với s=1e−14 và A=s[[2,1],[1,2]], det=3e−28 chứ không phải 0.
-- **Oracle:** `np.linalg.det`, công thức scale, det(AB)=det(A)det(B). Test hồi quy det nhỏ dùng atol=0. O(n³), bộ nhớ O(n²).
-- **Vấn đáp:** Vì sao đổi hàng đổi dấu? Định thức là hàm luân phiên theo hàng. Pivot lớn giúp hạn chế chia cho số nhỏ. Nếu ma trận rất gần suy biến, tol có thể trả 0 dù det toán học khác 0.
-
-### 4.3 `rank_gauss(A,tol=1e-10)`
-- **Công thức:** rank bằng số pivot khác 0 của dạng bậc thang; input (m,n), output int.
-- **Code:** `pivot_row` chỉ hàng pivot kế tiếp, `rank` đếm pivot. Ma trận rỗng/zero trả 0; chuẩn hóa scale. Duyệt cột, tìm hàng best từ pivot_row đến cuối. Nếu pivot nhỏ, `continue` bỏ qua cột (không tăng rank); nếu hợp lệ, đổi hàng, khử bên dưới, tăng rank và pivot_row. Dừng khi hết hàng.
-- **Ví dụ:** [[1,2,1],[2,4,0],[3,6,1]] → khử hàng 2 và 3 cùng thành [0,0,−2], nên rank=2.
-- **Oracle:** `np.linalg.matrix_rank` trên ca điều kiện hợp lý, rank(sA)=rank(A) cho s≠0. Test zero, suy biến, chữ nhật. O(mn min(m,n)), bộ nhớ O(mn).
-- **Vấn đáp:** Vì sao không trả rank=0 khi gặp cột zero? Cột tiếp theo vẫn có pivot. Hạng số học gần ngưỡng có thể khác Oracle SVD do tiêu chí dung sai khác.
-
-## 5. Nghịch đảo và giải hệ
-
-### 5.1 `inverse_gauss_jordan(A,tol=1e-12)`
-- **Công thức:** [B|I] → [I|B⁻¹] với B=A/s, suy ra A⁻¹=B⁻¹/s. Input (n,n), output (n,n).
-- **Code:** kiểm tra vuông, tol; n=0 trả ma trận rỗng; s=0 báo lỗi. `np.concatenate` ghép B và I theo cột. Mỗi cột chọn hàng best, pivot ≤tol thì ValueError; đổi cả hàng của ma trận ghép; chia hàng pivot cho pivot để đưa về 1; duyệt mọi r khác col, trừ factor lần hàng pivot để đưa cả trên và dưới về 0. Lấy n cột bên phải rồi chia s.
-- **Tính tay:** A=[[2,1],[1,1]], [A|I] → [[1,0,1,−1],[0,1,−1,2]], nên A⁻¹=[[1,−1],[−1,2]]. Kiểm tra nhân A với nghịch đảo được I.
-- **Oracle:** `np.linalg.inv` và A·A⁻¹≈I; 1×1, cần đổi hàng, suy biến, scale. O(n³), O(n²) bộ nhớ.
-- **Vấn đáp:** Tại sao phải đổi cả hai nửa? Mỗi phép biến đổi hàng là nhân trái bởi cùng ma trận sơ cấp; vế phải phải trải qua đúng chuỗi biến đổi đó.
-
-### 5.2 `cofactor_matrix(A)`
-- **Công thức:** C[i,j]=(−1)^(i+j) det(Mᵢⱼ). Input/output (n,n).
-- **Code:** cấp phát cof; 1×1 trả [[1]] do det minor rỗng=1. Vòng i,j xóa hàng i và cột j, gọi Laplace, nhân dấu tương ứng và ghi cof.
-- **Tính tay:** A=[[1,2],[3,4]] → C=[[4,−3],[−2,1]]. `C.T` mới là adj(A), không nhầm hai ma trận này.
-- **Oracle:** dùng định thức thư viện trên các minor độc lập, công thức tay; 1×1 và input chữ nhật. Chi phí O(n²(n−1)!) cho n≥2, tương đương O(n·n!), bộ nhớ chịu chi phí đệ quy Laplace.
-- **Vấn đáp:** Tại sao dấu xen kẽ? Phụ đại số có hệ số (−1)^(i+j), tạo bảng dấu +−+/−+−.
-
-### 5.3 `inverse_adjugate(A,tol=1e-12)`
-- **Công thức:** A⁻¹=adj(A)/det(A), áp dụng trên B=A/s rồi chia s.
-- **Code:** kiểm tra shape, tol, s; gọi `rank_gauss(b,tol)` để từ chối hạng số học thấp hơn n; tính det bằng Laplace. Nếu det tính được bằng 0 thì ValueError. Gọi `cofactor_matrix(b)` và `transpose(...)`, chia cho det và scale. Không so trị tuyệt đối det trực tiếp với tol.
-- **Tính tay:** A=[[1,2],[3,4]], det=−2, adj=[[4,−2],[−3,1]], nghịch đảo [[−2,1],[1.5,−0.5]]. Với A=1e−7 I₂, nghịch đảo=1e7 I₂; det=1e−14 nhưng vẫn khả nghịch.
-- **Oracle:** `np.linalg.inv` và A·A⁻¹≈I, test 1×1, suy biến, scale. O(n²(n−1)!+n³), nên dùng minh họa ma trận nhỏ.
-- **Vấn đáp:** Lỗi bản cũ ở đâu? Ngưỡng `abs(det)<tol` phụ thuộc đơn vị và kích thước: det(sA)=sⁿ det(A). Bản mới dùng pivot tương đối và tính trên ma trận chuẩn hóa; vẫn có thể gặp triệt tiêu số học với det rất gần 0.
-
-### 5.4 `solve_linear_system(A,b,tol=1e-12)`
-- **Công thức:** Ax=b; áp dụng Gauss–Jordan cho [A/s|b/s]. A(n,n), b(n,) hoặc (n,1), trả nghiệm cùng shape b.
-- **Code:** kiểm tra b thực/hữu hạn, chuyển b vector sang cột và ghi `was_vector`. Kiểm tra shape. Chuẩn hóa cả A và b cùng scale để không đổi hệ. Chọn pivot, đổi hàng, chia pivot, khử mọi hàng còn lại tương tự inverse. Lấy phần vế phải; nếu input là vector thì trả cột dưới dạng 1D.
-- **Tính tay:** 2x+y=5, x+y=3 ⇒ x=2,y=1. Nếu b=[5,3] thì output [2,1].
-- **Oracle:** `np.linalg.solve`; nghiệm tính tay, cần đổi hàng, suy biến, input lệch shape, hệ co giãn. O(n³), bộ nhớ O(n²).
-- **Vấn đáp:** Hàm có phân biệt hệ vô nghiệm và vô số nghiệm? Không; API này chỉ giải hệ vuông có nghiệm duy nhất, hai trường hợp còn lại cùng bị ValueError. Bài tự đặt dùng tham số ma trận 4×4, nên không yêu cầu phân loại đầy đủ hệ tổng quát.
-
-## 6. Ứng dụng ML
-
-### 6.1 `linear_regression_normal_equation(x,y)`
-- **Bài toán:** tối thiểu hóa tổng (yᵢ−w₀−w₁xᵢ)². Từ điều kiện đạo hàm bằng 0, (XᵀX)w=Xᵀy, X gồm cột 1 và cột x. Input vector 1D cùng n≥2; output w(2,), y_hat(n,), mse float.
-- **Code:** từ chối input phức/NaN/Inf và shape sai; cấp phát X(n,2), điền cột 0 bằng 1, cột 1 bằng x. Gọi `transpose`, `multiply` tự cài để có Xt, XtX, Xty. Gọi `solve_linear_system` để lấy w; vòng i tính dự đoán; `np.sum((yv-y_hat)**2)/n` tính MSE. Không dùng `lstsq` trong source.
-- **Tính tay:** x=[0,1,2,3], y=[1,3,4,6]. XᵀX=[[4,6],[6,14]], Xᵀy=[14,29]. det=56−36=20. w₀=(14×14−6×29)/20=1.1; w₁=(4×29−6×14)/20=1.6. Dự đoán [1.1,2.7,4.3,5.9]. MSE=(0.01+0.09+0.09+0.01)/4=0.05.
-- **Oracle:** `np.linalg.lstsq` trên X trong tests, công thức tay; x hằng bị từ chối vì X không đủ hạng, n=2, input sai, dữ liệu ngẫu nhiên. O(n) thời gian/bộ nhớ cho mô hình đúng hai tham số; với nhiều đặc trưng chi phí khác.
-- **Vấn đáp:** Vì sao phương trình chuẩn kém ổn định khi X gần phụ thuộc? κ₂(XᵀX)=κ₂(X)² khi X đủ hạng cột. QR/SVD thích hợp hơn trong thực tế, nhưng ở bài này mục đích là tái sử dụng Gauss–Jordan. MSE ở đây là lỗi huấn luyện, không phải hiệu năng dự báo ngoài mẫu.
-
-## 7. Đọc kiểm thử và tái hiện lỗi
-
-- `test_independent_oracle` nhận tên hàm, đối số và kết quả độc lập. Nếu kết quả mong đợi là ValueError thì dùng `pytest.raises`; nếu bool thì so giá trị, nếu ndarray/float thì `assert_allclose`; hồi quy kiểm tra từng thành phần. So snapshot mảng trước/sau để phát hiện mutation.
-- Hai ca chuẩn, hai ca biên, một ca random cho mỗi API công khai: 100 ca. Cùng 8 ca sai shape bổ sung, 11 ca gốc, 41 ca số học/bài tập cho tổng 160 ca trong bản kiểm thử hiện có. Seed cố định giúp tái lập; không phải mọi đầu vào đã được bao phủ.
-- Lỗi thật trước sửa: A=s[[2,1],[1,2]], s=1e−14, Oracle det=3e−28 nhưng bản cũ trả 0. `atol=1e-8` có thể vô tình cho 0 pass, vì vậy dùng atol=0 và rtol=1e−6 trong regression định thức nhỏ. Bản mới chuẩn hóa scale trước chọn pivot. Xem log trong `results/` và `TEST_RESULT.md`.
-- Đọc `benchmark_ch1.py` để phân biệt phép đo thời gian và phép đối chiếu Oracle. Benchmark là thí nghiệm, không phải kiểm chứng đúng cho mọi n. Đồ thị log phù hợp khi thời gian khác nhiều bậc độ lớn.
-
-## 8. Kiểm tra đọc hiểu Gate 2 – lời giải tham khảo
-
-Phần này trình bày lời giải và kết quả đối chiếu mã nguồn Chapter 1 do ChatGPT (GPT-6.2) hỗ trợ soạn ngày 12/12/2026. Các ví dụ đã được chạy lại trực tiếp trên bản Final V2. Đây là tài liệu để sinh viên đọc, kiểm tra và tự giải thích; không phải xác nhận sinh viên đã vượt qua Gate 2.
-
-### 8.1. Tính tay tích ma trận và giải thích ba vòng lặp
-
-Cho hai ma trận:
+Ví dụ:
 
 ```text
-A = [[1, 2, 3],       B = [[ 7,  8],
-     [4, 5, 6]]            [ 9, 10],
-                           [11, 12]]
+A = [[1, 2, 3],     Aᵀ = [[1, 4],
+     [4, 5, 6]]           [2, 5],
+                          [3, 6]]
 ```
 
-A có kích thước 2×3, B có kích thước 3×2 nên tích AB có kích thước 2×2. Theo công thức C[i,j] = Σ A[i,k]B[k,j]:
+Kết quả được đối chiếu với `A.T` và tính chất chuyển vị hai lần thu được ma trận ban đầu. Thuật toán có độ phức tạp $O(mn)$, áp dụng được cho cả ma trận chữ nhật.
 
-- C[0,0] = 1×7 + 2×9 + 3×11 = 58.
-- C[0,1] = 1×8 + 2×10 + 3×12 = 64.
-- C[1,0] = 4×7 + 5×9 + 6×11 = 139.
-- C[1,1] = 4×8 + 5×10 + 6×12 = 154.
+### 2.2. Chuyển vị liên hợp – `conjugate_transpose(A)`
 
-Kết quả: `[[58, 64], [139, 154]]`.
+Đối với ma trận phức, chuyển vị liên hợp vừa đổi hàng thành cột vừa lấy liên hợp của từng phần tử:
 
-Trong hàm `multiply(A, B)`, vòng lặp `i` chọn hàng của A, vòng lặp `j` chọn cột của B, vòng lặp `k` cộng từng tích giữa hàng i và cột j. Biến `total` được đặt lại bằng 0 trước khi tính mỗi phần tử. Nếu số cột A khác số hàng B, hàm báo `ValueError`. Độ phức tạp O(mnp) với A(m,n), B(n,p). Hàm tự cài không sử dụng `@`, `np.dot` hay `np.matmul`.
+$$b_{ji}=\overline{a_{ij}}.$$
 
-Đối chiếu: kết quả chạy `ch1.multiply(A, B)` khớp hoàn toàn với tính tay ở trên.
+Cách duyệt phần tử tương tự `transpose`, nhưng giá trị gán vào `out[j, i]` là `np.conjugate(a[i, j])`. Hàm sử dụng `complex_ok=True` và chọn kiểu dữ liệu đủ chứa số phức.
 
-### 8.2. Ma trận cần đổi hàng, dấu định thức và nghịch đảo Gauss–Jordan
+Ví dụ, `[[1+2j, 3]]` có chuyển vị liên hợp là `[[1-2j], [3]]`. Oracle là `A.conj().T`. Độ phức tạp $O(mn)$.
 
-Chọn `A = [[0, 1], [2, 3]]`. Pivot đầu bằng 0, cần đổi hai hàng để chọn pivot khác 0.
+### 2.3. Cộng ma trận – `add(A, B)`
 
-Tính tay det(A) = 0×3 − 1×2 = −2. Sau đổi hàng, ma trận trở thành `[[2, 3], [0, 1]]`, định thức bằng 2. Do đổi hàng một lần làm đổi dấu, định thức ban đầu bằng −2.
+Hai ma trận chỉ cộng được khi có cùng kích thước. Công thức là $c_{ij}=a_{ij}+b_{ij}$.
 
-Gauss–Jordan trên ma trận mở rộng (viết trên A gốc để minh họa):
+Chương trình kiểm tra `a.shape != b.shape` trước khi cấp phát ma trận kết quả. Hai vòng lặp cộng các phần tử tương ứng. Kiểm tra kích thước giúp tránh trường hợp NumPy tự broadcasting khi hai mảng có chiều không phù hợp với phép cộng ma trận.
 
 ```text
-[0  1 | 1  0]    R1 ↔ R2    [2  3 | 0  1]
-[2  3 | 0  1]      →        [0  1 | 1  0]
+[[1, 2], [3, 4]] + [[2, 0], [1, 2]] = [[3, 2], [4, 6]]
+```
 
-R1 ← R1/2:                  [1  1.5 | 0  0.5]
+Oracle sử dụng phép cộng mảng `A + B` trên dữ liệu cùng kích thước. Hàm báo `ValueError` nếu kích thước không khớp. Độ phức tạp $O(mn)$.
+
+### 2.4. Nhân ma trận – `multiply(A, B)`
+
+Cho $A\in\mathbb{R}^{m\times n}$ và $B\in\mathbb{R}^{n\times p}$, tích $C=AB$ có kích thước $m\times p$:
+
+$$c_{ij}=\sum_{k=0}^{n-1}a_{ik}b_{kj}.$$
+
+Đoạn lệnh chính:
+
+```python
+for i in range(m):
+    for j in range(p):
+        total = 0.0
+        for k in range(n):
+            total += a[i, k] * b[k, j]
+        out[i, j] = total
+```
+
+Vòng `i` chọn hàng của A, vòng `j` chọn cột của B, còn vòng `k` tính tổng các tích tương ứng. `total` phải được đặt lại bằng 0 khi bắt đầu tính mỗi ô. Trước khi thực hiện, hàm kiểm tra số cột của A bằng số hàng của B.
+
+Ví dụ, với `A = [[1, 2], [3, 4]]` và `B = [[2, 0], [1, 2]]`, tích thu được là `[[4, 4], [10, 8]]`. Phần tử đầu tiên bằng $1\times2+2\times1=4$.
+
+Độ phức tạp $O(mnp)$. Phép nhân không dùng `@`, `np.dot` hoặc `np.matmul` trong mã nguồn tự cài. Toán tử `@` chỉ được dùng làm Oracle trong kiểm thử.
+
+### 2.5. Lũy thừa ma trận – `matrix_power(A, k)`
+
+Hàm tính $A^k$ với A vuông và k là số nguyên không âm. Khi $k=0$, kết quả là ma trận đơn vị $I$.
+
+Thay vì nhân liên tiếp k lần, chương trình sử dụng bình phương nhanh. `result` bắt đầu bằng I, `base` là bản sao của A và `exp` lưu số mũ còn lại. Nếu `exp` lẻ, nhân `result` với `base`. Sau đó chia nguyên `exp` cho 2 và bình phương `base` nếu vẫn còn số mũ. Các phép nhân đều gọi lại `multiply` đã cài đặt.
+
+Ví dụ: $A=\operatorname{diag}(2,-3)$ thì $A^4=\operatorname{diag}(16,81)$.
+
+Oracle là `np.linalg.matrix_power`. Hàm từ chối ma trận không vuông, số mũ âm, số không nguyên và kiểu `bool`. Độ phức tạp $O(n^3\log(k+1)+n^2)$; bộ nhớ $O(n^2)$.
+
+## 3. Nhận dạng các dạng ma trận
+
+Các hàm trong phần này trả về `True` hoặc `False`. Với ma trận tam giác, chéo, đối xứng và Hermitian, đầu vào phải vuông để thỏa định nghĩa. Dạng bậc thang có thể là ma trận chữ nhật. Các hàm có tham số `tol` đều kiểm tra dung sai hữu hạn và không âm.
+
+### 3.1. Ma trận vuông – `is_square(A)`
+
+Ma trận vuông có số hàng bằng số cột. Hàm so sánh `a.shape[0] == a.shape[1]` sau khi kiểm tra dữ liệu.
+
+Ví dụ `[[1, 2], [3, 4]]` trả về `True`, còn `[[1, 2, 3]]` trả về `False`. Oracle là phép so sánh hai chiều của `shape`. Phép so sánh tốn $O(1)$, nhưng toàn bộ hàm tốn $O(mn)$ do kiểm tra và sao chép dữ liệu.
+
+### 3.2. Ma trận tam giác trên – `is_upper_triangular(A, tol)`
+
+Ma trận tam giác trên có các phần tử phía dưới đường chéo chính bằng 0. Vòng lặp chỉ kiểm tra vị trí $i>j$ bằng điều kiện `abs(a[i, j]) > tol`. Nếu gặp phần tử vi phạm, hàm trả về `False` ngay.
+
+Ví dụ `[[1, 2], [0, 3]]` là ma trận tam giác trên. Oracle so với `np.triu(A)` bằng dung sai tuyệt đối. Độ phức tạp $O(n^2)$ với ma trận vuông.
+
+### 3.3. Ma trận tam giác dưới – `is_lower_triangular(A, tol)`
+
+Tương tự ma trận tam giác trên, nhưng phần cần kiểm tra là các phần tử phía trên đường chéo, tức $j>i$. Vòng lặp cột bắt đầu tại `i + 1`, nhờ đó không kiểm tra nhầm các phần tử trên đường chéo.
+
+Ví dụ `[[1, 0], [4, 3]]` trả về `True`. Oracle sử dụng `np.tril(A)`. Độ phức tạp $O(n^2)$ với ma trận vuông.
+
+### 3.4. Ma trận chéo – `is_diagonal(A, tol)`
+
+Ma trận chéo vừa là ma trận tam giác trên vừa là ma trận tam giác dưới. Hàm tận dụng hai hàm đã xây dựng:
+
+```python
+return is_upper_triangular(A, tol) and is_lower_triangular(A, tol)
+```
+
+Ví dụ, `diag(2, 0, -1)` là ma trận chéo dù có một phần tử đường chéo bằng 0. Ma trận đơn vị là trường hợp đặc biệt có mọi phần tử đường chéo bằng 1. Oracle so sánh với `np.diag(np.diag(A))`. Độ phức tạp $O(n^2)$ với ma trận vuông.
+
+### 3.5. Ma trận đối xứng – `is_symmetric(A, tol)`
+
+Ma trận thực đối xứng thỏa $A=A^T$. Chương trình so sánh từng cặp phần tử `a[i, j]` và `a[j, i]`. Nếu chênh lệch tuyệt đối vượt `tol`, kết quả là `False`.
+
+Ví dụ `[[2, 1], [1, 3]]` đối xứng, còn `[[2, 1], [0, 3]]` không đối xứng. Oracle là `np.allclose(A, A.T, atol=tol, rtol=0)`. Độ phức tạp $O(n^2)$ với ma trận vuông.
+
+### 3.6. Ma trận Hermitian – `is_hermitian(A, tol)`
+
+Ma trận Hermitian thỏa $A=A^H$, trong đó H là chuyển vị liên hợp. Khi kiểm tra, hàm so sánh `a[i, j]` với `np.conjugate(a[j, i])` thay vì chỉ đổi vị trí.
+
+Ví dụ `[[2, 1+2j], [1-2j, 3]]` là Hermitian. Ma trận `[[1j]]` không thỏa vì phần tử đường chéo không phải số thực. Đối với ma trận thực, Hermitian tương đương đối xứng.
+
+Oracle là `np.allclose(A, A.conj().T, atol=tol, rtol=0)`. Độ phức tạp $O(n^2)$ với ma trận vuông.
+
+### 3.7. Ma trận bậc thang – `is_row_echelon(A, tol)`
+
+Ma trận bậc thang có các hàng bằng 0 ở cuối, vị trí pivot của mỗi hàng khác 0 nằm bên phải pivot hàng trước và các phần tử dưới pivot bằng 0.
+
+`prev` lưu vị trí pivot trước đó, `zero_seen` ghi nhận đã gặp hàng bằng 0. Danh sách `nz` chứa các cột có phần tử lớn hơn dung sai về trị tuyệt đối. Nếu một hàng khác 0 xuất hiện sau hàng 0, hoặc pivot không dịch sang phải, hàm trả về `False`. Hàm cũng kiểm tra phần tử phía dưới pivot.
+
+Ví dụ `[[1, 2, 3], [0, 1, 4], [0, 0, 0]]` là ma trận bậc thang. Dạng này không bắt buộc pivot bằng 1 như dạng bậc thang rút gọn. Oracle kiểm tra độc lập vị trí phần tử khác 0 đầu tiên trên từng hàng và vị trí các hàng zero. Độ phức tạp $O(mn)$.
+
+## 4. Định thức và hạng ma trận
+
+### 4.1. Định thức Laplace – `determinant_laplace(A)`
+
+Khai triển theo hàng đầu tiên:
+
+$$\det(A)=\sum_{j=0}^{n-1}(-1)^j a_{0j}\det(M_{0j}),$$
+
+trong đó $M_{0j}$ là ma trận con thu được khi bỏ hàng 0 và cột j.
+
+Thuật toán sử dụng đệ quy. Với ma trận rỗng, định thức quy ước bằng 1; với ma trận $1\times1$, định thức bằng phần tử duy nhất; với ma trận $2\times2$, sử dụng công thức $ad-bc$. Khi kích thước lớn hơn, `np.delete` tạo từng ma trận con, sau đó cộng các định thức con với dấu luân phiên.
+
+Ví dụ theo đề bài:
+
+```text
+A = [[1, 2, -1],
+     [1, 2,  1],
+     [2, 3,  0]]
+```
+
+Khai triển hàng đầu tiên cho kết quả $\det(A)=-3+4+1=2$.
+
+Oracle là `np.linalg.det`. Do mỗi lần khai triển tạo thêm nhiều lời gọi đệ quy, độ phức tạp là $O(n!)$; bộ nhớ lưu các ma trận con trên một nhánh có thể đến $O(n^3)$. Phương pháp này phù hợp để minh họa công thức trên các ma trận nhỏ.
+
+### 4.2. Định thức bằng khử Gauss – `determinant_gauss(A, tol)`
+
+Khử Gauss đưa ma trận về dạng tam giác trên. Định thức bằng tích các phần tử trên đường chéo, có tính đến dấu khi đổi hàng.
+
+Để giảm ảnh hưởng của thang đo, đặt $s=\max|a_{ij}|$ và $B=A/s$ với $s>0$. Khi đó:
+
+$$\det(A)=s^n(-1)^q\prod_{i=0}^{n-1}u_{ii},$$
+
+trong đó q là số lần đổi hàng và U là ma trận tam giác thu được từ B.
+
+Chương trình tìm pivot có trị tuyệt đối lớn nhất trong phần cột chưa khử. Nếu cần đổi hàng, biến tích định thức đổi dấu. Sau đó, với mỗi hàng phía dưới, tính `factor = a[r, col] / pivot` và trừ bội tương ứng của hàng pivot. Tích pivot được lưu bằng `np.longdouble`, cuối cùng nhân lại $s^n$ rồi chuyển sang `float`.
+
+Ví dụ `[[0, 1], [2, 3]]` cần đổi hàng một lần. Ma trận tam giác mới có tích đường chéo bằng 2, nên định thức ban đầu là −2. Nếu pivot không vượt dung sai, hàm trả 0 theo quy ước số học.
+
+Oracle sử dụng `np.linalg.det` và tính chất $\det(AB)=\det(A)\det(B)$. Thuật toán có độ phức tạp $O(n^3)$, bộ nhớ $O(n^2)$.
+
+### 4.3. Hạng ma trận – `rank_gauss(A, tol)`
+
+Hạng ma trận bằng số pivot khác 0 sau khi đưa ma trận về dạng bậc thang. Khác với tính định thức, hàm này áp dụng được cho cả ma trận chữ nhật.
+
+Biến `pivot_row` cho biết hàng tiếp theo dùng làm pivot, còn `rank` đếm số pivot hợp lệ. Sau khi chuẩn hóa ma trận, thuật toán duyệt từng cột. Nếu cột hiện tại không có pivot đủ lớn, chương trình bỏ qua cột đó. Nếu tìm được pivot, chương trình đổi hàng, khử phần phía dưới và tăng `rank` lên 1.
+
+Ví dụ:
+
+```text
+[[1, 2, 1],      [[1, 2,  1],
+ [2, 4, 0],  →    [0, 0, -2],
+ [3, 6, 1]]       [0, 0,  0]]
+```
+
+Ma trận có hai pivot nên hạng bằng 2. Oracle sử dụng `np.linalg.matrix_rank` trên các trường hợp có điều kiện phù hợp và tính chất $\operatorname{rank}(sA)=\operatorname{rank}(A)$ khi $s\ne0$.
+
+Độ phức tạp $O(mn\min(m,n))$, bộ nhớ $O(mn)$. Đối với ma trận gần suy biến, hạng số học có thể khác kết quả của Oracle do hai phương pháp sử dụng tiêu chí dung sai khác nhau.
+
+## 5. Nghịch đảo và giải hệ phương trình
+
+### 5.1. Nghịch đảo Gauss–Jordan – `inverse_gauss_jordan(A, tol)`
+
+Phương pháp Gauss–Jordan tìm nghịch đảo thông qua ma trận mở rộng $[A\mid I]$. Sau các phép biến đổi sơ cấp, nếu vế trái trở thành I thì vế phải là $A^{-1}$.
+
+Trong code, đặt $B=A/s$ rồi ghép B với ma trận đơn vị bằng `np.concatenate`. Mỗi cột được xử lý bằng cách chọn pivot lớn nhất, đổi hàng trên toàn bộ ma trận mở rộng, chia hàng pivot để pivot bằng 1 và khử tất cả các hàng còn lại. Cuối cùng, lấy n cột bên phải và chia cho s để thu được nghịch đảo của A.
+
+Ví dụ, `A = [[2, 1], [1, 1]]` có nghịch đảo `[[1, -1], [-1, 2]]`. Có thể nhân hai ma trận để xác nhận kết quả bằng I.
+
+Oracle là `np.linalg.inv` và tính chất $AA^{-1}\approx I$. Nếu ma trận không vuông hoặc không đủ pivot theo dung sai, hàm báo `ValueError`. Độ phức tạp $O(n^3)$, bộ nhớ $O(n^2)$.
+
+### 5.2. Ma trận phần bù đại số – `cofactor_matrix(A)`
+
+Phần bù đại số tại vị trí (i,j) được tính bằng:
+
+$$C_{ij}=(-1)^{i+j}\det(M_{ij}).$$
+
+Hai vòng lặp duyệt từng vị trí, tạo ma trận con bằng cách bỏ hàng i và cột j, sau đó gọi `determinant_laplace`. Với ma trận $1\times1$, phần bù đại số bằng 1.
+
+Ví dụ, từ `A = [[1, 2], [3, 4]]` thu được `C = [[4, -3], [-2, 1]]`. Ma trận phụ hợp là $\operatorname{adj}(A)=C^T$, không phải C.
+
+Oracle tính định thức từng ma trận con bằng thư viện chuẩn và đối chiếu công thức tính tay. Độ phức tạp $O(n^2(n-1)!)$ với $n\ge2$.
+
+### 5.3. Nghịch đảo bằng ma trận phụ hợp – `inverse_adjugate(A, tol)`
+
+Với ma trận khả nghịch:
+
+$$A^{-1}=\frac{\operatorname{adj}(A)}{\det(A)}.$$
+
+Bản cài đặt chuẩn hóa A thành B=A/s, kiểm tra `rank_gauss(b, tol)` bằng n, sau đó tính định thức B bằng Laplace. Nếu định thức tính được bằng 0 trong số học dấu phẩy động thì báo lỗi. Kết quả được tính bằng `transpose(cofactor_matrix(b)) / det / scale`.
+
+Ví dụ, `A = [[1, 2], [3, 4]]` có định thức −2 và ma trận phụ hợp `[[4, -2], [-3, 1]]`. Chia từng phần tử cho −2 thu được `A⁻¹ = [[-2, 1], [1.5, -0.5]]`.
+
+Oracle sử dụng `np.linalg.inv` và tích $AA^{-1}$. Độ phức tạp $O(n^2(n-1)!+n^3)$, cao hơn Gauss–Jordan đối với ma trận lớn. Phương pháp phụ hợp chủ yếu phù hợp cho các ví dụ nhỏ; phép tính định thức vẫn có thể mất chính xác khi ma trận rất gần suy biến.
+
+### 5.4. Giải hệ tuyến tính – `solve_linear_system(A, b, tol)`
+
+Hàm giải hệ $Ax=b$ với ma trận hệ số vuông và vế phải có kích thước `(n,)` hoặc `(n, 1)`. Chương trình kiểm tra dữ liệu hữu hạn và chuyển vector một chiều sang dạng cột trước khi ghép ma trận mở rộng $[A/s\mid b/s]$.
+
+Các bước chọn pivot, đổi hàng, chuẩn hóa hàng pivot và khử hàng được thực hiện tương tự Gauss–Jordan. Sau khi khử xong, cột bên phải chứa nghiệm. Biến `was_vector` giúp trả kết quả đúng dạng vế phải ban đầu.
+
+Ví dụ, hệ $2x+y=5$, $x+y=3$ có nghiệm $x=2$, $y=1$. Oracle là `np.linalg.solve` và nghiệm tính tay. Độ phức tạp $O(n^3)$, bộ nhớ $O(n^2)$.
+
+Hàm chỉ giải hệ vuông có nghiệm duy nhất; không phân biệt hệ vô nghiệm và hệ có vô số nghiệm. Cả hai trường hợp không có nghiệm duy nhất đều bị từ chối. Đây là giới hạn của API hiện tại.
+
+## 6. Ứng dụng Machine Learning
+
+### 6.1. Hồi quy tuyến tính – `linear_regression_normal_equation(x, y)`
+
+Mục tiêu là tìm mô hình $\hat y=w_0+w_1x$ sao cho tổng bình phương sai số nhỏ nhất:
+
+$$L(w)=\sum_{i=1}^{n}(y_i-w_0-w_1x_i)^2.$$
+
+Từ điều kiện đạo hàm bằng 0, thu được phương trình chuẩn:
+
+$$(X^TX)w=X^Ty.$$
+
+Trong đó X có hai cột: cột đầu gồm toàn số 1 và cột thứ hai chứa các giá trị x. Hàm kiểm tra hai vector đầu vào có cùng độ dài, tối thiểu hai quan sát và dữ liệu thực hữu hạn. Sau đó, chương trình gọi lại `transpose`, `multiply` và `solve_linear_system` để tìm hệ số. Giá trị dự đoán được tính từ hai hệ số và sai số MSE được tính bằng trung bình bình phương phần dư.
+
+Với dữ liệu `x = [0, 1, 2, 3]`, `y = [1, 3, 4, 6]`, kết quả là $w_0=1.1$, $w_1=1.6$, MSE = 0.05. Chi tiết tính tay ở mục 8.4.
+
+Oracle là `np.linalg.lstsq` trong file test. Khi x có các giá trị bằng nhau, ma trận thiết kế không đủ hạng cột và phương trình chuẩn không có nghiệm duy nhất; hàm báo `ValueError`.
+
+Với mô hình hai tham số, thời gian và bộ nhớ tăng theo $O(n)$, trong đó n là số quan sát. Phương trình chuẩn có hạn chế về ổn định số học vì $\kappa_2(X^TX)=\kappa_2(X)^2$ khi X đủ hạng cột. Trong thực tế, QR hoặc SVD phù hợp hơn với dữ liệu có điều kiện xấu. Bài này sử dụng phương trình chuẩn để vận dụng các thuật toán tự cài đặt của Chapter 1. MSE là sai số trên tập dữ liệu huấn luyện, không phải sai số dự báo ngoài mẫu.
+
+## 7. Kiểm thử và đánh giá kết quả
+
+### 7.1. Phương pháp kiểm chứng
+
+Mỗi hàm chính có các trường hợp kiểm thử với đáp án tính tay, tính chất toán học hoặc hàm NumPy độc lập. `test_independent_oracle` so sánh giá trị trả về với kết quả kỳ vọng; các trường hợp đầu vào sai sử dụng `pytest.raises(ValueError)`. Các test cũng đối chiếu dữ liệu trước và sau khi gọi hàm để phát hiện việc thay đổi mảng gốc.
+
+Bộ kiểm thử gồm:
+
+| Nhóm kiểm thử | Số ca |
+|---|---:|
+| Test ban đầu | 11 |
+| Oracle theo 20 hàm (5 ca/hàm) | 100 |
+| Kiểm tra đầu vào sai bổ sung | 8 |
+| Kiểm thử số học và bài tập | 41 |
+| **Tổng cộng** | **160** |
+
+Các trường hợp ngẫu nhiên sử dụng seed cố định để có thể tái lập. Dung sai đối chiếu thường dùng `atol=1e-8`, `rtol=1e-6`, được điều chỉnh khi kiểm tra các đại lượng rất nhỏ.
+
+Chạy toàn bộ test tại thư mục Chapter 1:
+
+```bash
+python -m pytest -q
+```
+
+Kết quả ghi trong `results/pytest_output.txt` của bản V2 là `160 passed in 0.35s`. Khi rà soát lại chính ZIP V2 để cập nhật tài liệu này, toàn bộ 160 test tiếp tục thành công (`0.31s`). Thời gian có thể thay đổi theo môi trường chạy. Các test xác nhận những trường hợp được kiểm tra, không bảo đảm thuật toán đúng cho mọi đầu vào.
+
+### 7.2. So sánh thời gian Laplace và Gauss
+
+Bảng sau trích từ `results/determinant_benchmark.csv` (đổi đơn vị sang mili giây và làm tròn):
+
+| Kích thước | Laplace (ms) | Gauss (ms) | Tỷ số thời gian Laplace/Gauss |
+|---:|---:|---:|---:|
+| 2×2 | 0.0133 | 0.0224 | 0.60 |
+| 4×4 | 0.1568 | 0.0214 | 7.31 |
+| 6×6 | 6.5523 | 0.0701 | 93.44 |
+| 8×8 | 494.1994 | 0.1996 | 2 475.55 |
+
+![So sánh thời gian tính định thức](results/determinant_benchmark.png)
+
+Với kích thước nhỏ, chi phí chuẩn bị và chọn pivot có thể khiến Gauss chậm hơn Laplace. Tuy nhiên, khi kích thước tăng, số lời gọi đệ quy của Laplace tăng rất nhanh. Trong lần đo được lưu, tại kích thước $8\times8$, Laplace mất khoảng 494.20 ms còn Gauss mất khoảng 0.20 ms. Điều này phù hợp với sự khác biệt giữa độ phức tạp $O(n!)$ và $O(n^3)$.
+
+### 7.3. Lỗi số học và cách khắc phục
+
+Bản cũ sử dụng ngưỡng tuyệt đối để xác định pivot hoặc định thức gần 0. Điều này có thể khiến ma trận có phần tử rất nhỏ bị nhận nhầm là suy biến dù vẫn khả nghịch.
+
+Bản V2 chuẩn hóa ma trận theo giá trị tuyệt đối lớn nhất trước khi khử. Với nghịch đảo bằng ma trận phụ hợp, chương trình kiểm tra hạng số học thay vì so sánh trực tiếp trị tuyệt đối của định thức với một ngưỡng cố định. Bộ regression test kiểm tra cả thang đo lớn, nhỏ và ma trận gần suy biến.
+
+Theo các log `results/regression_before_fix.txt` và `results/regression_after_fix.txt`, có 6 ca regression thất bại trước khi sửa và 6 ca đó đã được khắc phục. Nhật ký prompt, nguyên nhân và quá trình sửa được lưu tại `PROMPT_LOG.md`.
+
+## 8. Phân tích và kiểm chứng thuật toán qua ví dụ
+
+### 8.1. Phép nhân ma trận chữ nhật
+
+```text
+A = [[1, 2, 3],    B = [[ 7,  8],
+     [4, 5, 6]]         [ 9, 10],
+                        [11, 12]]
+```
+
+A có kích thước $2\times3$, B có kích thước $3\times2$ nên tích AB có kích thước $2\times2$.
+
+- $c_{00}=1\times7+2\times9+3\times11=58$.
+- $c_{01}=1\times8+2\times10+3\times12=64$.
+- $c_{10}=4\times7+5\times9+6\times11=139$.
+- $c_{11}=4\times8+5\times10+6\times12=154$.
+
+Kết quả $AB=\begin{bmatrix}58&64\\139&154\end{bmatrix}$ khớp với kết quả chạy hàm `multiply`. Ví dụ cho thấy ba vòng lặp trong hàm thực hiện trực tiếp công thức tổng tích, không phụ thuộc vào phép nhân ma trận có sẵn.
+
+### 8.2. Chọn pivot, đổi hàng và nghịch đảo
+
+Xét $A=\begin{bmatrix}0&1\\2&3\end{bmatrix}$. Định thức tính tay bằng $0\times3-1\times2=-2$. Vì pivot đầu bằng 0, phải đổi hai hàng. Tích đường chéo của ma trận sau đổi hàng là 2; đổi hàng một lần làm đổi dấu định thức.
+
+Các bước Gauss–Jordan trên ma trận gốc:
+
+```text
+[0  1 | 1  0]   Đổi R1, R2   [2  3 | 0  1]
+[2  3 | 0  1]       →        [0  1 | 1  0]
+
+R1 ← R1/2                    [1  1.5 | 0  0.5]
                              [0  1   | 1  0  ]
 
-R1 ← R1 − 1.5 R2:           [1  0 | -1.5  0.5]
+R1 ← R1 − 1.5 R2             [1  0 | -1.5  0.5]
                              [0  1 |  1    0  ]
 ```
 
-Vậy A⁻¹ = `[[-1.5, 0.5], [1, 0]]`. Kiểm tra AA⁻¹ = I₂.
+Vậy $A^{-1}=\begin{bmatrix}-1.5&0.5\\1&0\end{bmatrix}$. Nhân A với nghịch đảo thu được I. Kết quả định thức chạy bằng Gauss là −1.9999999999999998, xấp xỉ −2 do sai số dấu phẩy động; nghịch đảo khớp với tính tay.
 
-Trong code thực tế, `inverse_gauss_jordan` chuẩn hóa A theo phần tử có trị tuyệt đối lớn nhất, chọn pivot lớn nhất theo trị tuyệt đối trong cột, đổi hàng nếu cần, chia hàng pivot và khử các hàng còn lại. Sau cùng chia phần nghịch đảo thu được cho hệ số scale để trả về nghịch đảo của A gốc. Chọn pivot giúp tránh chia cho 0 và giảm khuếch đại sai số làm tròn, nhưng không bảo đảm mọi ma trận đều có điều kiện tốt.
+Code V2 thực hiện các bước tương tự trên ma trận đã chuẩn hóa. Chọn pivot lớn giúp tránh chia cho 0 hoặc số quá nhỏ và hạn chế khuếch đại sai số, nhưng không loại bỏ được mọi vấn đề của ma trận có điều kiện xấu.
 
-Kết quả chạy: det = −1.9999999999999998 (xấp xỉ −2 do số thực dấu phẩy động); inverse đúng như tính tay.
+### 8.3. Ma trận gần suy biến và ảnh hưởng của thang đo
 
-### 8.3. Ma trận suy biến, gần suy biến và dung sai tol
+Xét $A_\varepsilon=\begin{bmatrix}1&1\\1&1+\varepsilon\end{bmatrix}$. Định thức lý thuyết bằng $\varepsilon$. Khi $\varepsilon=0$, hai hàng phụ thuộc tuyến tính, hạng bằng 1. Khi $\varepsilon\ne0$, ma trận khả nghịch về mặt toán học, nhưng pivot nhỏ có thể gây mất ổn định số học.
 
-Xét `Aε = [[1, 1], [1, 1+ε]]`. Theo công thức, det(Aε) = ε. Với ε = 0, hai hàng trùng nhau, rank = 1, không có nghịch đảo. Khi ε khác 0, ma trận khả nghịch về toán học, nhưng với ε rất nhỏ, phép chia cho pivot nhỏ làm tăng độ nhạy với sai số.
+| ε | Định thức lý thuyết | Định thức Gauss khi chạy | Hạng khi chạy | Nghịch đảo |
+|---:|---:|---:|---:|---|
+| 0 | 0 | 0 | 1 | Báo lỗi |
+| 10⁻⁷ | 10⁻⁷ | ≈ 1.00000000066 × 10⁻⁷ | 2 | Tính được |
+| 10⁻¹³ | 10⁻¹³ | 0 | 1 | Báo lỗi theo dung sai |
 
-| ε | det lý thuyết | det Gauss khi chạy | Rank khi chạy | Nghịch đảo khi chạy |
-|---|---:|---:|---:|---|
-| 0 | 0 | 0 | 1 | ValueError |
-| 10⁻⁷ | 10⁻⁷ | ≈ 1.00000000066×10⁻⁷ | 2 | Tính được bằng cả hai phương pháp |
-| 10⁻¹³ | 10⁻¹³ | 0 | 1 | ValueError theo dung sai |
+Ở hàng cuối, NumPy tính định thức khoảng $9.992\times10^{-14}$. Việc bản tự cài báo suy biến là quyết định theo ngưỡng số học, không phải kết luận định thức toán học bằng 0.
 
-Ở bản V2, ma trận được chia cho `scale = max(abs(A))` trước khi xét pivot. `determinant_gauss`, `inverse_gauss_jordan` và `inverse_adjugate` mặc định dùng `tol=1e-12`; `rank_gauss` mặc định dùng `tol=1e-10`. `inverse_adjugate` truyền tol của chính nó vào hàm kiểm tra hạng. Vì vậy kết luận hạng số học có thể phụ thuộc hàm và ngưỡng được chọn. Với ε = 10⁻¹³, giá trị định thức NumPy trong lần chạy là khoảng 9.992×10⁻¹⁴, không phải bằng 0 về mặt toán học; việc báo suy biến là quyết định số học của bản cài, không phải chứng minh ma trận suy biến chính xác. Khi cần tính trên ma trận điều kiện xấu, phải xem xét dung sai, độ chính xác và sai số dư, không tùy tiện giảm tol chỉ để tránh báo lỗi.
+![Khảo sát sai số nghịch đảo theo số điều kiện](results/conditioning.png)
 
-### 8.4. Thay scale từ 1 sang 10⁻¹⁴ và chạy regression
+Để phân biệt ma trận gần suy biến với ma trận chỉ có thang đo nhỏ, xét $B=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ và $A=sB$, $s\ne0$.
 
-Chọn `B = [[2, 1], [1, 2]]`, `A = sB` với s khác 0.
+$$\det(sB)=3s^2,\qquad \operatorname{rank}(sB)=2,\qquad (sB)^{-1}=\frac{1}{3s}\begin{bmatrix}2&-1\\-1&2\end{bmatrix}.$$
 
-- det(B) = 3, rank(B) = 2.
-- B⁻¹ = (1/3)[[2, −1], [−1, 2]].
-- det(sB) = s² det(B) = 3s²; rank(sB) = 2; (sB)⁻¹ = B⁻¹/s.
+| Scale s | Định thức | Hạng | Phần tử đầu tiên của nghịch đảo |
+|---:|---:|---:|---:|
+| 1 | 3 | 2 | ≈ 0.666667 |
+| 10⁻¹⁴ | 3 × 10⁻²⁸ | 2 | ≈ 6.666667 × 10¹³ |
 
-| Scale s | Định thức | Hạng | Nghịch đảo (xấp xỉ) |
-|---|---:|---:|---|
-| 1 | 3 | 2 | [[0.666667, −0.333333], [−0.333333, 0.666667]] |
-| 10⁻¹⁴ | 3×10⁻²⁸ | 2 | [[6.666667×10¹³, −3.333333×10¹³], [−3.333333×10¹³, 6.666667×10¹³]] |
+Cả hai phương pháp nghịch đảo của V2 đều cho kết quả phù hợp với ví dụ này. Để không chấp nhận nhầm định thức sai bằng 0, test sử dụng `atol=0, rtol=1e-6` cho đại lượng rất nhỏ. Đây là điểm quan trọng khi thiết kế Oracle vì dung sai tuyệt đối thông thường có thể che khuất lỗi.
 
-Cả hai phương pháp nghịch đảo trên V2 cho kết quả phù hợp với dự đoán. Ma trận có toàn bộ phần tử nhỏ chưa chắc suy biến; ở đây việc nhân với s không làm thay đổi hạng hay số điều kiện (theo chuẩn 2). Chuẩn hóa trước khử Gauss giúp không nhầm phần tử nhỏ do thang đo với pivot nhỏ tương đối. Kiểm tra `det` rất nhỏ bằng `atol=0, rtol=1e-6` trong regression để không chấp nhận kết quả sai bằng 0.
+### 8.4. Hồi quy tuyến tính trên bốn điểm dữ liệu
 
-Chạy tại thư mục Chapter 1: `python -m pytest -q tests/test_numerical.py`.
+Cho `x = [0, 1, 2, 3]`, `y = [1, 3, 4, 6]`. Ma trận thiết kế và các thành phần phương trình chuẩn là:
 
-Kết quả kiểm tra lại trong phiên soạn mục 8: `41 passed in 0.15s` (thời gian phụ thuộc máy). Đây là kết quả riêng file test số học, không phải số lượng toàn bộ suite.
+$$X=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix},\quad X^TX=\begin{bmatrix}4&6\\6&14\end{bmatrix},\quad X^Ty=\begin{bmatrix}14\\29\end{bmatrix}.$$
 
-### 8.5. Giải bài hồi quy tuyến tính 4 điểm và trường hợp x hằng
+Hệ phương trình cần giải:
 
-Dữ liệu trong `run_examples.py`: x = [0, 1, 2, 3], y = [1, 3, 4, 6]. Mô hình ŷ = w₀ + w₁x.
+$$\begin{cases}4w_0+6w_1=14,\\6w_0+14w_1=29.\end{cases}$$
 
-Ma trận thiết kế X = `[[1,0], [1,1], [1,2], [1,3]]`. Từ phương trình chuẩn (XᵀX)w = Xᵀy:
+Lấy phương trình thứ hai trừ 1.5 lần phương trình đầu, thu được $5w_1=8$. Do đó $w_1=1.6$, thay vào phương trình đầu được $w_0=1.1$.
 
-```text
-XᵀX = [[4, 6], [6, 14]]
-Xᵀy = [14, 29]ᵀ
-```
+Mô hình cuối cùng là $\hat y=1.1+1.6x$.
 
-Giải hệ:
+| x | y thực tế | y dự đoán | Sai số y − ŷ |
+|---:|---:|---:|---:|
+| 0 | 1 | 1.1 | −0.1 |
+| 1 | 3 | 2.7 | 0.3 |
+| 2 | 4 | 4.3 | −0.3 |
+| 3 | 6 | 5.9 | 0.1 |
 
-- 4w₀ + 6w₁ = 14.
-- 6w₀ + 14w₁ = 29.
-- Lấy phương trình thứ hai trừ 1.5 lần phương trình đầu: 5w₁ = 8, suy ra w₁ = 1.6 và w₀ = 1.1.
+$$\mathrm{MSE}=\frac{0.01+0.09+0.09+0.01}{4}=0.05.$$
 
-Dự đoán ŷ = [1.1, 2.7, 4.3, 5.9]. Sai số y − ŷ = [−0.1, 0.3, −0.3, 0.1]. MSE = (0.01 + 0.09 + 0.09 + 0.01)/4 = 0.05.
+Kết quả chạy `linear_regression_normal_equation` và Oracle `np.linalg.lstsq` phù hợp với tính tay. Nếu thay x bằng `[2, 2, 2, 2]` và giữ nguyên y, hai cột X phụ thuộc tuyến tính, dẫn đến $X^TX$ suy biến. Khi đó chỉ xác định được $w_0+2w_1=3.5$, có vô số nghiệm bình phương bé nhất nhưng không có cặp hệ số duy nhất. Bản cài Gauss–Jordan báo lỗi phù hợp với phạm vi giải hệ đã xác định.
 
-Code `linear_regression_normal_equation` tự tạo X, gọi `transpose`, `multiply` và `solve_linear_system` để giải hệ, sau đó tính từng dự đoán và MSE; `np.linalg.lstsq` chỉ dùng làm Oracle trong test. Kết quả chạy trực tiếp: w = [1.1, 1.6], dự đoán như trên, MSE ≈ 0.05.
+### 8.5. Nhận xét chung
 
-Nếu thay x = [2, 2, 2, 2], hai cột X phụ thuộc tuyến tính và XᵀX = `[[4,8],[8,16]]` có định thức 0. Chỉ xác định được tổ hợp w₀ + 2w₁ = trung bình y = 3.5, không có cặp hệ số duy nhất. Bản cài dùng Gauss–Jordan yêu cầu nghiệm duy nhất nên báo `ValueError: Hệ không có nghiệm duy nhất.` Điều này không đồng nghĩa bài bình phương bé nhất không có nghiệm; có vô số cặp hệ số tối ưu. Muốn chọn một nghiệm cụ thể cần phương pháp khác, ví dụ giả nghịch đảo, nằm ngoài phạm vi bài cài đặt này.
+Các ví dụ trên thể hiện mối liên hệ giữa công thức toán học và cách tổ chức các vòng lặp trong chương trình. Kết quả kiểm chứng cho thấy việc chọn pivot, chuẩn hóa thang đo và sử dụng dung sai thích hợp có ảnh hưởng trực tiếp đến độ chính xác của thuật toán. Việc tái sử dụng các hàm nhân, chuyển vị và giải hệ trong bài hồi quy tuyến tính cũng minh họa cách kết hợp kiến thức đại số tuyến tính vào Machine Learning.
 
-### 8.6. Phân tích prompt, lỗi AI và cách cải thiện kiểm thử
-
-Theo `PROMPT_LOG.md`, phản hồi AI trước đó đã cung cấp bộ test Oracle với 119 test pass, nhưng chưa kiểm tra đủ trường hợp ma trận có điều kiện tốt và toàn bộ phần tử rất nhỏ. Đây là thiếu sót trong kiểm thử, không phải bằng chứng rằng tất cả thuật toán đã đúng.
-
-Prompt thực tế được lưu trong nhật ký CH1-R01: `v thì file t đã nộp đc ch hay cần sửa và bổ sung gì k`. Sau yêu cầu rà soát này, vấn đề dung sai và trường hợp ma trận nhỏ được nhận diện. Prompt gốc của lượt tạo bộ 119 test chưa có bản nguyên văn đầy đủ, nên không dựng lại hoặc gán lỗi cho một câu prompt không có bằng chứng.
-
-Oracle độc lập: dùng tính chất det(sB) = s²det(B), rank(sB) = rank(B), (sB)⁻¹ = B⁻¹/s, kết hợp `np.linalg.det`, `np.linalg.matrix_rank`, `np.linalg.inv` trong test. Theo log kiểm thử trước sửa, 6 regression test thất bại; sau sửa dung sai và mở rộng suite, 160 test đã pass ở phiên V2. Riêng file `tests/test_numerical.py` được chạy lại ở phiên hiện tại cho 41 pass.
-
-Cải thiện kiểm thử: thêm trường hợp scale rất nhỏ và rất lớn, ma trận suy biến và gần suy biến; kiểm tra giá trị bằng Oracle chứ không chỉ shape; chọn atol phù hợp với thang đo, kiểm tra tích AA⁻¹ ≈ I. Các dữ liệu ngẫu nhiên dùng seed cố định để có thể tái lập.
-
-Bài học: prompt sinh test cần nêu rõ thang đo, điều kiện số học, Oracle và sai số chấp nhận; không dùng số test pass làm bằng chứng duy nhất. Một prompt cải tiến có thể yêu cầu kiểm tra B và sB ở s = 10⁻¹⁴, so sánh với công thức lý thuyết và dùng atol = 0 cho định thức nhỏ. Đây là đề xuất, không phải prompt đã gửi trong lần sinh mã ban đầu.
-
-### 8.7. Tổng kết Quality Gate 2
-
-Qua việc phân tích công thức toán học, giải thích mã nguồn và đối chiếu với các ví dụ thực nghiệm, tài liệu làm rõ những nội dung sau:
-
-- Nguyên lý hoạt động của các thuật toán ma trận và định thức.
-- Vai trò của kỹ thuật chọn pivot trong việc đảm bảo ổn định số học.
-- Ảnh hưởng của dung sai đối với ma trận suy biến và gần suy biến.
-- Sự tương ứng giữa công thức toán học và mã nguồn Python.
-- Phương pháp kiểm chứng kết quả thông qua Oracle độc lập.
-- Khả năng ứng dụng đại số tuyến tính vào bài toán hồi quy tuyến tính trong Machine Learning.
-
-Các nội dung trên là cơ sở để đánh giá mức độ hiểu thuật toán, tính đúng đắn của phương pháp cài đặt và khả năng vận dụng kiến thức vào thực tế.
+Điểm cần lưu ý trong quá trình kiểm thử là không chỉ đối chiếu kích thước hoặc số lượng test thành công mà phải kiểm tra giá trị toán học, trường hợp biên và độ ổn định số học. Các trường hợp điều kiện xấu vẫn là giới hạn của bản cài đặt hiện tại.
