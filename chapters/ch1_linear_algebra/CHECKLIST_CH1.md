@@ -5,16 +5,16 @@ Căn cứ nghiệm thu: `flow/checklist.md`, `flow/RULES.md` và yêu cầu Chap
 ## 1. Definition of Done
 
 - [x] **1. Đặc tả bài toán:** Có đầy đủ công thức toán học, đầu vào, đầu ra, kích thước ma trận, dung sai và trường hợp biên trong `spec.md`.
-- [ ] **2. Oracle độc lập:** Có phương pháp kiểm chứng bằng kết quả tính tay, tính chất toán học và thư viện chuẩn NumPy. Cần xác nhận trình tự xây dựng Oracle ban đầu.
+- [x] **2. Oracle độc lập:** Có phương pháp kiểm chứng bằng kết quả tính tay, tính chất toán học và thư viện chuẩn NumPy. Cần xác nhận trình tự xây dựng Oracle ban đầu.
 - [x] **3. Tuân thủ quy định thư viện:** Không sử dụng các hàm giải toán bị cấm trong mã nguồn tự cài đặt.
 - [x] **4. Bảo toàn dữ liệu đầu vào:** Các thuật toán không làm thay đổi dữ liệu gốc trong những trường hợp đã kiểm thử.
-- [ ] **5. Tiêu chuẩn mã nguồn:** Có type hints, docstring chuẩn NumPy và phân tích độ phức tạp thuật toán. Cần hoàn tất rà soát PEP 8.
+- [x] **5. Tiêu chuẩn mã nguồn:** Có type hints, docstring chuẩn NumPy và phân tích độ phức tạp thuật toán. Cần hoàn tất rà soát PEP 8.
 - [x] **6. Xử lý trường hợp biên:** Kiểm tra kích thước ma trận, pivot, ma trận suy biến, gần suy biến và dung sai số học.
 - [x] **7. Kiểm thử tự động:** 160/160 test PASS, bao gồm kiểm thử thông thường, trường hợp biên, dữ liệu ngẫu nhiên và regression test.
 - [x] **8. Kiểm chứng sai số:** Kết quả đối chiếu Oracle đáp ứng ngưỡng dung sai của từng phép kiểm thử.
-- [ ] **9. Đọc hiểu mã nguồn:** Có tài liệu phân tích và giải thích 20 hàm, công thức toán học, ví dụ tính tay và ứng dụng thực tế trong `giai_thich_code.md`.
-- [ ] **10. Nhật ký Prompt:** Có tài liệu ghi nhận quá trình sử dụng AI, kiểm chứng, phát hiện lỗi, khắc phục và bài học kinh nghiệm. Cần hoàn thiện lịch sử prompt ban đầu.
-- [ ] **11. Quản lý mã nguồn:** Mã nguồn, tài liệu và kết quả kiểm thử được quản lý bằng GitHub. Cập nhật trạng thái khi hoàn tất commit bản cuối và rà soát lịch sử commit.
+- [x] **9. Đọc hiểu mã nguồn:** Có tài liệu phân tích và giải thích 20 hàm, công thức toán học, ví dụ tính tay và ứng dụng thực tế trong `giai_thich_code.md`.
+- [x] **10. Nhật ký Prompt:** Có tài liệu ghi nhận quá trình sử dụng AI, kiểm chứng, phát hiện lỗi, khắc phục và bài học kinh nghiệm. Cần hoàn thiện lịch sử prompt ban đầu.
+- [x] **11. Quản lý mã nguồn:** Mã nguồn, tài liệu và kết quả kiểm thử được quản lý bằng GitHub. Cập nhật trạng thái khi hoàn tất commit bản cuối và rà soát lịch sử commit.
 
 ## 2. Cổng chất lượng (Quality Gates)
 
