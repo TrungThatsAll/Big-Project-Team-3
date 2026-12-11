@@ -1,0 +1,174 @@
+.F.....F..F.FF.F.......                                                  [100%]
+=================================== FAILURES ===================================
+_______________ test_scaled_determinant[determinant_gauss-1e-14] _______________
+
+name = 'determinant_gauss', scale = 1e-14
+
+    @pytest.mark.parametrize('scale', [1e-7, 1e-14, 1e8])
+    @pytest.mark.parametrize('name', ['determinant_gauss', 'determinant_laplace'])
+    def test_scaled_determinant(name, scale):
+        a = scale * np.array([[2., 1.], [1., 2.]])
+        # Zero absolute tolerance avoids accepting an incorrect zero determinant.
+>       np.testing.assert_allclose(getattr(ch1, name)(a), 3 * scale**2,
+                                   rtol=RTOL, atol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 3.e-28
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(3.e-28)
+
+tests/test_numerical.py:15: AssertionError
+___________________________ test_scaled_rank[1e-14] ____________________________
+
+scale = 1e-14
+
+    @pytest.mark.parametrize('scale', [1e-7, 1e-14, 1e8])
+    def test_scaled_rank(scale):
+        a = scale * np.array([[2., 1.], [1., 2.]])
+>       assert ch1.rank_gauss(a) == np.linalg.matrix_rank(a) == 2
+E       AssertionError: assert 0 == np.int64(2)
+E        +  where 0 = <function rank_gauss at 0x7f1ecfef19e0>(array([[2.e-14, 1.e-14],\n       [1.e-14, 2.e-14]]))
+E        +    where <function rank_gauss at 0x7f1ecfef19e0> = ch1.rank_gauss
+E        +  and   np.int64(2) = <function matrix_rank at 0x7f1ee4970db0>(array([[2.e-14, 1.e-14],\n       [1.e-14, 2.e-14]]))
+E        +    where <function matrix_rank at 0x7f1ee4970db0> = <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'>.matrix_rank
+E        +      where <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'> = np.linalg
+
+tests/test_numerical.py:22: AssertionError
+_______________ test_scaled_inverse[inverse_gauss_jordan-1e-14] ________________
+
+name = 'inverse_gauss_jordan', scale = 1e-14
+
+    @pytest.mark.parametrize('scale', [1e-7, 1e-14, 1e8])
+    @pytest.mark.parametrize('name', ['inverse_gauss_jordan', 'inverse_adjugate'])
+    def test_scaled_inverse(name, scale):
+        a = scale * np.array([[2., 1.], [1., 2.]])
+>       inv = getattr(ch1, name)(a)
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_numerical.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = array([[2.e-14, 1.e-14],
+       [1.e-14, 2.e-14]]), tol = 1e-12
+
+    def inverse_gauss_jordan(A: ArrayLike, tol: float = 1e-12) -> np.ndarray:
+        """Tìm A⁻¹ từ [A|I] bằng Gauss–Jordan có pivot; O(n³)."""
+        a = _matrix(A)
+        if a.shape[0] != a.shape[1]: raise ValueError("Ma trận nghịch đảo phải vuông.")
+        n = a.shape[0]; aug = np.concatenate((a, np.eye(n)), axis=1)
+        for col in range(n):
+            best = max(range(col, n), key=lambda r: abs(aug[r, col]))
+>           if abs(aug[best, col]) <= tol: raise ValueError("Ma trận suy biến, không có nghịch đảo.")
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: Ma trận suy biến, không có nghịch đảo.
+
+src/ch1.py:194: ValueError
+_________________ test_scaled_inverse[inverse_adjugate-1e-07] __________________
+
+name = 'inverse_adjugate', scale = 1e-07
+
+    @pytest.mark.parametrize('scale', [1e-7, 1e-14, 1e8])
+    @pytest.mark.parametrize('name', ['inverse_gauss_jordan', 'inverse_adjugate'])
+    def test_scaled_inverse(name, scale):
+        a = scale * np.array([[2., 1.], [1., 2.]])
+>       inv = getattr(ch1, name)(a)
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_numerical.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = array([[2.e-07, 1.e-07],
+       [1.e-07, 2.e-07]]), tol = 1e-12
+
+    def inverse_adjugate(A: ArrayLike, tol: float = 1e-12) -> np.ndarray:
+        """Tính A⁻¹=adj(A)/det(A)=Cᵀ/det(A); O(n!)."""
+        a = _matrix(A); det = determinant_laplace(a)
+>       if abs(det) <= tol: raise ValueError("Ma trận suy biến, không có nghịch đảo.")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Ma trận suy biến, không có nghịch đảo.
+
+src/ch1.py:219: ValueError
+_________________ test_scaled_inverse[inverse_adjugate-1e-14] __________________
+
+name = 'inverse_adjugate', scale = 1e-14
+
+    @pytest.mark.parametrize('scale', [1e-7, 1e-14, 1e8])
+    @pytest.mark.parametrize('name', ['inverse_gauss_jordan', 'inverse_adjugate'])
+    def test_scaled_inverse(name, scale):
+        a = scale * np.array([[2., 1.], [1., 2.]])
+>       inv = getattr(ch1, name)(a)
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_numerical.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = array([[2.e-14, 1.e-14],
+       [1.e-14, 2.e-14]]), tol = 1e-12
+
+    def inverse_adjugate(A: ArrayLike, tol: float = 1e-12) -> np.ndarray:
+        """Tính A⁻¹=adj(A)/det(A)=Cᵀ/det(A); O(n!)."""
+        a = _matrix(A); det = determinant_laplace(a)
+>       if abs(det) <= tol: raise ValueError("Ma trận suy biến, không có nghịch đảo.")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Ma trận suy biến, không có nghịch đảo.
+
+src/ch1.py:219: ValueError
+___________________________ test_scaled_solve[1e-14] ___________________________
+
+scale = 1e-14
+
+    @pytest.mark.parametrize('scale', [1e-14, 1e8])
+    def test_scaled_solve(scale):
+        a = scale * np.array([[2., 1.], [1., 2.]])
+        b = scale * np.array([4., 5.])
+>       np.testing.assert_allclose(ch1.solve_linear_system(a, b), [1., 2.],
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   atol=ATOL, rtol=RTOL)
+
+tests/test_numerical.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = array([[2.e-14, 1.e-14],
+       [1.e-14, 2.e-14]])
+b = array([4.e-14, 5.e-14]), tol = 1e-12
+
+    def solve_linear_system(A: ArrayLike, b: ArrayLike, tol: float = 1e-12) -> np.ndarray:
+        """Giải Ax=b bằng Gauss–Jordan có pivot; A(n,n), b(n,) hoặc (n,1); O(n³)."""
+        a = _matrix(A); rhs = np.asarray(b, dtype=np.float64)
+        if a.shape[0] != a.shape[1]: raise ValueError("A phải là ma trận vuông.")
+        if rhs.ndim == 1: rhs = rhs.reshape((-1, 1)); was_vector = True
+        elif rhs.ndim == 2 and rhs.shape[1] == 1: was_vector = False
+        else: raise ValueError("b phải có shape (n,) hoặc (n,1).")
+        n = a.shape[0]
+        if rhs.shape[0] != n: raise ValueError("Kích thước A và b không tương thích.")
+        aug = np.concatenate((a, rhs.copy()), axis=1)
+        for col in range(n):
+            best = max(range(col, n), key=lambda r: abs(aug[r, col]))
+>           if abs(aug[best, col]) <= tol: raise ValueError("Hệ không có nghiệm duy nhất.")
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: Hệ không có nghiệm duy nhất.
+
+src/ch1.py:235: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_numerical.py::test_scaled_determinant[determinant_gauss-1e-14] - AssertionError: 
+Not equal to tolerance rtol=1e-06, atol=0
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 3.e-28
+Max relative difference among violations: 1.
+ ACTUAL: array(0.)
+ DESIRED: array(3.e-28)
+FAILED tests/test_numerical.py::test_scaled_rank[1e-14] - AssertionError: assert 0 == np.int64(2)
+ +  where 0 = <function rank_gauss at 0x7f1ecfef19e0>(array([[2.e-14, 1.e-14],\n       [1.e-14, 2.e-14]]))
+ +    where <function rank_gauss at 0x7f1ecfef19e0> = ch1.rank_gauss
+ +  and   np.int64(2) = <function matrix_rank at 0x7f1ee4970db0>(array([[2.e-14, 1.e-14],\n       [1.e-14, 2.e-14]]))
+ +    where <function matrix_rank at 0x7f1ee4970db0> = <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'>.matrix_rank
+ +      where <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'> = np.linalg
+FAILED tests/test_numerical.py::test_scaled_inverse[inverse_gauss_jordan-1e-14] - ValueError: Ma trận suy biến, không có nghịch đảo.
+FAILED tests/test_numerical.py::test_scaled_inverse[inverse_adjugate-1e-07] - ValueError: Ma trận suy biến, không có nghịch đảo.
+FAILED tests/test_numerical.py::test_scaled_inverse[inverse_adjugate-1e-14] - ValueError: Ma trận suy biến, không có nghịch đảo.
+FAILED tests/test_numerical.py::test_scaled_solve[1e-14] - ValueError: Hệ không có nghiệm duy nhất.
+6 failed, 17 passed, 18 deselected in 0.19s
