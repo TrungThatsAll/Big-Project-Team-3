@@ -1,0 +1,84 @@
+........................................................................ [ 86%]
+.....FFFFF.                                                              [100%]
+=================================== FAILURES ===================================
+_________________________ test_taylor_no_broadcast[1] __________________________
+
+order = 1
+
+    @pytest.mark.parametrize('order',[1,2])
+    def test_taylor_no_broadcast(order):
+        f=lambda x: float(x@x); grad=lambda x: 2*x; hess=lambda x: 2*np.eye(2)
+        t=c.taylor1(f,grad,[0.,0.]) if order==1 else c.taylor2(f,grad,hess,[0.,0.])
+>       with pytest.raises(ValueError): t([1.])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:97: Failed
+_________________________ test_taylor_no_broadcast[2] __________________________
+
+order = 2
+
+    @pytest.mark.parametrize('order',[1,2])
+    def test_taylor_no_broadcast(order):
+        f=lambda x: float(x@x); grad=lambda x: 2*x; hess=lambda x: 2*np.eye(2)
+        t=c.taylor1(f,grad,[0.,0.]) if order==1 else c.taylor2(f,grad,hess,[0.,0.])
+>       with pytest.raises(ValueError): t([1.])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:97: Failed
+_________________________ test_pd_scale_invariance[1] __________________________
+
+n = 1
+
+    @pytest.mark.parametrize('n',[1,2,3])
+    def test_pd_scale_invariance(n):
+        H=np.eye(n)*1e-15
+        assert np.all(np.linalg.eigvalsh(H)>0)
+>       assert c.is_positive_definite(H)
+E       assert False
+E        +  where False = <function is_positive_definite at 0x7f82d7751760>(array([[1.e-15]]))
+E        +    where <function is_positive_definite at 0x7f82d7751760> = c.is_positive_definite
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:104: AssertionError
+_________________________ test_pd_scale_invariance[2] __________________________
+
+n = 2
+
+    @pytest.mark.parametrize('n',[1,2,3])
+    def test_pd_scale_invariance(n):
+        H=np.eye(n)*1e-15
+        assert np.all(np.linalg.eigvalsh(H)>0)
+>       assert c.is_positive_definite(H)
+E       assert False
+E        +  where False = <function is_positive_definite at 0x7f82d7751760>(array([[1.e-15, 0.e+00],\n       [0.e+00, 1.e-15]]))
+E        +    where <function is_positive_definite at 0x7f82d7751760> = c.is_positive_definite
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:104: AssertionError
+_________________________ test_pd_scale_invariance[3] __________________________
+
+n = 3
+
+    @pytest.mark.parametrize('n',[1,2,3])
+    def test_pd_scale_invariance(n):
+        H=np.eye(n)*1e-15
+        assert np.all(np.linalg.eigvalsh(H)>0)
+>       assert c.is_positive_definite(H)
+E       assert False
+E        +  where False = <function is_positive_definite at 0x7f82d7751760>(array([[1.e-15, 0.e+00, 0.e+00],\n       [0.e+00, 1.e-15, 0.e+00],\n       [0.e+00, 0.e+00, 1.e-15]]))
+E        +    where <function is_positive_definite at 0x7f82d7751760> = c.is_positive_definite
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:104: AssertionError
+=========================== short test summary info ============================
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_taylor_no_broadcast[1] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_taylor_no_broadcast[2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_pd_scale_invariance[1] - assert False
+ +  where False = <function is_positive_definite at 0x7f82d7751760>(array([[1.e-15]]))
+ +    where <function is_positive_definite at 0x7f82d7751760> = c.is_positive_definite
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_pd_scale_invariance[2] - assert False
+ +  where False = <function is_positive_definite at 0x7f82d7751760>(array([[1.e-15, 0.e+00],\n       [0.e+00, 1.e-15]]))
+ +    where <function is_positive_definite at 0x7f82d7751760> = c.is_positive_definite
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_pd_scale_invariance[3] - assert False
+ +  where False = <function is_positive_definite at 0x7f82d7751760>(array([[1.e-15, 0.e+00, 0.e+00],\n       [0.e+00, 1.e-15, 0.e+00],\n       [0.e+00, 0.e+00, 1.e-15]]))
+ +    where <function is_positive_definite at 0x7f82d7751760> = c.is_positive_definite
+5 failed, 78 passed in 1.02s

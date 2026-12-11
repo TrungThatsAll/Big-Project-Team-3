@@ -1,0 +1,5 @@
+# Python 3.10+; pip tự chọn phiên bản tương thích.
+numpy>=1.26
+sympy>=1.12
+matplotlib>=3.8
+pytest>=8.0

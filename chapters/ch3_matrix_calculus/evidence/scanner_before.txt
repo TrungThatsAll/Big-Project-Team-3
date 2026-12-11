@@ -1,0 +1,14 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_scanner_catches_alias_and_direct_import _________________
+
+    def test_scanner_catches_alias_and_direct_import():
+>       assert violations('import numpy as n\nx = n.linalg.solve(a,b)')
+E       AssertionError: assert []
+E        +  where [] = violations('import numpy as n\nx = n.linalg.solve(a,b)')
+
+chapters/ch3_matrix_calculus/tests/test_no_banned_calls.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED chapters/ch3_matrix_calculus/tests/test_no_banned_calls.py::test_scanner_catches_alias_and_direct_import - AssertionError: assert []
+ +  where [] = violations('import numpy as n\nx = n.linalg.solve(a,b)')
+1 failed, 2 passed in 0.07s
