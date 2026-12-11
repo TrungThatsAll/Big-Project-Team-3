@@ -1,0 +1,82 @@
+
+==================================== ERRORS ====================================
+____ ERROR collecting chapters/ch3_matrix_calculus/tests/test_audit_ch3.py _____
+ImportError while importing test module '/mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/tests/test_audit_ch3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_audit_ch3.py:7: in <module>
+    import ch3calc as c
+E   ModuleNotFoundError: No module named 'ch3calc'
+__ ERROR collecting chapters/ch3_matrix_calculus/tests/test_chain_product.py ___
+ImportError while importing test module '/mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/tests/test_chain_product.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_chain_product.py:6: in <module>
+    from ch3calc import chain_rule, numerical_jacobian, product_rule
+E   ModuleNotFoundError: No module named 'ch3calc'
+_ ERROR collecting chapters/ch3_matrix_calculus/tests/test_derivative_table.py _
+ImportError while importing test module '/mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/tests/test_derivative_table.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_derivative_table.py:5: in <module>
+    from ch3calc import (numerical_gradient, numerical_jacobian, grad_a_dot_x, grad_Ax, grad_quadratic_form,
+E   ModuleNotFoundError: No module named 'ch3calc'
+__ ERROR collecting chapters/ch3_matrix_calculus/tests/test_error_vs_delta.py __
+ImportError while importing test module '/mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/tests/test_error_vs_delta.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_error_vs_delta.py:4: in <module>
+    from ch3calc import error_vs_delta
+E   ModuleNotFoundError: No module named 'ch3calc'
+____ ERROR collecting chapters/ch3_matrix_calculus/tests/test_numerical.py _____
+ImportError while importing test module '/mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/tests/test_numerical.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_numerical.py:6: in <module>
+    from ch3calc import numerical_gradient, numerical_hessian, numerical_jacobian
+E   ModuleNotFoundError: No module named 'ch3calc'
+______ ERROR collecting chapters/ch3_matrix_calculus/tests/test_ridge.py _______
+ImportError while importing test module '/mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/tests/test_ridge.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ridge.py:5: in <module>
+    from ch3calc import (is_positive_definite, numerical_gradient, numerical_hessian, ridge_grad, ridge_hessian,
+E   ModuleNotFoundError: No module named 'ch3calc'
+______ ERROR collecting chapters/ch3_matrix_calculus/tests/test_taylor.py ______
+ImportError while importing test module '/mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/tests/test_taylor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_taylor.py:5: in <module>
+    from ch3calc import convergence_order, taylor1, taylor2
+E   ModuleNotFoundError: No module named 'ch3calc'
+=========================== short test summary info ============================
+ERROR tests/test_audit_ch3.py
+ERROR tests/test_chain_product.py
+ERROR tests/test_derivative_table.py
+ERROR tests/test_error_vs_delta.py
+ERROR tests/test_numerical.py
+ERROR tests/test_ridge.py
+ERROR tests/test_taylor.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+7 errors in 0.50s

@@ -1,0 +1,845 @@
+.............................................FFFFFFFFFFFFFFFFFF..FF...FF [ 93%]
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_invalid_inputs[<lambda>0] ________________________
+
+fn = <function <lambda> at 0x7f330475da80>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>1] ________________________
+
+fn = <function <lambda> at 0x7f330475e3e0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>2] ________________________
+
+fn = <function <lambda> at 0x7f330475e480>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>3] ________________________
+
+fn = <function <lambda> at 0x7f330475e520>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+                                        ^^^^
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:47: in <lambda>
+    lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function <lambda>.<locals>.<lambda> at 0x7f330447c860>, x = [1.0]
+delta = 1e-05, method = 'central'
+
+    def numerical_gradient(f: Callable[[np.ndarray], float], x: np.ndarray, delta: float = 1e-5,
+                           method: str = "central") -> np.ndarray:
+        """Gradient số của f: R^n -> R (x có thể là mảng bất kỳ shape, kết quả cùng shape).
+    
+        central: df/dx_i ~ [f(x + d e_i) - f(x - d e_i)] / (2d)   sai số o(d^2)
+        forward: df/dx_i ~ [f(x + d e_i) - f(x)] / d               sai số o(d)
+        Độ phức tạp: 2n (central) hoặc n+1 (forward) lần gọi f.
+        """
+        if method not in ("central", "forward"):
+            raise ValueError(f"method phải là 'central' hoặc 'forward', nhận {method!r}")
+        _check_delta(delta)
+        base = _check_point(x)
+        grad = np.zeros_like(base)
+        f0 = float(f(base.copy())) if method == "forward" else 0.0
+        for idx in np.ndindex(base.shape):
+            plus = base.copy(); plus[idx] += delta
+            if method == "central":
+                minus = base.copy(); minus[idx] -= delta
+>               grad[idx] = (float(f(plus)) - float(f(minus))) / (2.0 * delta)
+                             ^^^^^^^^^^^^^^
+E               TypeError: only length-1 arrays can be converted to Python scalars
+
+chapters/ch3_matrix_calculus/src/ch3calc/numerical.py:42: TypeError
+________________________ test_invalid_inputs[<lambda>4] ________________________
+
+fn = <function <lambda> at 0x7f330475e5c0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>5] ________________________
+
+fn = <function <lambda> at 0x7f330475e660>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>6] ________________________
+
+fn = <function <lambda> at 0x7f330475e700>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>7] ________________________
+
+fn = <function <lambda> at 0x7f330475e7a0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>8] ________________________
+
+fn = <function <lambda> at 0x7f330475e840>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+________________________ test_invalid_inputs[<lambda>9] ________________________
+
+fn = <function <lambda> at 0x7f330475e8e0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>10] ________________________
+
+fn = <function <lambda> at 0x7f330475e980>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>11] ________________________
+
+fn = <function <lambda> at 0x7f330475ea20>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>12] ________________________
+
+fn = <function <lambda> at 0x7f330475eac0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>13] ________________________
+
+fn = <function <lambda> at 0x7f330475eb60>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>14] ________________________
+
+fn = <function <lambda> at 0x7f330475ec00>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>15] ________________________
+
+fn = <function <lambda> at 0x7f330475eca0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>16] ________________________
+
+fn = <function <lambda> at 0x7f330475ed40>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>17] ________________________
+
+fn = <function <lambda> at 0x7f330475ede0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>20] ________________________
+
+fn = <function <lambda> at 0x7f330475efc0>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+_______________________ test_invalid_inputs[<lambda>21] ________________________
+
+fn = <function <lambda> at 0x7f330475f060>
+
+    @pytest.mark.parametrize('fn', [lambda: c.numerical_gradient(lambda x: np.sum(x*x),[np.nan]),
+        lambda: c.numerical_jacobian(lambda x: [[x[0]]],[1.]),
+        lambda: c.numerical_jacobian(lambda x: [x[0]] if x[0]>0 else [0.,1.],[0.]),
+        lambda: c.numerical_gradient(lambda x: np.array([1.,2.]),[1.]),
+        lambda: c.numerical_hessian(lambda x: np.inf,[1.]),
+        lambda: c.grad_a_dot_x([np.nan],[1.]),
+        lambda: c.grad_frobenius_sq(np.empty((0,2))),
+        lambda: c.chain_rule([[np.inf]],[[1.]]),
+        lambda: c.product_rule([[1.]],[[1.]],[np.nan],[1.]),
+        lambda: c.det_gauss([[np.nan]]),
+        lambda: c.solve_gauss([[1.]],[np.inf]),
+        lambda: c.ridge_loss([[1.]],[np.nan],[1.],0.),
+        lambda: c.ridge_grad([[1.]],[1.],[np.inf],0.),
+        lambda: c.ridge_hessian(np.empty((0,2)),0.),
+        lambda: c.is_positive_definite(np.empty((0,0))),
+        lambda: c.is_positive_definite([[1.]],tol=-1.),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.,2.],[0.]),
+        lambda: c.taylor2(lambda x: 1.,lambda x: [1.],lambda x: [[1.,2.]],[0.]),
+        lambda: c.taylor1(lambda x: 1.,lambda x: [1.],[0.])([[1.]]),
+        lambda: c.convergence_order([1.,1.],[2.,3.]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [[2.]], [1.],[1e-3]),
+        lambda: c.error_vs_delta(lambda x: x[0]**2,lambda x: [2.], [1.],[]),
+    ])
+    def test_invalid_inputs(fn):
+>       with pytest.raises(ValueError): fn()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:68: Failed
+______________________ test_gauss_scaled_oracle[1e-15-1] _______________________
+
+n = 1, scale = 1e-15
+
+    @pytest.mark.parametrize('n',[1,2,4])
+    @pytest.mark.parametrize('scale',[1.,1e-15])
+    def test_gauss_scaled_oracle(n,scale):
+        rng=np.random.default_rng(3); A=(rng.normal(size=(n,n))+n*np.eye(n))*scale; b=rng.normal(size=n)*scale
+>       np.testing.assert_allclose(c.solve_gauss(A,b),np.linalg.solve(A,b),rtol=1e-10,atol=1e-10)
+                                   ^^^^^^^^^^^^^^^^^^
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = array([[3.04091912e-15]]), b = array([-2.55566503e-15])
+
+    def solve_gauss(A: np.ndarray, b: np.ndarray) -> np.ndarray:
+        """Giải Ax = b bằng khử Gauss + thế ngược, có pivot một phần. O(n^3).
+    
+        Ném ValueError nếu A suy biến hoặc sai kích thước.
+        """
+        M = _as_square(A)
+        n = M.shape[0]
+        v = np.asarray(b, dtype=np.float64).copy()
+        if v.shape != (n,):
+            raise ValueError(f"b phải có shape ({n},), nhận {v.shape}")
+        scale = max(1.0, float(np.max(np.abs(M))))
+        for k in range(n):
+            p = k + int(np.argmax(np.abs(M[k:, k])))
+            if abs(M[p, k]) < _TOL * scale:
+>               raise ValueError("ma trận suy biến, không giải được")
+E               ValueError: ma trận suy biến, không giải được
+
+chapters/ch3_matrix_calculus/src/ch3calc/_linalg.py:55: ValueError
+______________________ test_gauss_scaled_oracle[1e-15-2] _______________________
+
+n = 2, scale = 1e-15
+
+    @pytest.mark.parametrize('n',[1,2,4])
+    @pytest.mark.parametrize('scale',[1.,1e-15])
+    def test_gauss_scaled_oracle(n,scale):
+        rng=np.random.default_rng(3); A=(rng.normal(size=(n,n))+n*np.eye(n))*scale; b=rng.normal(size=n)*scale
+>       np.testing.assert_allclose(c.solve_gauss(A,b),np.linalg.solve(A,b),rtol=1e-10,atol=1e-10)
+                                   ^^^^^^^^^^^^^^^^^^
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = array([[ 4.04091912e-15, -2.55566503e-15],
+       [ 4.18098847e-16,  1.43223039e-15]])
+b = array([-4.52649292e-16, -2.15597163e-16])
+
+    def solve_gauss(A: np.ndarray, b: np.ndarray) -> np.ndarray:
+        """Giải Ax = b bằng khử Gauss + thế ngược, có pivot một phần. O(n^3).
+    
+        Ném ValueError nếu A suy biến hoặc sai kích thước.
+        """
+        M = _as_square(A)
+        n = M.shape[0]
+        v = np.asarray(b, dtype=np.float64).copy()
+        if v.shape != (n,):
+            raise ValueError(f"b phải có shape ({n},), nhận {v.shape}")
+        scale = max(1.0, float(np.max(np.abs(M))))
+        for k in range(n):
+            p = k + int(np.argmax(np.abs(M[k:, k])))
+            if abs(M[p, k]) < _TOL * scale:
+>               raise ValueError("ma trận suy biến, không giải được")
+E               ValueError: ma trận suy biến, không giải được
+
+chapters/ch3_matrix_calculus/src/ch3calc/_linalg.py:55: ValueError
+______________________ test_gauss_scaled_oracle[1e-15-4] _______________________
+
+n = 4, scale = 1e-15
+
+    @pytest.mark.parametrize('n',[1,2,4])
+    @pytest.mark.parametrize('scale',[1.,1e-15])
+    def test_gauss_scaled_oracle(n,scale):
+        rng=np.random.default_rng(3); A=(rng.normal(size=(n,n))+n*np.eye(n))*scale; b=rng.normal(size=n)*scale
+>       np.testing.assert_allclose(c.solve_gauss(A,b),np.linalg.solve(A,b),rtol=1e-10,atol=1e-10)
+                                   ^^^^^^^^^^^^^^^^^^
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = array([[ 6.04091912e-15, -2.55566503e-15,  4.18098847e-16,
+        -5.67769606e-16],
+       [-4.52649292e-16,  3.78440...61e-15,
+        -3.52630794e-16],
+       [-2.81287418e-16, -6.68046346e-16, -1.05515055e-15,
+         3.60919902e-15]])
+b = array([ 4.81945389e-16, -2.38553607e-16,  9.57758703e-16, -1.99802129e-16])
+
+    def solve_gauss(A: np.ndarray, b: np.ndarray) -> np.ndarray:
+        """Giải Ax = b bằng khử Gauss + thế ngược, có pivot một phần. O(n^3).
+    
+        Ném ValueError nếu A suy biến hoặc sai kích thước.
+        """
+        M = _as_square(A)
+        n = M.shape[0]
+        v = np.asarray(b, dtype=np.float64).copy()
+        if v.shape != (n,):
+            raise ValueError(f"b phải có shape ({n},), nhận {v.shape}")
+        scale = max(1.0, float(np.max(np.abs(M))))
+        for k in range(n):
+            p = k + int(np.argmax(np.abs(M[k:, k])))
+            if abs(M[p, k]) < _TOL * scale:
+>               raise ValueError("ma trận suy biến, không giải được")
+E               ValueError: ma trận suy biến, không giải được
+
+chapters/ch3_matrix_calculus/src/ch3calc/_linalg.py:55: ValueError
+=============================== warnings summary ===============================
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>12]
+  /mnt/data/work_ch3/pack/bai-tap-lon/chapters/ch3_matrix_calculus/src/ch3calc/ridge.py:33: RuntimeWarning: invalid value encountered in multiply
+    return 2.0 * X.T @ (X @ w - y) + 2.0 * lam * w
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>19]
+  /opt/pyvenv/lib/python3.13/site-packages/numpy/lib/_polynomial_impl.py:674: RuntimeWarning: invalid value encountered in divide
+    lhs /= scale
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>0] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>1] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>3] - TypeError: only length-1 arrays can be converted to Python scalars
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>4] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>5] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>6] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>7] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>8] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>9] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>10] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>11] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>12] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>13] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>14] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>15] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>16] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>17] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>20] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_invalid_inputs[<lambda>21] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_gauss_scaled_oracle[1e-15-1] - ValueError: ma trận suy biến, không giải được
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_gauss_scaled_oracle[1e-15-2] - ValueError: ma trận suy biến, không giải được
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_gauss_scaled_oracle[1e-15-4] - ValueError: ma trận suy biến, không giải được
+23 failed, 54 passed, 2 warnings in 1.08s
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  5 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value

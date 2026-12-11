@@ -1,0 +1,18 @@
+........................................................................ [ 80%]
+................F                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_small_nonsymmetric_is_not_pd _______________________
+
+    def test_small_nonsymmetric_is_not_pd():
+        H=np.array([[2.,1.],[0.,2.]])*1e-15
+>       assert not c.is_positive_definite(H)
+E       assert not True
+E        +  where True = <function is_positive_definite at 0x7f1efe22d760>(array([[2.e-15, 1.e-15],\n       [0.e+00, 2.e-15]]))
+E        +    where <function is_positive_definite at 0x7f1efe22d760> = c.is_positive_definite
+
+chapters/ch3_matrix_calculus/tests/test_audit_ch3.py:136: AssertionError
+=========================== short test summary info ============================
+FAILED chapters/ch3_matrix_calculus/tests/test_audit_ch3.py::test_small_nonsymmetric_is_not_pd - assert not True
+ +  where True = <function is_positive_definite at 0x7f1efe22d760>(array([[2.e-15, 1.e-15],\n       [0.e+00, 2.e-15]]))
+ +    where <function is_positive_definite at 0x7f1efe22d760> = c.is_positive_definite
+1 failed, 88 passed in 1.08s

@@ -1,0 +1,5 @@
+# Phiên bản thực tế trong môi trường Python 3.13.5 (không phải khóa Python 3.10)
+numpy==2.3.5
+sympy==1.14.0
+matplotlib==3.10.8
+pytest==9.0.2
