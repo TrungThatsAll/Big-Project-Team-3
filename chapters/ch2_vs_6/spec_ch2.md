@@ -1,6 +1,7 @@
 # SPEC – Chương 2: Không gian vector & Ánh xạ tuyến tính
 
-Phạm vi: `ch2_polynomial_derivative.py` (Bài 2.1) và `ch2_pca.py` (Bài 2.2).
+Phạm vi: `ch2_polynomial_derivative.py` (Bài 2.1), `ch2_pca.py` (Bài 2.2),
+`ch2_gram_schmidt.py` (Bài 2.3), `ch2_cholesky.py` (Bài 2.4).
 Quy ước: mọi mảng đầu vào là số thực, không mutate, `tol` mặc định `1e-10`.
 
 ## Bài 2.1 – Ánh xạ đạo hàm `f: P3[x] → P2[x]`, `f(p) = p'`
@@ -84,3 +85,60 @@ Oracle:
 
 Edge cases: dữ liệu hằng, `N=1`, `k=0`, `k>d`, `X` 1D, NaN/inf, gọi `transform` trước `fit`,
 input không đổi sau khi gọi.
+
+## Bài 2.3 – Gram–Schmidt & phân rã QR
+
+Cho `A ∈ R^{m×n}`, `m ≥ n`, các cột độc lập tuyến tính:
+
+```text
+vⱼ = aⱼ - Σ_{i<j} ⟨aⱼ, qᵢ⟩ qᵢ
+rⱼⱼ = ‖vⱼ‖₂ ,  qⱼ = vⱼ / rⱼⱼ
+A = Q R,  QᵀQ = Iₙ,  R tam giác trên, diag(R) > 0
+Bình phương tối thiểu: min‖Ax-b‖₂ → R x = Qᵀb
+```
+
+| API | Vào | Ra |
+|---|---|---|
+| `modified_gram_schmidt(A, tol)` | `A (m,n)`, `m≥n` | `(Q (m,n), R (n,n))` |
+| `least_squares_qr(A, b, tol)` | `A (m,n)`, `b (m,)` | `x (n,)` |
+
+Ràng buộc:
+- **Cấm** `np.linalg.norm/qr`, `np.linalg.eigh`, `scipy.linalg.*`.
+- Trực giao hóa lại 1 lần để giảm mất trực giao do làm tròn.
+- Ném `ValueError` khi `m<n`, cột phụ thuộc tuyến tính (`‖vⱼ‖ ≤ tol`), shape/NaN sai.
+- Độ phức tạp `O(m·n²)`.
+
+Oracle: tính tay `A=[[3,4],[0,5]]` → `Q=I`, `R=A`; `A=QR`, `QᵀQ=I`, `R` tam giác trên;
+`|R|` so `np.linalg.qr`; nghiệm so `np.linalg.lstsq`.
+Edge cases: cột phụ thuộc, cột 0, `m<n`, `b` sai shape, NaN, input bất biến.
+
+## Bài 2.4 – Cholesky & giải hệ xác định dương
+
+Cho `A ∈ R^{n×n}` đối xứng xác định dương:
+
+```text
+A = L Lᵀ,  lⱼⱼ = √(aⱼⱼ - Σ_{k<j} lⱼₖ²)
+lᵢⱼ = (aᵢⱼ - Σ_{k<j} lᵢₖ lⱼₖ) / lⱼⱼ        (i > j)
+Giải: L y = b (tiến), Lᵀ x = y (lùi)
+```
+
+| API | Vào | Ra |
+|---|---|---|
+| `cholesky(A, tol)` | `A (n,n)` SPD | `L (n,n)` tam giác dưới |
+| `solve_cholesky(A, b, tol)` | `A (n,n)`, `b (n,)` | `x (n,)` |
+
+Ràng buộc:
+- **Cấm** `np.linalg.cholesky/solve/inv`.
+- Ném `ValueError` khi A không vuông, không đối xứng (`tol`), pivot ≤ `tol`, NaN/inf.
+- Độ phức tạp `O(n³)`.
+- `tol` là quyết định số học: SPD theo nghĩa kiểm tra được, không phải chứng minh toán học.
+
+Oracle: tính tay `A=[[4,2],[2,3]]` → `L=[[2,0],[1,√2]]`; `LLᵀ=A`;
+so `np.linalg.cholesky`, nghiệm so `np.linalg.solve`; 1×1; input bất biến.
+
+## Dung sai kiểm thử
+
+- So sánh số: `atol=1e-8`, `rtol=1e-6` (riêng QR/Cholesky dùng `atol=1e-10` cho ma trận nhỏ).
+- Mọi dữ liệu ngẫu nhiên dùng `np.random.default_rng(seed)`.
+- `np.linalg.*` chỉ xuất hiện trong `test_ch2.py`, không trong source.
+

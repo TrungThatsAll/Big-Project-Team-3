@@ -8,14 +8,20 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from scipy.stats import t
+from scipy.stats import beta, t
 
+from ch6_bernoulli_map import bernoulli_credible_interval, bernoulli_map
 from ch6_confidence_interval import (
     confidence_interval_mean,
     sample_mean_and_unbiased_var,
     simulate_ci_coverage,
 )
 from ch6_mle_map import GaussianGenerativeClassifier, MAPRidgeRegression
+from ch6_poisson_mle import (
+    poisson_fisher_information,
+    poisson_mle,
+    poisson_wald_ci,
+)
 
 ROOT = Path(__file__).resolve().parent
 
@@ -38,6 +44,21 @@ def test_sample_variance_matches_numpy_oracle() -> None:
     assert sample_mean_and_unbiased_var(x)[1] == pytest.approx(
         np.var(x, ddof=1)
     )
+
+
+def test_sample_moments_n2() -> None:
+    """Biên: n=2 là mẫu nhỏ nhất, S'² = (x₁-x₂)²/2."""
+    mean_val, var_val = sample_mean_and_unbiased_var(np.array([1.0, 3.0]))
+    assert mean_val == pytest.approx(2.0)
+    assert var_val == pytest.approx(2.0)
+
+
+def test_coverage_n100_is_tight() -> None:
+    """Seed cố định: n=100 cho độ phủ sát mức danh nghĩa hơn n nhỏ."""
+    coverage = simulate_ci_coverage(
+        true_mu=0.0, true_sigma=1.0, n=100, M=500, confidence=0.95, seed=7
+    )
+    assert 0.92 <= coverage <= 0.98
 
 
 def test_confidence_interval_matches_scipy_oracle() -> None:
@@ -251,6 +272,118 @@ def test_ridge_does_not_mutate_input() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Bài 6.3 – MLE Poisson
+# ---------------------------------------------------------------------------
+
+
+def test_poisson_mle_manual_oracle() -> None:
+    """Oracle tính tay: x=[0..4] → λ̂=2; I(2)=n/λ=2.5."""
+    x = np.array([0.0, 1.0, 2.0, 3.0, 4.0])
+    assert poisson_mle(x) == pytest.approx(2.0)
+    assert poisson_fisher_information(2.0, 5) == pytest.approx(2.5)
+
+
+def test_poisson_mle_matches_numpy_oracle() -> None:
+    """Oracle thư viện: λ̂ = np.mean (seed cố định)."""
+    x = np.random.default_rng(21).poisson(4.0, size=200).astype(float)
+    assert poisson_mle(x) == pytest.approx(np.mean(x))
+
+
+def test_poisson_wald_ci_matches_formula_oracle() -> None:
+    """Oracle công thức: λ̂ ± 1.95996·√(λ̂/n)."""
+    x = np.array([2.0, 3.0, 4.0, 5.0, 6.0])
+    lam = poisson_mle(x)
+    se = np.sqrt(lam / x.size)
+    z = 1.959963984540054
+    assert poisson_wald_ci(x, 0.95) == pytest.approx((lam - z * se, lam + z * se))
+
+
+def test_poisson_rejects_bad_samples() -> None:
+    """Biên: đếm âm/không nguyên, n<2, NaN, λ̂=0, confidence sai."""
+    with pytest.raises(ValueError):
+        poisson_mle(np.array([1.0, -1.0]))
+    with pytest.raises(ValueError):
+        poisson_mle(np.array([1.5, 2.0]))
+    with pytest.raises(ValueError):
+        poisson_mle(np.array([1.0]))
+    with pytest.raises(ValueError, match="NaN"):
+        poisson_mle(np.array([1.0, np.nan]))
+    with pytest.raises(ValueError):
+        poisson_wald_ci(np.array([0.0, 0.0]))
+    with pytest.raises(ValueError):
+        poisson_wald_ci(np.array([1.0, 2.0]), confidence=1.2)
+    with pytest.raises(ValueError):
+        poisson_fisher_information(0.0, 10)
+    with pytest.raises(ValueError):
+        poisson_fisher_information(2.0, 0)
+
+
+def test_poisson_does_not_mutate_input() -> None:
+    """Bất biến: mẫu đếm không bị thay đổi."""
+    x = np.array([1.0, 2.0, 3.0])
+    backup = x.copy()
+    poisson_mle(x)
+    poisson_wald_ci(x)
+    assert np.array_equal(x, backup)
+
+
+# ---------------------------------------------------------------------------
+# Bài 6.4 – MAP Bernoulli + Beta prior
+# ---------------------------------------------------------------------------
+
+
+def test_bernoulli_map_manual_oracle() -> None:
+    """Oracle tính tay: y=[1,1,0], α=β=1 → α'=3, β'=2, mean=0.6, MAP=2/3."""
+    y = np.array([1.0, 1.0, 0.0])
+    res = bernoulli_map(y, alpha=1.0, beta=1.0)
+    assert res["alpha_post"] == pytest.approx(3.0)
+    assert res["beta_post"] == pytest.approx(2.0)
+    assert res["posterior_mean"] == pytest.approx(0.6)
+    assert res["map"] == pytest.approx(2.0 / 3.0)
+
+
+def test_bernoulli_credible_interval_matches_beta_oracle() -> None:
+    """Oracle thư viện: credible interval khớp scipy.stats.beta.interval."""
+    y = np.array([1.0, 0.0, 1.0, 1.0])
+    lo, hi = bernoulli_credible_interval(y, alpha=2.0, beta=3.0, confidence=0.9)
+    expected = beta.interval(0.9, 2.0 + 3, 3.0 + 1)
+    assert (lo, hi) == pytest.approx(expected)
+
+
+def test_bernoulli_map_boundary_modes() -> None:
+    """Biên: mode nằm ở biên 0/1 khi một tham số hậu nghiệm ≤ 1."""
+    assert bernoulli_map(np.ones(4), alpha=1.0, beta=1.0)["map"] == pytest.approx(1.0)
+    assert bernoulli_map(np.zeros(4), alpha=1.0, beta=1.0)["map"] == pytest.approx(0.0)
+
+
+def test_bernoulli_validation() -> None:
+    """Biên: nhãn không nhị phân, rỗng, α/β≤0, confidence sai, NaN."""
+    with pytest.raises(ValueError):
+        bernoulli_map(np.array([0.0, 2.0]))
+    with pytest.raises(ValueError):
+        bernoulli_map(np.array([]))
+    with pytest.raises(ValueError):
+        bernoulli_map(np.array([0.0, 1.0]), alpha=0.0)
+    with pytest.raises(ValueError):
+        bernoulli_map(np.array([0.0, 1.0]), beta=-1.0)
+    with pytest.raises(ValueError):
+        bernoulli_credible_interval(np.array([0.0, 1.0]), confidence=0.0)
+    with pytest.raises(ValueError, match="NaN"):
+        bernoulli_map(np.array([0.0, np.nan]))
+    with pytest.raises(ValueError):
+        bernoulli_map(np.array([[0.0, 1.0]]))
+
+
+def test_bernoulli_does_not_mutate_input() -> None:
+    """Bất biến: mảng nhãn không bị thay đổi."""
+    y = np.array([0.0, 1.0, 1.0])
+    backup = y.copy()
+    bernoulli_map(y)
+    bernoulli_credible_interval(y)
+    assert np.array_equal(y, backup)
+
+
+# ---------------------------------------------------------------------------
 # RULES: không dùng hàm giải sẵn trong source Chương 6
 # ---------------------------------------------------------------------------
 
@@ -275,10 +408,17 @@ def _attribute_chain(node: ast.AST) -> str:
     return ".".join(reversed(parts))
 
 
+def _ch6_source_files() -> list[Path]:
+    """Mọi file nguồn ch6_*.py (bỏ file test)."""
+    return sorted(
+        path for path in ROOT.glob("ch6_*.py") if not path.name.startswith("test_")
+    )
+
+
 def test_no_banned_solver_calls_in_ch6_source() -> None:
-    """AST: source Ch6 không gọi các hàm bị RULES cấm."""
-    for name in ("ch6_confidence_interval.py", "ch6_mle_map.py"):
-        tree = ast.parse((ROOT / name).read_text(encoding="utf-8"))
+    """AST: mọi source ch6_*.py không gọi các hàm bị RULES cấm."""
+    for path in _ch6_source_files():
+        tree = ast.parse(path.read_text(encoding="utf-8"))
         chains = [
             _attribute_chain(node)
             for node in ast.walk(tree)
@@ -289,4 +429,4 @@ def test_no_banned_solver_calls_in_ch6_source() -> None:
             for chain in chains
             if chain in BANNED_CHAINS or chain.startswith(BANNED_PREFIXES)
         ]
-        assert not offenders, f"{name} dùng hàm bị cấm: {offenders}"
+        assert not offenders, f"{path.name} dùng hàm bị cấm: {offenders}"

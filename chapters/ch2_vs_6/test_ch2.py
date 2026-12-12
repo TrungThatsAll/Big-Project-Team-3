@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from ch2_cholesky import cholesky, solve_cholesky
+from ch2_gram_schmidt import least_squares_qr, modified_gram_schmidt
 from ch2_pca import CustomPCA, symmetric_eigh
 from ch2_polynomial_derivative import (
     analyze_polynomial_derivative,
@@ -85,6 +87,17 @@ def test_derivative_map_ground_truth() -> None:
         res["A_prime"],
         [[3.0, 0.0, 0.0, 0.0], [0.0, 2.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]],
     )
+
+
+def test_derivative_change_of_basis_consistent() -> None:
+    """Oracle: A' = P2^-1 A P1, P1/P2 khả nghịch, A' cùng hạng với A."""
+    res = analyze_polynomial_derivative()
+    assert np.allclose(res["P1"] @ res["P1"].T, np.eye(4))
+    assert np.allclose(res["P2"] @ res["P2"].T, np.eye(3))
+    assert np.allclose(
+        res["A_prime"], inverse_matrix(res["P2"]) @ res["A"] @ res["P1"]
+    )
+    assert len(rref_and_pivots(res["A_prime"])[1]) == res["dim_im"]
 
 
 # ---------------------------------------------------------------------------
@@ -164,6 +177,153 @@ def test_symmetric_eigh_rejects_nonsymmetric() -> None:
         symmetric_eigh(np.array([[1.0, 2.0], [0.0, 1.0]]))
 
 
+def test_symmetric_eigh_manual_2x2() -> None:
+    """Oracle tính tay: [[1,1],[1,2]] → λ = (3 ± √5)/2."""
+    A = np.array([[1.0, 1.0], [1.0, 2.0]])
+    values, vectors = symmetric_eigh(A)
+    expected = np.array([(3.0 + np.sqrt(5.0)) / 2.0, (3.0 - np.sqrt(5.0)) / 2.0])
+    assert np.allclose(values, expected)
+    assert np.allclose(vectors.T @ vectors, np.eye(2), atol=1e-12)
+    assert np.allclose(vectors @ np.diag(values) @ vectors.T, A, atol=1e-12)
+
+
+def test_symmetric_eigh_random_seed_is_invariant() -> None:
+    """Bất biến (seed cố định): QᵀAQ chéo, Q trực giao, dựng lại được A."""
+    rng = np.random.default_rng(404)
+    M = rng.normal(size=(6, 6))
+    A = M + M.T
+    values, vectors = symmetric_eigh(A)
+    assert np.allclose(vectors.T @ A @ vectors, np.diag(values), atol=1e-9)
+    assert np.allclose(vectors @ np.diag(values) @ vectors.T, A, atol=1e-9)
+    assert np.allclose(vectors.T @ vectors, np.eye(6), atol=1e-10)
+
+
+def test_inverse_random_matches_numpy_oracle() -> None:
+    """Oracle thư viện (seed cố định): P⁻¹ khớp np.linalg.inv."""
+    rng = np.random.default_rng(77)
+    P = rng.normal(size=(5, 5)) + 5.0 * np.eye(5)
+    assert np.allclose(inverse_matrix(P), np.linalg.inv(P), atol=1e-10)
+
+
+def test_inverse_requires_row_swap() -> None:
+    """Biên: ma trận hoán vị [[0,1],[1,0]] vẫn khả nghịch."""
+    P = np.array([[0.0, 1.0], [1.0, 0.0]])
+    assert np.allclose(inverse_matrix(P), P)
+
+
+# ---------------------------------------------------------------------------
+# Bài 2.3 – Gram–Schmidt & QR
+# ---------------------------------------------------------------------------
+
+
+def test_gram_schmidt_manual_oracle() -> None:
+    """Oracle tính tay: A tam giác trên → Q = I, R = A."""
+    A = np.array([[3.0, 4.0], [0.0, 5.0]])
+    Q, R = modified_gram_schmidt(A)
+    assert np.allclose(Q, np.eye(2))
+    assert np.allclose(R, A)
+
+
+def test_gram_schmidt_properties_and_numpy_oracle() -> None:
+    """Bất biến A=QR, QᵀQ=I; |R| khớp np.linalg.qr (seed cố định)."""
+    rng = np.random.default_rng(2026)
+    A = rng.normal(size=(12, 5))
+    Q, R = modified_gram_schmidt(A)
+    assert np.allclose(Q @ R, A, atol=1e-10)
+    assert np.allclose(Q.T @ Q, np.eye(5), atol=1e-10)
+    assert np.allclose(R, np.triu(R))
+    assert np.all(np.diag(R) > 0)
+    _, r_np = np.linalg.qr(A)
+    assert np.allclose(np.abs(R), np.abs(r_np), atol=1e-8)
+
+
+def test_least_squares_qr_matches_lstsq_oracle() -> None:
+    """Oracle thư viện: nghiệm QR khớp np.linalg.lstsq."""
+    rng = np.random.default_rng(99)
+    A = np.column_stack([np.ones(40), rng.normal(size=(40, 3))])
+    b = A @ np.array([1.0, -2.0, 0.5, 3.0]) + rng.normal(0, 0.01, size=40)
+    expected = np.linalg.lstsq(A, b, rcond=None)[0]
+    assert np.allclose(least_squares_qr(A, b), expected, atol=1e-10)
+
+
+def test_gram_schmidt_edge_cases() -> None:
+    """Biên: cột phụ thuộc, cột 0, m<n, NaN, sai shape của b."""
+    with pytest.raises(ValueError, match="phụ thuộc"):
+        modified_gram_schmidt(np.array([[1.0, 2.0], [2.0, 4.0]]))
+    with pytest.raises(ValueError, match="phụ thuộc"):
+        modified_gram_schmidt(np.array([[0.0], [0.0]]))
+    with pytest.raises(ValueError):
+        modified_gram_schmidt(np.array([[1.0, 2.0, 3.0], [0.0, 1.0, 2.0]]))
+    with pytest.raises(ValueError, match="NaN"):
+        modified_gram_schmidt(np.array([[1.0, np.nan], [0.0, 1.0]]))
+    with pytest.raises(ValueError):
+        least_squares_qr(np.eye(2), np.array([1.0, 2.0, 3.0]))
+
+
+def test_gram_schmidt_does_not_mutate_input() -> None:
+    """Bất biến: A không bị thay đổi."""
+    A = np.array([[3.0, 4.0], [0.0, 5.0]])
+    backup = A.copy()
+    modified_gram_schmidt(A)
+    assert np.array_equal(A, backup)
+
+
+# ---------------------------------------------------------------------------
+# Bài 2.4 – Cholesky
+# ---------------------------------------------------------------------------
+
+
+def test_cholesky_manual_oracle() -> None:
+    """Oracle tính tay: A=[[4,2],[2,3]] → L=[[2,0],[1,√2]]."""
+    A = np.array([[4.0, 2.0], [2.0, 3.0]])
+    L = cholesky(A)
+    assert np.allclose(L, [[2.0, 0.0], [1.0, np.sqrt(2.0)]])
+    assert np.allclose(L @ L.T, A)
+
+
+def test_cholesky_matches_numpy_oracle() -> None:
+    """Oracle thư viện: L khớp np.linalg.cholesky (seed cố định)."""
+    rng = np.random.default_rng(11)
+    M = rng.normal(size=(8, 8))
+    A = M @ M.T + 8.0 * np.eye(8)
+    assert np.allclose(cholesky(A), np.linalg.cholesky(A), atol=1e-10)
+
+
+def test_solve_cholesky_matches_numpy_oracle() -> None:
+    """Oracle thư viện: nghiệm khớp np.linalg.solve và residual ≈ 0."""
+    rng = np.random.default_rng(5)
+    M = rng.normal(size=(6, 6))
+    A = M @ M.T + 6.0 * np.eye(6)
+    b = rng.normal(size=6)
+    x = solve_cholesky(A, b)
+    assert np.allclose(x, np.linalg.solve(A, b), atol=1e-10)
+    assert np.allclose(A @ x, b, atol=1e-10)
+
+
+def test_cholesky_edge_cases() -> None:
+    """Biên: không đối xứng, không xác định dương, 1×1, NaN, sai shape."""
+    with pytest.raises(ValueError, match="đối xứng"):
+        cholesky(np.array([[1.0, 2.0], [0.0, 1.0]]))
+    with pytest.raises(ValueError, match="xác định dương"):
+        cholesky(np.array([[1.0, 2.0], [2.0, 1.0]]))
+    with pytest.raises(ValueError):
+        cholesky(np.array([[1.0, 0.0]]))
+    with pytest.raises(ValueError, match="NaN"):
+        cholesky(np.array([[np.nan]]))
+    with pytest.raises(ValueError):
+        solve_cholesky(np.eye(2), np.array([1.0, 2.0, 3.0]))
+    assert np.allclose(cholesky(np.array([[9.0]])), [[3.0]])
+
+
+def test_cholesky_does_not_mutate_input() -> None:
+    """Bất biến: A không bị thay đổi."""
+    A = np.array([[4.0, 2.0], [2.0, 3.0]])
+    backup = A.copy()
+    cholesky(A)
+    solve_cholesky(A, np.array([1.0, 0.0]))
+    assert np.array_equal(A, backup)
+
+
 # ---------------------------------------------------------------------------
 # RULES: không dùng hàm giải sẵn trong source Chương 2
 # ---------------------------------------------------------------------------
@@ -181,10 +341,17 @@ def _attribute_chain(node: ast.AST) -> str:
     return ".".join(reversed(parts))
 
 
+def _ch2_source_files() -> list[Path]:
+    """Mọi file nguồn ch2_*.py (bỏ file test)."""
+    return sorted(
+        path for path in ROOT.glob("ch2_*.py") if not path.name.startswith("test_")
+    )
+
+
 def test_no_banned_solver_calls_in_ch2_source() -> None:
-    """AST: source Ch2 không gọi np.linalg.*, scipy.linalg.* hay sklearn."""
-    for name in ("ch2_pca.py", "ch2_polynomial_derivative.py"):
-        tree = ast.parse((ROOT / name).read_text(encoding="utf-8"))
+    """AST: mọi source ch2_*.py không gọi np.linalg.*, scipy.linalg.* hay sklearn."""
+    for path in _ch2_source_files():
+        tree = ast.parse(path.read_text(encoding="utf-8"))
         chains = [
             _attribute_chain(node)
             for node in ast.walk(tree)
@@ -195,4 +362,4 @@ def test_no_banned_solver_calls_in_ch2_source() -> None:
             for chain in chains
             if chain.startswith(BANNED_PREFIXES)
         ]
-        assert not offenders, f"{name} dùng hàm bị cấm: {offenders}"
+        assert not offenders, f"{path.name} dùng hàm bị cấm: {offenders}"

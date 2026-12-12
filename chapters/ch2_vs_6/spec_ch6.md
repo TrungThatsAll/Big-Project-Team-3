@@ -1,6 +1,7 @@
 # SPEC – Chương 6: Đặc trưng mẫu & Ước lượng
 
-Phạm vi: `ch6_confidence_interval.py` (Bài 6.1) và `ch6_mle_map.py` (Bài 6.2).
+Phạm vi: `ch6_confidence_interval.py` (Bài 6.1), `ch6_mle_map.py` (Bài 6.2),
+`ch6_poisson_mle.py` (Bài 6.3), `ch6_bernoulli_map.py` (Bài 6.4).
 Quy ước: mảng đầu vào là số thực, không mutate, seed cố định khi có ngẫu nhiên.
 
 ## Bài 6.1 – Khoảng tin cậy cho μ và độ phủ Monte Carlo
@@ -78,3 +79,61 @@ Oracle (chỉ trong `test_ch6.py`):
 
 Edge cases: covariance suy biến (đặc trưng trùng nhau), refit đổi số lớp, nhãn chuỗi/float,
 `α = 0` + ma trận hạng thiếu, `α < 0`, `α = inf`, predict trước fit, sai số chiều.
+
+## Bài 6.3 – MLE Poisson
+
+Cho mẫu đếm `x₁..xₙ ~ Poisson(λ)`:
+
+```text
+ℓ(λ) = Σ (xᵢ log λ - λ - log xᵢ!)
+λ̂ = (1/n) Σ xᵢ
+I(λ) = n/λ ,  SE(λ̂) = √(λ̂/n)
+CI Wald = [max(0, λ̂ - z·SE), λ̂ + z·SE],  z = Φ⁻¹(1-(1-c)/2)
+```
+
+| API | Vào | Ra |
+|---|---|---|
+| `poisson_mle(x)` | đếm 1D, `n≥2` | `λ̂` |
+| `poisson_fisher_information(lam, n)` | `λ>0`, `n≥1` | `I(λ)` |
+| `poisson_wald_ci(x, confidence)` | đếm 1D, `c∈(0,1)` | `(lower, upper)` |
+
+Ràng buộc: **cấm** `np.var/cov/polyfit`, `np.linalg.lstsq`, `t.interval`, `norm.fit`;
+**được phép** `scipy.stats.norm.ppf`. Ném `ValueError` khi đếm âm/không nguyên,
+`n<2`, NaN/inf, `λ̂=0` (CI không xác định), `λ≤0`, `n<1`, confidence ngoài `(0,1)`.
+Cận dưới CI kẹp về 0. Độ phức tạp `O(n)`.
+
+Oracle: tính tay `x=[0,1,2,3,4]` → `λ̂=2`, `I(2,5)=2.5`; `λ̂=np.mean`;
+CI theo công thức với `z=1.95996`; seed cố định.
+
+## Bài 6.4 – MAP Bernoulli với tiên nghiệm Beta
+
+Cho `y₁..yₙ ∈ {0,1}`, `yᵢ ~ Bernoulli(p)`, tiên nghiệm `p ~ Beta(α, β)`:
+
+```text
+s = Σ yᵢ,  α' = α + s,  β' = β + n - s
+p | y ~ Beta(α', β')
+Trung bình hậu nghiệm = α'/(α'+β')
+MAP = (α'-1)/(α'+β'-2)  nếu α'>1 và β'>1
+      0 / 1             nếu một phía ≤ 1
+      0.5               nếu cả hai ≤ 1 (mode không xác định)
+Credible interval = [Beta.ppf((1-c)/2; α',β'), Beta.ppf((1+c)/2; α',β')]
+```
+
+| API | Vào | Ra |
+|---|---|---|
+| `bernoulli_map(y, alpha, beta)` | nhãn 0/1, `α,β>0` | dict: `n, successes, alpha_post, beta_post, posterior_mean, map` |
+| `bernoulli_credible_interval(y, alpha, beta, confidence)` | như trên + `c∈(0,1)` | `(lower, upper)` |
+
+Ràng buộc: **cấm** `np.var/cov`, `t.interval`, `norm.fit`; **được phép**
+`scipy.stats.beta.ppf`. Ném `ValueError` khi nhãn không nhị phân, mảng rỗng/2D,
+NaN/inf, `α,β≤0`, confidence ngoài `(0,1)`. Độ phức tạp `O(n)`.
+
+Oracle: tính tay `y=[1,1,0], α=β=1` → `α'=3, β'=2`, mean `0.6`, MAP `2/3`;
+credible interval so `scipy.stats.beta.interval`; mode biên 0/1.
+
+## Dung sai kiểm thử
+
+- So sánh số: `atol=1e-8`, `rtol=1e-6`; credible interval và CI so trực tiếp qua `pytest.approx`.
+- Mọi dữ liệu ngẫu nhiên dùng `np.random.default_rng(seed)`.
+- Hàm thư viện chỉ dùng trong `test_ch6.py` làm oracle, không trong source.
+

@@ -1,0 +1,7 @@
+﻿Hồi quy Chương 6: Ridge với alpha = 0 và XᵀX suy biến phải ném ValueError.
+
+Lệnh kiểm tra:
+python -c "from ch6_mle_map import MAPRidgeRegression; import numpy as np; MAPRidgeRegression(alpha=0.0).fit(np.array([[1.,2.],[2.,4.],[3.,6.]]), np.array([1.,2.,3.]))"
+
+Kết quả:
+ValueError: Ma trận A suy biến hoặc hệ vô nghiệm, không tìm được nghiệm duy nhất.

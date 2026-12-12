@@ -1,0 +1,15 @@
+﻿Hồi quy bug inverse_matrix (bug có sẵn trong bản gốc, đã sửa)
+
+Trước sửa: điều kiện len(pivots) < n không phát hiện [[1,2],[2,4]]
+vì pivot rơi vào khối I của ma trận bổ sung [P|I].
+Sau sửa: điều kiện pivots != list(range(n)).
+
+Lệnh kiểm tra:
+python -c "from ch2_polynomial_derivative import inverse_matrix; inverse_matrix([[1,2],[2,4]])"
+
+Kết quả:
+ValueError: Ma trận suy biến, không tồn tại nghịch đảo.
+
+Kiểm tra nghịch đảo hợp lệ [[0,1],[1,0]]:
+[[0. 1.]
+ [1. 0.]]
