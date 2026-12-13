@@ -58,3 +58,8 @@ Giữ nguyên nội dung 5 bài, API công khai và bộ 161 test. 67 ca hồi q
 
 ## Đối chiếu snapshot nhóm (13/12/2026)
 Đã đọc mathml.py và Flow chính thức của snapshot, bổ sung hợp đồng bản sao, docstring và scanner; không đổi công thức 5 bài. Hai lỗi thu thập test Ch3 (trùng basename và UTF-16) đã khắc phục. 8 ca tích hợp với Ch1, Ch5 kiểm chứng trên API thật. 299 test riêng Ch3 pass; 479 toàn repo khi loại pilot. Pilot chạy riêng 7 pass nhưng chạy chung lỗi import. Không xem đó là kết quả toàn repo sạch. Các trạng thái thiếu mathml.py ở phần trước là lịch sử. Hạn chế: chưa xác nhận đề với Trung, Cổng 2, duyệt chung, PEP8 toàn bộ và commit cập nhật; không bịa lại quá trình vibe coding từng hàm. Chi tiết: FLOW_EXECUTION.md, PROMPT_LOG.md, evidence/team3_*.txt.
+
+
+## 13/12/2026 – Đối chiếu requirements và Chương 4
+
+Đọc snapshot mới cùng ZIP Ch5, `requirements.txt`, RULES, README/spec/prompt log và mã/test Ch4. Tham khảo cách Ch4 có chương trình chạy ví dụ và log kết quả; bổ sung demo 5 bài (`scripts/run_examples_ch3.py`) và `TEST_RESULT.md` cho Ch3, không thêm bài xác suất vào Ch3. NumPy/SciPy/SymPy/Matplotlib/pytest đã có; `scikit-learn>=1.4` được đề xuất bổ sung cho Oracle Ch4. Python 3.10+ theo Flow, khuyến nghị 3.13.x đã kiểm thử. Không pin cứng môi trường của mọi thành viên. Ch3 299 pass; repo trừ Ch4/pilot 542 pass, Ch4 riêng 31 pass, pilot riêng 7 pass. Lệnh gốc vẫn 5 lỗi thu thập Ch4/pilot. Giữ nguyên mã toán học, API và tests. Xem TEST_RESULT.md và evidence/requirements_*.txt. Không tự xác nhận Cổng 2 hoặc nghiệm thu toàn repo.

@@ -16,3 +16,9 @@ Nhật ký các phiên trước được giữ nguyên trong [`prompts.md`](prom
 
 ## Gợi ý thực hành thêm (chưa thực hiện, không phải bằng chứng)
 Sinh viên chọn từng hàm trong `ORACLE_MAP.md`, gửi prompt theo mẫu 2 của Flow, tự giải thích bằng lời mình và ghi phản hồi thật. Nếu phát hiện sai, dùng mẫu 3 với input tối thiểu/actual/expected; thêm regression test trước khi sửa. Không copy mục này như lịch sử đã xảy ra.
+
+## Ch3-07 — Đối chiếu requirements và tham khảo Ch4/Ch5 (13/12/2026)
+- Công cụ: ChatGPT GPT-6.2. Yêu cầu thực tế: “đối chiếu vs file tổng và chương 4 oke rồi thì úp hợp nhất, Chương 3 của tui kham thảo chương 4 có gì cần thì thêm rồi hợp nhất chung lun”.
+- Đọc RULES, checklist, root requirements, mã/test/README Ch4, ZIP Ch5 và Ch3 hiện hành. Xác định thiếu scikit-learn cho Oracle Ch4; không thiếu dependency trực tiếp Ch3.
+- Chẩn đoán lệnh pytest toàn repo: thiếu đường dẫn src Ch4 và trùng tên mathml giữa Ch4, Ch5, pilot. Kiểm tra Ch4 và pilot riêng. Chỉ bổ sung dependency chung, demo gọi API sẵn có, README, báo cáo và log Ch3; không sinh lại hàm toán hoặc sửa test để pass.
+- Kết quả và hạn chế: xem TEST_RESULT.md. Lịch sử phiên cũ được giữ lại, không tạo prompt/commit giả. Chưa thực hiện push/merge trên GitHub.

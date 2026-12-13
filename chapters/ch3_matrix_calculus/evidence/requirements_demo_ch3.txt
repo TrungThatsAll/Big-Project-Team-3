@@ -1,0 +1,53 @@
+
+BAI 1 - Gradient va Hessian
+x = [1. 2. 3.] f = 20.0
+Gradient giai tich: [ 6. 11.  4.]
+Gradient sai phan: [ 6. 11.  4.]
+Hessian giai tich:
+ [[ 2.  2.  0.]
+ [ 2.  6. -1.]
+ [ 0. -1.  2.]]
+Hessian sai phan:
+ [[ 2.  2.  0.]
+ [ 2.  6. -1.]
+ [ 0. -1.  2.]]
+Hessian PD: True
+
+BAI 2 - Quy tac chuoi va tich
+Gradient g(f(x)) (n x m):
+ [[2. 0.]
+ [1. 3.]
+ [1. 8.]]
+Gradient f(x)^T g(x): [12.  6.]
+
+BAI 3 - Bang 9 dao ham
+a^T x : [1. 2.]
+Ax : [[1. 3.]
+ [2. 4.]]
+x^T A x : [12. 21.]
+||Ax-b||^2 : [46. 64.]
+trace(AX) : [[1. 3.]
+ [2. 4.]]
+trace(X^T AX) : [[ 4. 17.]
+ [10. 29.]]
+a^T X b : [[3. 4.]
+ [6. 8.]]
+||X||_F^2 : [[4. 2.]
+ [0. 6.]]
+det(X) : [[ 3. -0.]
+ [-1.  2.]]
+A = [[1. 2.]
+ [3. 4.]] X = [[2. 1.]
+ [0. 3.]] a = [1. 2.] b = [3. 4.] x = [1. 2.]
+
+BAI 4 - Ridge
+w* = [0.072619 1.670226] loss = 0.5839384878257156
+Gradient tai w*: [-0. -0.]
+Hessian:
+ [[ 8.2 20. ]
+ [20.  60.2]]
+
+BAI 5 - Taylor tai (0,0)
+x = [ 0.3 -0.4] f = 1.2433022950695027
+T1 = 1.3 T2 = 1.2650000000000001
+Sai so T1, T2: 0.056697704930497306 0.021697704930497386
