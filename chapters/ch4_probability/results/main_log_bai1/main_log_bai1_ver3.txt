@@ -1,0 +1,10 @@
+=== CHƯƠNG 4 - BÀI 1: TỔ HỢP AN TOÀN, BAYES & MONTE CARLO ===
+  1. Chạy toàn bộ đề mẫu & đề tự đặt theo spec.md (mặc định)
+  2. Tự nhập bài toán Tổ hợp / Chỉnh hợp / Nhị thức
+  3. Tự nhập bài toán Định lý Bayes + Monte Carlo
+Chọn chế độ (1/2/3, mặc định 1): 
+--- TỰ NHẬP BÀI TOÁN BAYES + MONTE CARLO ---
+Nhập vector priors (cách nhau bởi dấu cách, tổng = 1): Nhập vector likelihoods (cùng số phần tử, trong [0, 1]): Nhập số mẫu Monte Carlo N (mặc định 100000): Nhập seed (mặc định 42): 
+Giải tích:   P(B) = 0.03100000 | P(A_i|B) = [0.19354839 0.48387097 0.32258065]
+Monte Carlo: P(B) = 0.03045000 | P(A_i|B) = [0.1954023  0.49228243 0.31231527]
+Nhánh có xác suất hậu nghiệm cao nhất: A_2

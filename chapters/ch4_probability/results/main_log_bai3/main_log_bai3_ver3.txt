@@ -1,0 +1,13 @@
+=== CHƯƠNG 4 - BÀI 3: CHUẨN NHIỀU CHIỀU & CATEGORICAL NAIVE BAYES ===
+  1. Chạy toàn bộ đề mẫu & đề tự đặt ML theo spec.md (mặc định)
+  2. Tự nhập tham số phân phối Chuẩn nhiều chiều N(mu, cov)
+  3. Tự nhập mẫu thời tiết mới để dự đoán (Categorical Naive Bayes)
+Chọn chế độ (1/2/3, mặc định 1): 
+--- DỰ ĐOÁN THỜI TIẾT / CHƠI THỂ THAO (CATEGORICAL NAIVE BAYES) ---
+Quy ước mã hóa:
+  Outlook:     0=Sunny, 1=Overcast, 2=Rain
+  Temperature: 0=Hot,   1=Mild,     2=Cool
+  Humidity:    0=High,  1=Normal
+  Wind:        0=Weak,  1=Strong
+Nhập tham số làm trơn Laplace alpha (mặc định 1.0): Nhập 4 số nguyên (Outlook Temp Humidity Wind, ví dụ 1 0 0 0): 
+Kết quả: P(No)=0.837254, P(Yes)=0.162746 -> Dự đoán: No (Không chơi)

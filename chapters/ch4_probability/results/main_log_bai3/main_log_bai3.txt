@@ -1,0 +1,30 @@
+=== CHƯƠNG 4 - BÀI 3: CHUẨN NHIỀU CHIỀU & CATEGORICAL NAIVE BAYES ===
+  1. Chạy toàn bộ đề mẫu & đề tự đặt ML theo spec.md (mặc định)
+  2. Tự nhập tham số phân phối Chuẩn nhiều chiều N(mu, cov)
+  3. Tự nhập mẫu thời tiết mới để dự đoán (Categorical Naive Bayes)
+Chọn chế độ (1/2/3, mặc định 1): 
+======== BÀI 3.1: CHUẨN NHIỀU CHIỀU (CHOLESKY + BOX-MULLER) ========
+Kỳ vọng lý thuyết mu = [ 1. -2.]
+Hiệp phương sai lý thuyết cov =
+[[2.  0.8]
+ [0.8 1. ]]
+Nhân tử Cholesky L =
+[[1.414214 0.      ]
+ [0.565685 0.824621]]
+Ước lượng từ 100,000 mẫu (seed=42):
+  mu_hat  = [ 1.001623 -2.000178]  (||mu_hat - mu||_inf = 1.62e-03)
+  cov_hat =
+[[1.991526 0.800454]
+ [0.800454 1.006517]]
+  ||cov_hat - cov||_inf = 8.47e-03
+
+====== BÀI 3.2: CATEGORICAL NAIVE BAYES (ORACLE TÍNH TAY 4 MẪU) ======
+Với x_test = [0, 0] và [1, 1] (alpha = 1.0):
+  x = [0, 0] -> P(y|x) = [0.75 0.25], y_hat = 0
+  x = [1, 1] -> P(y|x) = [0.25 0.75], y_hat = 1
+
+===== BÀI 3.3: ĐỀ TỰ ĐẶT ML - PHÂN LOẠI THỜI TIẾT (14 MẪU, 4 ĐẶC TRƯNG) =====
+Độ chính xác trên tập huấn luyện (14 mẫu): 92.86%
+  Mẫu 1 [Overcast, Hot, High, Weak]: P(No)=0.248528, P(Yes)=0.751472 -> Dự đoán: Yes (1)
+  Mẫu 2 [Sunny, Hot, High, Strong]: P(No)=0.837254, P(Yes)=0.162746 -> Dự đoán: No (0)
+  Mẫu 3 [Rain, Cool, Normal, Weak]: P(No)=0.124142, P(Yes)=0.875858 -> Dự đoán: Yes (1)

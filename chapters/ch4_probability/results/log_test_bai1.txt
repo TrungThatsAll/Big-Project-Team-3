@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/trungtran/Documents/ch4_probability
+configfile: pytest.ini
+plugins: anyio-4.11.0
+collecting ... collected 6 items
+
+tests/test_bai1.py::test_solve_comb_and_bernoulli_against_oracle PASSED  [ 16%]
+tests/test_bai1.py::test_solve_bayes_workshops_oracle_and_mc PASSED      [ 33%]
+tests/test_bai1.py::test_solve_bayes_4_machines_oracle_and_convergence PASSED [ 50%]
+tests/test_bai1.py::test_bai1_edge_cases PASSED                          [ 66%]
+tests/test_bai1.py::test_cli_preset_mode_runs_cleanly PASSED             [ 83%]
+tests/test_bai1.py::test_no_banned_apis_in_main_bai1 PASSED              [100%]
+
+============================== 6 passed in 1.00s ===============================

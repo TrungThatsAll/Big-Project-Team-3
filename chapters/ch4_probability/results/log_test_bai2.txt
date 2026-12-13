@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/trungtran/Documents/ch4_probability
+configfile: pytest.ini
+plugins: anyio-4.11.0
+collecting ... collected 7 items
+
+tests/test_bai2.py::test_distributions_summary_vs_scipy_oracle PASSED    [ 14%]
+tests/test_bai2.py::test_investment_1d_and_large_shift_stability PASSED  [ 28%]
+tests/test_bai2.py::test_portfolio_2d_grid_search_and_counterexample PASSED [ 42%]
+tests/test_bai2.py::test_simulation_lln_clt_chebyshev_markov PASSED      [ 57%]
+tests/test_bai2.py::test_bai2_edge_cases PASSED                          [ 71%]
+tests/test_bai2.py::test_cli_preset_mode_runs_cleanly PASSED             [ 85%]
+tests/test_bai2.py::test_no_banned_apis_in_main_bai2 PASSED              [100%]
+
+============================== 7 passed in 0.87s ===============================

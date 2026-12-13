@@ -1,0 +1,7 @@
+=== CHƯƠNG 4 - BÀI 2: PHÂN PHỐI, SINH MẪU, BĐT & VECTOR 1D-2D ===
+  1. Chạy toàn bộ đề mẫu, ví dụ ngược & thí nghiệm mô phỏng (mặc định)
+  2. Tự nhập biến ngẫu nhiên rời rạc 1D
+  3. Tự nhập bảng phân phối đồng thời 2D & tối ưu danh mục
+Chọn chế độ (1/2/3, mặc định 1): 
+--- TỰ NHẬP BIẾN NGẪU NHIÊN RỜI RẠC 1D ---
+Nhập các giá trị x (cách nhau bởi dấu cách): Nhập các xác suất p (tổng = 1): Kết quả 1D: {'mean': 2.9000000000000004, 'var': 0.8900000000000001, 'std': 0.9433981132056605, 'mode': 3.0, 'median': 3.0}

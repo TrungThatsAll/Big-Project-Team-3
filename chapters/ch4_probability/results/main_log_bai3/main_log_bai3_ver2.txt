@@ -1,0 +1,17 @@
+=== CHƯƠNG 4 - BÀI 3: CHUẨN NHIỀU CHIỀU & CATEGORICAL NAIVE BAYES ===
+  1. Chạy toàn bộ đề mẫu & đề tự đặt ML theo spec.md (mặc định)
+  2. Tự nhập tham số phân phối Chuẩn nhiều chiều N(mu, cov)
+  3. Tự nhập mẫu thời tiết mới để dự đoán (Categorical Naive Bayes)
+Chọn chế độ (1/2/3, mặc định 1): 
+--- TỰ NHẬP PHÂN PHỐI CHUẨN NHIỀU CHIỀU N(mu, cov) ---
+Nhập vector kỳ vọng mu (cách nhau bởi dấu cách): Nhập ma trận hiệp phương sai đối xứng xác định dương (3x3):
+  Hàng 1:   Hàng 2:   Hàng 3: Nhập số mẫu N (mặc định 10000): Nhập seed (mặc định 42): 
+Cholesky L =
+[[1.       0.       0.      ]
+ [0.2      0.979796 0.      ]
+ [0.       0.306186 0.951972]]
+mu_hat  = [-0.005468  0.99031   2.003108]
+cov_hat =
+[[ 1.005655  0.193068 -0.007782]
+ [ 0.193068  1.000622  0.285848]
+ [-0.007782  0.285848  0.991045]]

@@ -1,0 +1,7 @@
+=== CHƯƠNG 4 - BÀI 2: PHÂN PHỐI, SINH MẪU, BĐT & VECTOR 1D-2D ===
+  1. Chạy toàn bộ đề mẫu, ví dụ ngược & thí nghiệm mô phỏng (mặc định)
+  2. Tự nhập biến ngẫu nhiên rời rạc 1D
+  3. Tự nhập bảng phân phối đồng thời 2D & tối ưu danh mục
+Chọn chế độ (1/2/3, mặc định 1): 
+--- TỰ NHẬP VECTOR NGẪU NHIÊN 2D & DANH MỤC TỐI ƯU ---
+Nhập giá trị X: Nhập giá trị Y:   Hàng xác suất ứng với X=3.0: [Lỗi đầu vào] Tổng xác suất đồng thời phải bằng 1 trong dung sai 1e-12, nhận được 0.400000000000000.

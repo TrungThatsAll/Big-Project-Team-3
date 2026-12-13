@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/trungtran/Documents/ch4_probability
+plugins: anyio-4.11.0
+collecting ... collected 12 items
+
+test_mathml.py::test_comb_perm_oracle_and_large_n PASSED                 [  8%]
+test_mathml.py::test_binomial_and_hypergeom_oracle PASSED                [ 16%]
+test_mathml.py::test_comb_binomial_edge_errors PASSED                    [ 25%]
+test_mathml.py::test_bayes_3_workshops_and_monte_carlo PASSED            [ 33%]
+test_mathml.py::test_bayes_4_machines_custom_and_edges PASSED            [ 41%]
+test_mathml.py::test_distributions_vs_scipy_oracle PASSED                [ 50%]
+test_mathml.py::test_inverse_sampling_and_inequalities PASSED            [ 58%]
+test_mathml.py::test_discrete_1d_stats_investment_and_large_shift PASSED [ 66%]
+test_mathml.py::test_discrete_2d_analysis_portfolio_and_counterexample PASSED [ 75%]
+test_mathml.py::test_cholesky_and_mvn_oracle_and_edges PASSED            [ 83%]
+test_mathml.py::test_categorical_naive_bayes_oracle_and_sklearn PASSED   [ 91%]
+test_mathml.py::test_no_banned_apis_in_mathml PASSED                     [100%]
+
+============================== 12 passed in 2.26s ==============================

@@ -1,0 +1,7 @@
+=== CHƯƠNG 4 - BÀI 1: TỔ HỢP AN TOÀN, BAYES & MONTE CARLO ===
+  1. Chạy toàn bộ đề mẫu & đề tự đặt theo spec.md (mặc định)
+  2. Tự nhập bài toán Tổ hợp / Chỉnh hợp / Nhị thức
+  3. Tự nhập bài toán Định lý Bayes + Monte Carlo
+Chọn chế độ (1/2/3, mặc định 1): 
+--- TỰ NHẬP TỔ HỢP / CHỈNH HỢP / NHỊ THỨC ---
+Nhập n (số nguyên >= 0): Nhập k (0 <= k <= n): Nhập xác suất p trong [0, 1]: [Lỗi đầu vào] Cần 0 <= k <= n, nhưng nhận được k=100 > n=2.

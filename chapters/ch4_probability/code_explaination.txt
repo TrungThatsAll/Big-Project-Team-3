@@ -1,0 +1,26 @@
+Vai trò: Trợ giảng hướng dẫn học phần Phương pháp toán cho Machine Learning.
+Bối cảnh: Chúng ta đã hoàn thành đầy đủ đặc tả (spec.md), mã nguồn (mlmath/ch4.py, main), kiểm thử (pytest) và checklist cho 3 bài toán của Chương 4 (Tổ hợp & Xác suất) ngay trong phiên trò chuyện này.
+
+Nhiệm vụ: Dựa HOÀN TOÀN trên các đoạn mã, kết quả chạy thực nghiệm và lịch sử sửa lỗi đã thực hiện ở trên trong đoạn chat này, hãy viết nội dung hoàn chỉnh cho file `chapters/ch4_probability/analysis.md` (độ dài gói gọn khoảng 1 trang A4).
+
+Yêu cầu trình bày:
+- Hành văn đơn giản, rõ ràng, logic, dùng gạch đầu dòng và bảng ngắn gọn để dễ đọc, dễ bảo vệ khi vấn đáp.
+- Tuyệt đối không tự bịa số liệu hoặc lỗi không có thật; chỉ trích xuất đúng những gì đã chạy và kiểm chứng trong cuộc hội thoại này.
+
+Cấu trúc bắt buộc gồm 4 mục sau:
+
+## 1. Bản chất toán học và kỹ thuật số học đã áp dụng
+- Tóm tắt ngắn gọn cách chuyển hóa công thức toán sang code an toàn số học trong 3 bài vừa làm (ví dụ: tính tổ hợp/xác suất trong không gian log bằng `lgamma`, kỹ thuật `log-sum-exp` trong Naive Bayes, biến đổi Box–Muller + Cholesky cho chuẩn nhiều chiều, công thức phương sai hai lượt).
+
+## 2. Kết quả thực nghiệm và đối chiếu Oracle
+- Trình bày ngắn gọn bảng so sánh kết quả giữa hàm tự cài và Oracle (`scipy.stats`, `scikit-learn`, hoặc kết quả tính tay) kèm mức sai số thực tế đã ghi nhận.
+- Nhận xét ngắn về quy luật hội tụ của mô phỏng (Monte Carlo, Luật số lớn / Xấp xỉ chuẩn CLT) và kết quả so sánh rủi ro đầu tư.
+
+## 3. Trả lời 3 câu hỏi phản biện của Chương 4
+Trả lời trực diện, có dẫn chứng cụ thể từ code/dữ liệu của nhóm:
+1. **AI có nhầm $P(A \mid B)$ với $P(B \mid A)$ không?** (Phân biệt rõ xác suất tiên nghiệm, khả năng và hậu nghiệm; chỉ ra AI có mắc lỗi này trong phiên chat hay không).
+2. **Hiệp phương sai $\text{Cov}(X, Y) = 0$ có suy ra hai biến độc lập không?** (Khẳng định câu trả lời và đưa ra ví dụ ngược cụ thể để chứng minh).
+3. **Cận Chebyshev chặt đến mức nào so với xác suất thực?** (So sánh giá trị cận Chebyshev với xác suất thực nghiệm từ hàm đã cài và giải thích lý do).
+
+## 4. Đánh giá quá trình Vibe Coding ở Chương 4
+- Tóm tắt ngắn những phần AI làm tốt ngay lần đầu và các lỗi thực tế đã phát hiện, sửa chữa qua `pytest` trong phiên làm việc này (nếu không có lỗi lớn, nêu rõ các trường hợp biên đã được khóa chặt).

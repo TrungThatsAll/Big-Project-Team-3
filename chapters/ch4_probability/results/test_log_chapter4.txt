@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/trungtran/Documents/ch4_probability
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.11.0
+collecting ... collected 31 items
+
+tests/test_bai1.py::test_solve_comb_and_bernoulli_against_oracle PASSED  [  3%]
+tests/test_bai1.py::test_solve_bayes_workshops_oracle_and_mc PASSED      [  6%]
+tests/test_bai1.py::test_solve_bayes_4_machines_oracle_and_convergence PASSED [  9%]
+tests/test_bai1.py::test_bai1_edge_cases PASSED                          [ 12%]
+tests/test_bai1.py::test_cli_preset_mode_runs_cleanly PASSED             [ 16%]
+tests/test_bai1.py::test_no_banned_apis_in_main_bai1 PASSED              [ 19%]
+tests/test_bai2.py::test_distributions_summary_vs_scipy_oracle PASSED    [ 22%]
+tests/test_bai2.py::test_investment_1d_and_large_shift_stability PASSED  [ 25%]
+tests/test_bai2.py::test_portfolio_2d_grid_search_and_counterexample PASSED [ 29%]
+tests/test_bai2.py::test_simulation_lln_clt_chebyshev_markov PASSED      [ 32%]
+tests/test_bai2.py::test_bai2_edge_cases PASSED                          [ 35%]
+tests/test_bai2.py::test_cli_preset_mode_runs_cleanly PASSED             [ 38%]
+tests/test_bai2.py::test_no_banned_apis_in_main_bai2 PASSED              [ 41%]
+tests/test_bai3.py::test_mvn_experiment_against_oracle PASSED            [ 45%]
+tests/test_bai3.py::test_naive_bayes_manual_oracle_and_sklearn PASSED    [ 48%]
+tests/test_bai3.py::test_naive_bayes_weather_14_samples_vs_sklearn PASSED [ 51%]
+tests/test_bai3.py::test_bai3_edge_cases PASSED                          [ 54%]
+tests/test_bai3.py::test_cli_preset_mode_runs_cleanly PASSED             [ 58%]
+tests/test_bai3.py::test_no_banned_apis_in_main_bai3 PASSED              [ 61%]
+tests/test_mathml.py::test_comb_perm_oracle_and_large_n PASSED           [ 64%]
+tests/test_mathml.py::test_binomial_and_hypergeom_oracle PASSED          [ 67%]
+tests/test_mathml.py::test_comb_binomial_edge_errors PASSED              [ 70%]
+tests/test_mathml.py::test_bayes_3_workshops_and_monte_carlo PASSED      [ 74%]
+tests/test_mathml.py::test_bayes_4_machines_custom_and_edges PASSED      [ 77%]
+tests/test_mathml.py::test_distributions_vs_scipy_oracle PASSED          [ 80%]
+tests/test_mathml.py::test_inverse_sampling_and_inequalities PASSED      [ 83%]
+tests/test_mathml.py::test_discrete_1d_stats_investment_and_large_shift PASSED [ 87%]
+tests/test_mathml.py::test_discrete_2d_analysis_portfolio_and_counterexample PASSED [ 90%]
+tests/test_mathml.py::test_cholesky_and_mvn_oracle_and_edges PASSED      [ 93%]
+tests/test_mathml.py::test_categorical_naive_bayes_oracle_and_sklearn PASSED [ 96%]
+tests/test_mathml.py::test_no_banned_apis_in_mathml PASSED               [100%]
+
+============================== 31 passed in 1.93s ==============================
