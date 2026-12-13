@@ -41,3 +41,20 @@
 - Đã thấy 30 ca fail mới qua các đợt (23 audit ban đầu, 1 scanner, 5 vòng bổ sung, 1 đối xứng); tất cả được sửa, không hạ dung sai test. Xem evidence/ và prompts.md.
 - Chạy lại đồ thị: forward delta 1e-8, err 6.0e-9; central delta 3.2e-6, err 6.9e-12; độ dốc Taylor 2.103 và 3.022.
 - Hạn chế: chưa có mathml.py hoặc flow mới trực tiếp từ GitHub; chưa xác nhận tài liệu lớp, duyệt của Trung, vấn đáp sinh viên, tích hợp chương 2/5/6. Các ca test hữu hạn không chứng minh đúng tuyệt đối.
+
+
+## 7. Rà soát bổ sung 13/12/2026
+
+Giữ nguyên nội dung 5 bài, API công khai và bộ 161 test. 67 ca hồi quy mới được viết trước khi sửa các hàm liên quan; 55 fail và 12 pass ở bản nhận. Số ca fail không phải số lỗi nguyên nhân gốc độc lập. Sau sửa, bổ sung 47 ca oracle theo nhóm hàm, tổng 275/275 pass trên môi trường rà soát. Bảng đối chiếu `ORACLE_MAP.md` chỉ ra oracle cụ thể; không dùng kết quả từ chính hàm đang test để làm đáp án kỳ vọng.
+
+- Bài 1–2: tách buffer Jacobian để tránh alias, chuẩn hóa bước δ; các hàm ví dụ có validation shape và hữu hạn.
+- Bài 3: giữ định thức nhỏ khác 0; tách quy tắc pivot tính định thức khỏi dung sai từ chối giải hệ. Chuẩn Euclid tính theo thang giúp tránh mất độ lớn trung gian.
+- Bài 4: kiểm tra tham số vô hướng λ và tol, không chấp nhận w=None khi tính loss/gradient; oracle SymPy và nghiệm least-squares mở rộng.
+- Bài 5: giữ công thức, đối chiếu Taylor với đa thức bậc hai tại tâm khác 0 và độ dốc của hàm lũy thừa.
+- Tái tạo hình: forward δ tốt nhất 1.0e-8, sai số 6.0e-9; central δ tốt nhất 3.2e-6, sai số 6.9e-12; độ dốc Taylor 2.103 và 3.022 (xem `review_figures.txt`). Kết quả có thể thay đổi nhẹ theo môi trường.
+
+**Hạn chế:** bản rà soát chỉ trên ZIP đã gửi. Chưa có Flow mới và `mathml.py` của Trung; chưa kiểm tra dùng chung các chương, Cổng 2 của sinh viên, quy ước giảng viên và duyệt nhóm. Việc thêm test không chứng minh được toàn bộ hàm đúng với mọi dữ liệu hoặc đã tuân thủ trình tự ban đầu. Các log kế thừa không được xác minh độc lập.
+
+
+## Đối chiếu snapshot nhóm (13/12/2026)
+Đã đọc mathml.py và Flow chính thức của snapshot, bổ sung hợp đồng bản sao, docstring và scanner; không đổi công thức 5 bài. Hai lỗi thu thập test Ch3 (trùng basename và UTF-16) đã khắc phục. 8 ca tích hợp với Ch1, Ch5 kiểm chứng trên API thật. 299 test riêng Ch3 pass; 479 toàn repo khi loại pilot. Pilot chạy riêng 7 pass nhưng chạy chung lỗi import. Không xem đó là kết quả toàn repo sạch. Các trạng thái thiếu mathml.py ở phần trước là lịch sử. Hạn chế: chưa xác nhận đề với Trung, Cổng 2, duyệt chung, PEP8 toàn bộ và commit cập nhật; không bịa lại quá trình vibe coding từng hàm. Chi tiết: FLOW_EXECUTION.md, PROMPT_LOG.md, evidence/team3_*.txt.

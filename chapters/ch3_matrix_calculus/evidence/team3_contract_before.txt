@@ -1,0 +1,321 @@
+FFFFF.FFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+____________ test_finite_array_returns_independent_float64[value0] _____________
+
+value = array([99.,  2.])
+
+    @pytest.mark.parametrize('value', [np.array([1.,2.]), np.array([[3.]]), np.array([0.]), np.array([[1.,2.],[3.,4.]]), np.random.default_rng(42).normal(size=5)])
+    def test_finite_array_returns_independent_float64(value):
+        expected = value.copy()
+        out = finite_array(value, 'value')
+        np.testing.assert_array_equal(out, expected)
+        assert out.dtype == np.float64
+        out.flat[0] = 99.
+>       np.testing.assert_array_equal(value, expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Max absolute difference among violations: 98.
+E       Max relative difference among violations: 98.
+E        ACTUAL: array([99.,  2.])
+E        DESIRED: array([1., 2.])
+
+tests/test_team3_contract.py:15: AssertionError
+____________ test_finite_array_returns_independent_float64[value1] _____________
+
+value = array([[99.]])
+
+    @pytest.mark.parametrize('value', [np.array([1.,2.]), np.array([[3.]]), np.array([0.]), np.array([[1.,2.],[3.,4.]]), np.random.default_rng(42).normal(size=5)])
+    def test_finite_array_returns_independent_float64(value):
+        expected = value.copy()
+        out = finite_array(value, 'value')
+        np.testing.assert_array_equal(out, expected)
+        assert out.dtype == np.float64
+        out.flat[0] = 99.
+>       np.testing.assert_array_equal(value, expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 96.
+E       Max relative difference among violations: 32.
+E        ACTUAL: array([[99.]])
+E        DESIRED: array([[3.]])
+
+tests/test_team3_contract.py:15: AssertionError
+____________ test_finite_array_returns_independent_float64[value2] _____________
+
+value = array([99.])
+
+    @pytest.mark.parametrize('value', [np.array([1.,2.]), np.array([[3.]]), np.array([0.]), np.array([[1.,2.],[3.,4.]]), np.random.default_rng(42).normal(size=5)])
+    def test_finite_array_returns_independent_float64(value):
+        expected = value.copy()
+        out = finite_array(value, 'value')
+        np.testing.assert_array_equal(out, expected)
+        assert out.dtype == np.float64
+        out.flat[0] = 99.
+>       np.testing.assert_array_equal(value, expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 99.
+E       Max relative difference among violations: inf
+E        ACTUAL: array([99.])
+E        DESIRED: array([0.])
+
+tests/test_team3_contract.py:15: AssertionError
+____________ test_finite_array_returns_independent_float64[value3] _____________
+
+value = array([[99.,  2.],
+       [ 3.,  4.]])
+
+    @pytest.mark.parametrize('value', [np.array([1.,2.]), np.array([[3.]]), np.array([0.]), np.array([[1.,2.],[3.,4.]]), np.random.default_rng(42).normal(size=5)])
+    def test_finite_array_returns_independent_float64(value):
+        expected = value.copy()
+        out = finite_array(value, 'value')
+        np.testing.assert_array_equal(out, expected)
+        assert out.dtype == np.float64
+        out.flat[0] = 99.
+>       np.testing.assert_array_equal(value, expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 4 (25%)
+E       Max absolute difference among violations: 98.
+E       Max relative difference among violations: 98.
+E        ACTUAL: array([[99.,  2.],
+E              [ 3.,  4.]])
+E        DESIRED: array([[1., 2.],
+E              [3., 4.]])
+
+tests/test_team3_contract.py:15: AssertionError
+____________ test_finite_array_returns_independent_float64[value4] _____________
+
+value = array([99.        , -1.03998411,  0.7504512 ,  0.94056472, -1.95103519])
+
+    @pytest.mark.parametrize('value', [np.array([1.,2.]), np.array([[3.]]), np.array([0.]), np.array([[1.,2.],[3.,4.]]), np.random.default_rng(42).normal(size=5)])
+    def test_finite_array_returns_independent_float64(value):
+        expected = value.copy()
+        out = finite_array(value, 'value')
+        np.testing.assert_array_equal(out, expected)
+        assert out.dtype == np.float64
+        out.flat[0] = 99.
+>       np.testing.assert_array_equal(value, expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 5 (20%)
+E       Max absolute difference among violations: 98.69528292
+E       Max relative difference among violations: 323.89153571
+E        ACTUAL: array([99.      , -1.039984,  0.750451,  0.940565, -1.951035])
+E        DESIRED: array([ 0.304717, -1.039984,  0.750451,  0.940565, -1.951035])
+
+tests/test_team3_contract.py:15: AssertionError
+______________ test_numpy_docstrings_and_annotations[_linalg.py] _______________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/_linalg.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: _linalg.py:_as_square missing Parameters
+E               assert ('Parameters' + '\n') in 'Kiểm ma trận thực vuông (n,n), trả bản sao; O(n²).'
+
+tests/test_team3_contract.py:26: AssertionError
+____________ test_numpy_docstrings_and_annotations[_validation.py] _____________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/_validation.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: _validation.py:finite_array missing Parameters
+E               assert ('Parameters' + '\n') in 'Chuyển sang float64; từ chối mảng rỗng/NaN/Inf/phức. O(số phần tử).'
+
+tests/test_team3_contract.py:26: AssertionError
+___________ test_numpy_docstrings_and_annotations[analysis_tools.py] ___________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/analysis_tools.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: analysis_tools.py:_norm2 missing Parameters
+E               assert ('Parameters' + '\n') in 'Chuẩn Euclid tự cài: scale * sqrt(sum((v/scale)^2)); O(n).'
+
+tests/test_team3_contract.py:26: AssertionError
+___________ test_numpy_docstrings_and_annotations[chain_product.py] ____________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/chain_product.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: chain_product.py:_mat missing Parameters
+E               assert ('Parameters' + '\n') in 'Kiểm ma trận thực hữu hạn 2 chiều, O(số phần tử).'
+
+tests/test_team3_contract.py:26: AssertionError
+__________ test_numpy_docstrings_and_annotations[derivative_table.py] __________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/derivative_table.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: derivative_table.py:_vec missing Parameters
+E               assert ('Parameters' + '\n') in 'Kiểm vector thực hữu hạn shape (n,), O(n).'
+
+tests/test_team3_contract.py:26: AssertionError
+______________ test_numpy_docstrings_and_annotations[examples.py] ______________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/examples.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: examples.py:_point missing Parameters
+E               assert ('Parameters' + '\n') in 'Vector thực hữu hạn shape (n,); O(n).'
+
+tests/test_team3_contract.py:26: AssertionError
+_____________ test_numpy_docstrings_and_annotations[numerical.py] ______________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/numerical.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: numerical.py:_check_delta missing Parameters
+E               assert ('Parameters' + '\n') in 'Bước sai phân là số thực vô hướng dương; O(1).'
+
+tests/test_team3_contract.py:26: AssertionError
+_______________ test_numpy_docstrings_and_annotations[ridge.py] ________________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/ridge.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: ridge.py:_check missing Parameters
+E               assert ('Parameters' + '\n') in 'Kiểm tra shape và chuẩn hóa lambda; O(mn). w=None chỉ dùng khi giải hệ.'
+
+tests/test_team3_contract.py:26: AssertionError
+_______________ test_numpy_docstrings_and_annotations[taylor.py] _______________
+
+path = PosixPath('/tmp/team3audit/Big-Project-Team-3-main/chapters/ch3_matrix_calculus/src/ch3calc/taylor.py')
+
+    @pytest.mark.parametrize('path', SOURCES, ids=lambda p:p.name)
+    def test_numpy_docstrings_and_annotations(path):
+        for fn in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            doc = ast.get_docstring(fn) or ''
+            for heading in ('Parameters', 'Returns', 'Raises', 'Complexity'):
+>               assert heading+'\n' in doc, f'{path.name}:{fn.name} missing {heading}'
+E               AssertionError: taylor.py:_center missing Parameters
+E               assert ('Parameters' + '\n') in 'Kiểm tâm khai triển shape (n,), trả bản sao; O(n).'
+
+tests/test_team3_contract.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_team3_contract.py::test_finite_array_returns_independent_float64[value0] - AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 2 (50%)
+Max absolute difference among violations: 98.
+Max relative difference among violations: 98.
+ ACTUAL: array([99.,  2.])
+ DESIRED: array([1., 2.])
+FAILED tests/test_team3_contract.py::test_finite_array_returns_independent_float64[value1] - AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 96.
+Max relative difference among violations: 32.
+ ACTUAL: array([[99.]])
+ DESIRED: array([[3.]])
+FAILED tests/test_team3_contract.py::test_finite_array_returns_independent_float64[value2] - AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 99.
+Max relative difference among violations: inf
+ ACTUAL: array([99.])
+ DESIRED: array([0.])
+FAILED tests/test_team3_contract.py::test_finite_array_returns_independent_float64[value3] - AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 4 (25%)
+Max absolute difference among violations: 98.
+Max relative difference among violations: 98.
+ ACTUAL: array([[99.,  2.],
+       [ 3.,  4.]])
+ DESIRED: array([[1., 2.],
+       [3., 4.]])
+FAILED tests/test_team3_contract.py::test_finite_array_returns_independent_float64[value4] - AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 5 (20%)
+Max absolute difference among violations: 98.69528292
+Max relative difference among violations: 323.89153571
+ ACTUAL: array([99.      , -1.039984,  0.750451,  0.940565, -1.951035])
+ DESIRED: array([ 0.304717, -1.039984,  0.750451,  0.940565, -1.951035])
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[_linalg.py] - AssertionError: _linalg.py:_as_square missing Parameters
+assert ('Parameters' + '\n') in 'Kiểm ma trận thực vuông (n,n), trả bản sao; O(n²).'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[_validation.py] - AssertionError: _validation.py:finite_array missing Parameters
+assert ('Parameters' + '\n') in 'Chuyển sang float64; từ chối mảng rỗng/NaN/Inf/phức. O(số phần tử).'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[analysis_tools.py] - AssertionError: analysis_tools.py:_norm2 missing Parameters
+assert ('Parameters' + '\n') in 'Chuẩn Euclid tự cài: scale * sqrt(sum((v/scale)^2)); O(n).'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[chain_product.py] - AssertionError: chain_product.py:_mat missing Parameters
+assert ('Parameters' + '\n') in 'Kiểm ma trận thực hữu hạn 2 chiều, O(số phần tử).'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[derivative_table.py] - AssertionError: derivative_table.py:_vec missing Parameters
+assert ('Parameters' + '\n') in 'Kiểm vector thực hữu hạn shape (n,), O(n).'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[examples.py] - AssertionError: examples.py:_point missing Parameters
+assert ('Parameters' + '\n') in 'Vector thực hữu hạn shape (n,); O(n).'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[numerical.py] - AssertionError: numerical.py:_check_delta missing Parameters
+assert ('Parameters' + '\n') in 'Bước sai phân là số thực vô hướng dương; O(1).'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[ridge.py] - AssertionError: ridge.py:_check missing Parameters
+assert ('Parameters' + '\n') in 'Kiểm tra shape và chuẩn hóa lambda; O(mn). w=None chỉ dùng khi giải hệ.'
+FAILED tests/test_team3_contract.py::test_numpy_docstrings_and_annotations[taylor.py] - AssertionError: taylor.py:_center missing Parameters
+assert ('Parameters' + '\n') in 'Kiểm tâm khai triển shape (n,), trả bản sao; O(n).'
+14 failed, 1 passed in 0.11s
