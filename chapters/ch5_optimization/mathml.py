@@ -1,5 +1,8 @@
 import numpy as np
-from scipy.optimize import linprog, milp, LinearConstraint, Bounds, minimize
+from scipy.optimize import linprog
+from itertools import product
+from chapters.ch2_vector_spaces.src.ch2_pca import symmetric_eigh
+from chapters.ch5_optimization.src.models import transportation_standard_form
 
 # ==============================================================================
 # BÀI 1: BÀI TOÁN NHÀ XUẤT BẢN (QUY HOẠCH TUYẾN TÍNH)
@@ -10,6 +13,25 @@ def solve_transportation_lp(
     cost_matrix: np.ndarray,
     tol: float = 1e-10,
 ) -> tuple[np.ndarray, float]:
+    """Giải min sum(c_ij*x_ij), cung <= s và cầu = d; dùng dạng chuẩn LP.
+
+    Parameters
+    ----------
+    supply (m,), demand (n,), cost_matrix (m,n), tol float
+
+    Returns
+    -------
+    allocation (m,n), chi phí float
+
+    Raises
+    ------
+    ValueError
+        Đầu vào hoặc điều kiện toán học không hợp lệ.
+
+    Complexity
+    ----------
+    Phụ thuộc HiGHS; dựng ma trận O((m+n)*m*n).
+    """
     s = np.array(supply, dtype=np.float64, copy=True)
     d = np.array(demand, dtype=np.float64, copy=True)
     c_mat = np.array(cost_matrix, dtype=np.float64, copy=True)
@@ -18,36 +40,22 @@ def solve_transportation_lp(
         raise ValueError("supply và demand phải là mảng 1D; cost_matrix phải là mảng 2D.")
 
     m, n = c_mat.shape
+    if not m or not n or not all(np.isfinite(z).all() for z in (s, d, c_mat)) or not np.isfinite(tol) or tol <= 0:
+        raise ValueError("Dữ liệu vận tải không hợp lệ.")
     if s.shape[0] != m or d.shape[0] != n:
         raise ValueError("Kích thước không khớp.")
 
-    if np.any(s < -tol) or np.any(d < -tol) or np.any(c_mat < -tol):
+    if np.any(s < 0) or np.any(d < 0) or np.any(c_mat < 0):
         raise ValueError("Tồn kho, đơn hàng và đơn giá vận chuyển không được âm.")
 
     if np.sum(s) + tol < np.sum(d):
         raise ValueError("Tổng tồn kho nhỏ hơn tổng nhu cầu đơn hàng, bài toán vô nghiệm.")
 
-    num_vars = m * n
-    c = c_mat.flatten()
-
-    A_ub = np.zeros((m, num_vars), dtype=np.float64)
-    for i in range(m):
-        A_ub[i, i * n : (i + 1) * n] = 1.0
-    b_ub = s
-
-    A_eq = np.zeros((n, num_vars), dtype=np.float64)
-    for j in range(n):
-        A_eq[j, j::n] = 1.0
-    b_eq = d
-
-    bounds = [(0.0, None) for _ in range(num_vars)]
-    res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method="highs")
-
-    if not res.success:
-        raise ValueError("Bài toán vô nghiệm.")
-
-    allocation = res.x.reshape((m, n))
-    allocation[np.abs(allocation) < tol] = 0.0
+    c, A_eq, b_eq, shape = transportation_standard_form(s, d, c_mat)
+    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=(0, None), method="highs")
+    if not res.success or not np.allclose(A_eq @ res.x, b_eq, atol=1e-8) or np.any(res.x < -tol):
+        raise ValueError("Bài toán vô nghiệm hoặc nghiệm không khả thi.")
+    allocation = res.x.reshape(shape)[:, :n].copy()
     min_cost = float(res.fun)
     return allocation, min_cost
 
@@ -55,6 +63,25 @@ def solve_transportation_lp(
 # BÀI 2: KIỂM TRA TÍNH LỒI CỦA TẬP HỢP VÀ HÀM SỐ
 # ==============================================================================
 def _det_basic(mat: np.ndarray, tol: float = 1e-12) -> float:
+    """Định thức bằng khử Gauss có pivot.
+
+    Parameters
+    ----------
+    mat (n,n), tol float
+
+    Returns
+    -------
+    float, tích pivot có dấu
+
+    Raises
+    ------
+    ValueError
+        Đầu vào hoặc điều kiện toán học không hợp lệ.
+
+    Complexity
+    ----------
+    O(n^3).
+    """
     A = np.array(mat, dtype=np.float64, copy=True)
     n = A.shape[0]
     det = 1.0
@@ -79,6 +106,25 @@ def verify_halfspace_convexity(
     t: float,
     tol: float = 1e-10,
 ) -> tuple[bool, float]:
+    """Kiểm tra a^T(t*u+(1-t)*v)<=b.
+
+    Parameters
+    ----------
+    a,u,v (n,), b,t,tol float
+
+    Returns
+    -------
+    bool, giá trị vế trái float
+
+    Raises
+    ------
+    ValueError
+        Đầu vào hoặc điều kiện toán học không hợp lệ.
+
+    Complexity
+    ----------
+    O(n).
+    """
     a_vec = np.array(a, dtype=np.float64, copy=True)
     u_vec = np.array(u, dtype=np.float64, copy=True)
     v_vec = np.array(v, dtype=np.float64, copy=True)
@@ -89,7 +135,9 @@ def verify_halfspace_convexity(
         raise ValueError("Kích thước của a, u, v phải bằng nhau.")
     if a_vec.size == 0:
         raise ValueError("Vector không được rỗng.")
-    if t < -tol or t > 1.0 + tol:
+    if not all(np.isfinite(z).all() for z in (a_vec, u_vec, v_vec)) or not np.isfinite([b,t,tol]).all() or tol <= 0:
+        raise ValueError("Dữ liệu nửa không gian không hữu hạn.")
+    if t < 0 or t > 1.0:
         raise ValueError("Tham số t phải nằm trong đoạn [0, 1].")
 
     if np.sum(a_vec * u_vec) > b + tol or np.sum(a_vec * v_vec) > b + tol:
@@ -104,11 +152,32 @@ def check_quadratic_convexity(
     H: np.ndarray,
     tol: float = 1e-10,
 ) -> tuple[bool, np.ndarray]:
+    """Kiểm tra Hessian PSD; trả thêm các định thức con đầu để tham khảo PD.
+
+    Parameters
+    ----------
+    H (n,n) đối xứng, tol float
+
+    Returns
+    -------
+    bool, minors (n,)
+
+    Raises
+    ------
+    ValueError
+        Đầu vào hoặc điều kiện toán học không hợp lệ.
+
+    Complexity
+    ----------
+    O(n^4) tính các minors, cộng Jacobi Ch2.
+    """
     H_mat = np.array(H, dtype=np.float64, copy=True)
     if H_mat.ndim != 2 or H_mat.shape[0] != H_mat.shape[1] or H_mat.shape[0] == 0:
         raise ValueError("Ma trận Hesse H phải là ma trận vuông 2D khác rỗng.")
 
-    if not np.allclose(H_mat, H_mat.T, atol=tol):
+    if not np.isfinite(H_mat).all() or not np.isfinite(tol) or tol <= 0:
+        raise ValueError("Hessian hoặc tol không hợp lệ.")
+    if not np.allclose(H_mat, H_mat.T, atol=tol, rtol=0):
         raise ValueError("Ma trận Hesse H phải là ma trận đối xứng.")
 
     n = H_mat.shape[0]
@@ -116,8 +185,9 @@ def check_quadratic_convexity(
     for k in range(1, n + 1):
         minors[k - 1] = _det_basic(H_mat[:k, :k], tol=tol)
 
-    is_strictly_convex = bool(np.all(minors > tol))
-    return is_strictly_convex, minors
+    # Sylvester leading minors only diagnose PD; PSD requires eigenvalues.
+    eigenvalues, _ = symmetric_eigh((H_mat + H_mat.T) / 2)
+    return bool(np.min(eigenvalues) >= -tol), minors
 
 # ==============================================================================
 # BÀI 3: BÀI TOÁN CẮT VẬT LIỆU (MILP)
@@ -128,108 +198,105 @@ def solve_cutting_stock_milp(
     demands: np.ndarray,
     tol: float = 1e-9,
 ) -> tuple[np.ndarray, np.ndarray, float]:
+    """Giữ API cũ; DP nguyên chính xác, không cắt vượt nhu cầu.
+
+    Parameters
+    ----------
+    L : float, chiều dài thanh chuẩn
+    lengths, demands : array_like, shape (n,), nhu cầu nguyên không âm
+    tol : float, dung sai
+    Returns
+    -------
+    patterns, counts, waste : ndarray (p,n), ndarray (p,), float
+    Raises
+    ------
+    ValueError
+        Đầu vào sai hoặc vượt giới hạn DP (200000 trạng thái, 20 triệu lượt).
+    Complexity
+    ----------
+    O(S*P*n) thời gian, O(S+P*n) bộ nhớ, S=prod(d_i+1).
+    """
     L = float(L)
-    lengths = np.array(lengths, dtype=np.float64, copy=True)
-    demands = np.array(demands, dtype=np.float64, copy=True)
-
-    if L <= 0 or np.any(lengths <= 0) or np.any(demands < 0):
-        raise ValueError("Chiều dài thanh chuẩn, đoạn cắt phải dương và nhu cầu không âm.")
-    if np.any(lengths > L + tol):
+    lengths = np.array(lengths, dtype=float, copy=True)
+    demands = np.array(demands, dtype=float, copy=True)
+    if lengths.ndim != 1 or not lengths.size or demands.shape != lengths.shape or not np.isfinite([L,tol]).all() or tol <= 0 or not np.isfinite(lengths).all() or not np.isfinite(demands).all() or L<=0 or np.any(lengths<=0) or np.any(demands<0) or np.any(np.abs(demands-np.rint(demands))>tol):
+        raise ValueError("Chiều dài hoặc nhu cầu nguyên không hợp lệ.")
+    if np.any(lengths>L+tol):
         raise ValueError("Có đoạn cần cắt dài hơn thanh chuẩn L.")
-
-    n = len(lengths)
-    min_len = float(np.min(lengths))
-    patterns = []
-
-    def generate_patterns(idx: int, current_pattern: list[int], remaining_L: float) -> None:
-        if idx == n:
-            if sum(current_pattern) > 0 and remaining_L < min_len - tol:
-                patterns.append(current_pattern.copy())
-            return
-        max_k = int(np.floor((remaining_L + tol) / lengths[idx]))
-        for count in range(max_k, -1, -1):
-            current_pattern.append(count)
-            generate_patterns(idx + 1, current_pattern, remaining_L - count * lengths[idx])
-            current_pattern.pop()
-
-    generate_patterns(0, [], L)
-    patterns_mat = np.array(patterns, dtype=np.float64)
-    num_patterns = len(patterns_mat)
-
-    wastes = L - patterns_mat @ lengths
-    c = np.full(num_patterns, L, dtype=np.float64) + wastes * 1e-6
-
-    constraints_eq = LinearConstraint(patterns_mat.T, lb=demands, ub=demands)
-    integrality = np.ones(num_patterns)
-    bounds = Bounds(lb=0.0, ub=np.inf)
-
-    res = milp(c=c, integrality=integrality, bounds=bounds, constraints=constraints_eq)
-    if not res.success:
-        constraints_ub = LinearConstraint(patterns_mat.T, lb=demands, ub=np.inf)
-        res = milp(c=c, integrality=integrality, bounds=bounds, constraints=constraints_ub)
-        if not res.success:
-            raise ValueError("Bài toán cắt vật liệu vô nghiệm.")
-        counts = np.round(res.x)
-        min_waste = float(np.sum(counts) * L - np.dot(lengths, demands))
-    else:
-        counts = np.round(res.x)
-        min_waste = float(np.sum(counts * wastes))
-
-    return patterns_mat, counts, min_waste
-
-    counts = np.round(res.x)
-    min_waste = float(np.sum(counts * wastes))
-    return patterns_mat, counts, min_waste
-
-    
-
-    counts = np.round(res.x)
-    min_waste = float(np.sum(counts) * L - np.dot(lengths, demands))
-    return patterns_mat, counts, min_waste
+    d=tuple(int(v) for v in np.rint(demands))
+    from math import prod
+    states=prod(v+1 for v in d)
+    if states>200000:
+        raise ValueError("Bài toán vượt giới hạn trạng thái DP.")
+    if not any(d):
+        return np.zeros((0,len(d))),np.zeros(0),0.
+    caps=[min(v,int(np.floor((L+tol)/ell))) for v,ell in zip(d,lengths)]
+    patterns=[p for p in product(*(range(c,-1,-1) for c in caps)) if any(p) and np.dot(p,lengths)<=L+tol]
+    if states*len(patterns)>20_000_000:
+        raise ValueError("Bài toán vượt giới hạn tính toán DP.")
+    zero=(0,)*len(d); dp={zero:0}; choice={}
+    for r in product(*(range(v+1) for v in d)):
+        if r==zero: continue
+        best=sum(r)+1; idx=-1
+        for i,p in enumerate(patterns):
+            if all(a<=b for a,b in zip(p,r)):
+                prev=tuple(b-a for a,b in zip(p,r))
+                candidate=dp[prev]+1
+                if candidate<best: best,idx=candidate,i
+        if idx<0: raise ValueError("Bài toán cắt vật liệu vô nghiệm.")
+        dp[r]=best; choice[r]=idx
+    counts=np.zeros(len(patterns)); r=d
+    while r!=zero:
+        i=choice[r]; counts[i]+=1
+        r=tuple(b-a for a,b in zip(patterns[i],r))
+    waste=float(dp[d]*L-np.dot(d,lengths))
+    return np.array(patterns,dtype=float),counts,max(0.,waste)
 
 # ==============================================================================
 # BÀI 4: KHOẢNG CÁCH NGẮN NHẤT TỚI ĐA GIÁC LỒI (QP)
 # ==============================================================================
 def polygon_to_halfspaces(vertices: np.ndarray, tol: float = 1e-10) -> tuple[np.ndarray, np.ndarray]:
+    """Đổi đa giác lồi 2D thành Gx<=h, kiểm mọi đỉnh trên mỗi nửa mặt phẳng.
+
+    Parameters
+    ----------
+    vertices (n,2), tol float
+
+    Returns
+    -------
+    G (n,2), h (n,)
+
+    Raises
+    ------
+    ValueError
+        Đầu vào hoặc điều kiện toán học không hợp lệ.
+
+    Complexity
+    ----------
+    O(n^2).
+    """
     verts = np.array(vertices, dtype=np.float64, copy=True)
     if verts.ndim != 2 or verts.shape[1] != 2 or verts.shape[0] < 3:
         raise ValueError("Đa giác phải có ít nhất 3 đỉnh trong không gian 2D.")
 
-    n = verts.shape[0]
-    # Kiểm tra tính lồi của đa giác qua tích có hướng các cạnh liên tiếp
-    signs = []
+    if not np.isfinite(verts).all() or not np.isfinite(tol) or tol<=0:
+        raise ValueError("Đa giác không hợp lệ.")
+    n=verts.shape[0]
+    if any(np.hypot(*(verts[i]-verts[j]))<=tol for i in range(n) for j in range(i)):
+        raise ValueError("Đa giác có đỉnh trùng.")
+    shifted=verts-verts[0]
+    area2=float(np.sum(shifted[:,0]*np.roll(shifted[:,1],-1)-shifted[:,1]*np.roll(shifted[:,0],-1)))
+    if abs(area2)<=tol:
+        raise ValueError("Đa giác không lồi hoặc suy biến.")
+    orientation=1 if area2>0 else -1
+    A_mat=[]; b_vec=[]
     for i in range(n):
-        p0 = verts[i]
-        p1 = verts[(i + 1) % n]
-        p2 = verts[(i + 2) % n]
-        e1 = p1 - p0
-        e2 = p2 - p1
-        cross = e1[0] * e2[1] - e1[1] * e2[0]
-        if abs(cross) > tol:
-            signs.append(1 if cross > 0 else -1)
-
-    if len(set(signs)) > 1 or len(signs) == 0:
-        raise ValueError("Đa giác đầu vào bị lõm (không lồi).")
-
-    centroid = np.mean(verts, axis=0)
-    A_mat = []
-    b_vec = []
-
-    for i in range(n):
-        p1 = verts[i]
-        p2 = verts[(i + 1) % n]
-        edge = p2 - p1
-        normal = np.array([edge[1], -edge[0]], dtype=np.float64)
-        norm_len = np.linalg.norm(normal)
-        if norm_len > tol:
-            normal /= norm_len
-        b = float(np.dot(normal, p1))
-        if np.dot(normal, centroid) > b:
-            normal = -normal
-            b = -b
-        A_mat.append(normal)
-        b_vec.append(b)
-
+        edge=verts[(i+1)%n]-verts[i]
+        normal=orientation*np.array([edge[1],-edge[0]])/np.hypot(*edge)
+        b=float(normal@verts[i])
+        if np.any((verts-verts[i])@normal>tol):
+            raise ValueError("Đa giác không lồi hoặc tự cắt.")
+        A_mat.append(normal); b_vec.append(b)
     return np.array(A_mat, dtype=np.float64), np.array(b_vec, dtype=np.float64)
 
 def closest_point_on_convex_polygon(
@@ -237,34 +304,38 @@ def closest_point_on_convex_polygon(
     vertices: np.ndarray,
     tol: float = 1e-9,
 ) -> tuple[np.ndarray, float]:
-    A_pt = np.array(A, dtype=np.float64, copy=True)
-    verts = np.array(vertices, dtype=np.float64, copy=True)
-    A_mat, b_vec = polygon_to_halfspaces(verts)
+    """Chiếu A lên đa giác lồi: nếu ngoài, tìm chiếu gần nhất trên từng cạnh.
 
-    if np.all(A_mat @ A_pt <= b_vec + tol):
-        return A_pt.copy(), 0.0
+    Parameters
+    ----------
+    A (2,), vertices (n,2), tol float
 
-    def obj(x: np.ndarray) -> float:
-        diff = x - A_pt
-        return float(0.5 * np.dot(diff, diff))
+    Returns
+    -------
+    điểm (2,), khoảng cách float
 
-    def jac(x: np.ndarray) -> np.ndarray:
-        return x - A_pt
+    Raises
+    ------
+    ValueError
+        Đầu vào hoặc điều kiện toán học không hợp lệ.
 
-    constraints = {
-        "type": "ineq",
-        "fun": lambda x: b_vec - A_mat @ x,
-        "jac": lambda x: -A_mat,
-    }
-    res = minimize(
-        obj,
-        np.mean(verts, axis=0),
-        jac=jac,
-        constraints=constraints,
-        method="SLSQP",
-        options={"ftol": 1e-12},
-    )
-
-    m_star = res.x
-    min_dist = float(np.linalg.norm(m_star - A_pt))
-    return m_star, min_dist
+    Complexity
+    ----------
+    O(n^2) kiểm đa giác, O(n) chiếu.
+    """
+    A_pt = np.array(A, dtype=float, copy=True)
+    verts = np.array(vertices, dtype=float, copy=True)
+    if A_pt.shape!=(2,) or not np.isfinite(A_pt).all() or not np.isfinite(tol) or tol<=0:
+        raise ValueError("Điểm hoặc tol không hợp lệ.")
+    A_mat,b_vec=polygon_to_halfspaces(verts)
+    if np.all(A_mat@A_pt<=b_vec+tol):
+        return A_pt.copy(),0.
+    best=None; distance=float('inf')
+    for p,q in zip(verts,np.roll(verts,-1,axis=0)):
+        e=q-p
+        t=np.clip((A_pt-p)@e/(e@e),0.,1.)
+        candidate=p+t*e
+        dist=float(np.hypot(*(candidate-A_pt)))
+        if dist<distance:
+            best,distance=candidate,dist
+    return best,distance

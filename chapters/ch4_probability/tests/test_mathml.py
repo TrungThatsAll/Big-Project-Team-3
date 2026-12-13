@@ -14,8 +14,8 @@ import pytest
 from scipy import stats
 from sklearn.naive_bayes import CategoricalNB
 
-import mathml
-from mathml import (
+from chapters.ch4_probability.src import mathml
+from chapters.ch4_probability.src.mathml import (
     CategoricalNaiveBayes,
     bayes_theorem,
     binomial_pmf,

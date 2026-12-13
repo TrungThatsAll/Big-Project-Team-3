@@ -12,8 +12,8 @@ import numpy as np
 import pytest
 from scipy import stats
 
-import main_bai1
-from main_bai1 import (
+from chapters.ch4_probability.src import main_bai1
+from chapters.ch4_probability.src.main_bai1 import (
     main,
     solve_bayes_4_machines_convergence,
     solve_bayes_workshops,
