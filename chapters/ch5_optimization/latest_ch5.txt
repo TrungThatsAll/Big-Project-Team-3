@@ -1,0 +1,5 @@
+............................ssss........................................ [ 79%]
+...................                                                      [100%]
+=========================== short test summary info ============================
+SKIPPED [4] chapters/ch5_optimization/tests/test_ch5_extensions.py:94: Native CVXOPT unavailable: No module named 'cvxopt'
+87 passed, 4 skipped in 6.24s

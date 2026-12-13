@@ -1,0 +1,32 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 34%]
+........................................................................ [ 45%]
+........................................................................ [ 57%]
+........................................................................ [ 68%]
+........................................................................ [ 79%]
+..............ssss...................................................... [ 91%]
+................F......................................                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_cutting_stock_edge_single_type ______________________
+
+    def test_cutting_stock_edge_single_type():
+        """Test biên 1: Chỉ có 1 loại đoạn cắt (n=1)."""
+        patterns, counts, min_waste = solve_cutting_stock_milp(
+            10.0, np.array([4.0]), np.array([7.0])
+        )
+>       assert np.isclose(counts[0], 4.0, atol=1e-8)
+E       assert np.False_
+E        +  where np.False_ = <function isclose at 0x7fddb9fcc4b0>(np.float64(3.0), 4.0, atol=1e-08)
+E        +    where <function isclose at 0x7fddb9fcc4b0> = np.isclose
+
+chapters/ch6_estimation/test_ch5.py:172: AssertionError
+=============================== warnings summary ===============================
+flow/pivot/src/mathml_pivot.py:70
+  /tmp/ch5new/flow/pivot/src/mathml_pivot.py:70: SyntaxWarning: invalid escape sequence '\i'
+    Với :math:`A \in \mathbb{R}^{m \times n}` và
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [4] chapters/ch5_optimization/tests/test_ch5_extensions.py:94: Native CVXOPT unavailable: No module named 'cvxopt'
+1 failed, 626 passed, 4 skipped, 1 warning in 16.27s

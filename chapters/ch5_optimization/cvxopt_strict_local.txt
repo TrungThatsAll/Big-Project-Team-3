@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/ch5-cvx-run-hCe0/chapters/ch5_optimization/scripts/verify_cvxopt.py", line 27, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/tmp/ch5-cvx-run-hCe0/chapters/ch5_optimization/scripts/verify_cvxopt.py", line 10, in main
+    import cvxopt
+ModuleNotFoundError: No module named 'cvxopt'
+Exit code: 1

@@ -1,0 +1,13 @@
+Python 3.13.5 | Linux | x86_64
+Using /opt/pyvenv/bin/python
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from cvxopt import matrix, solvers
+ModuleNotFoundError: No module named 'cvxopt'
+CVXOPT native unavailable. Running portable tests; native acceptance remains pending.
+................................................ssss.................... [ 80%]
+.................                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [4] chapters/ch5_optimization/tests/test_ch5_extensions.py:94: Native CVXOPT unavailable: No module named 'cvxopt'
+85 passed, 4 skipped in 4.44s
+PORTABLE TESTS PASS; CVXOPT ACCEPTANCE PENDING

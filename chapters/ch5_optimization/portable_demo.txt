@@ -1,0 +1,23 @@
+1. Nha xuat ban: (array([[800.,   0.],
+       [  0., 600.]]), 64000.0)
+2. quadratic Jensen: True Hessian: True
+2. PSD singular Jensen: True Hessian: True
+2. affine Jensen: True Hessian: True
+2. quartic Jensen: True Hessian: True
+2. concave Jensen: False Hessian: False
+2. saddle Jensen: False Hessian: False
+3. Cutting: [[2. 0.]
+ [1. 2.]
+ [0. 3.]] [ 4. 22.  2.] 10.0
+4. Polygon: (array([6., 4.]), 2.23606797749979)
+4. QP backend: scipy solution: [6. 4.]
+5. fixed, beta=0.0 iterations: 30 converged: True loss: 1.954947117359743e-13
+5. fixed, beta=0.3 iterations: 27 converged: True loss: 3.978892493567574e-14
+5. decay, beta=0.0 iterations: 361 converged: True loss: 2.4507917304177817e-13
+5. decay, beta=0.3 iterations: 117 converged: True loss: 2.339537684790285e-13
+5. backtracking, beta=0.0 iterations: 30 converged: True loss: 1.954947117359743e-13
+5. backtracking, beta=0.3 iterations: 23 converged: True loss: 1.4792012328675611e-13
+5. Newton iterations: 1 converged: True loss: 1.3217680011340141e-15
+6. Lagrange: (array([0.5, 0.5]), array([-1.]))
+7. LP: [2. 2.] 10.0
+8. ML regression: [2.         0.99999993] converged: True

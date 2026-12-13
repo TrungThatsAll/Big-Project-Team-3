@@ -1,0 +1,6 @@
+Simulation from archive 04cbe0b, with pilot removed as reported in 0443ac3. Actual new Ch4 conftest not available.
+Core isolated: 609 passed, 4 skipped (native CVXOPT unavailable).
+Ch4 isolated: 31 passed, 29 warnings.
+Ch6 historical duplicate test_ch5: 20 passed separately, not counted in unique-suite total.
+Installer simulation: local Git remote, core.autocrlf=true, 52 staged paths (including old test relocation), successful, no unstaged changes.
+Not actual Windows or current GitHub acceptance.

@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+___ ERROR collecting chapters/ch5_optimization/tests/test_ch5_extensions.py ____
+ImportError while importing test module '/tmp/ch5work/Big-Project-Team-3-main/chapters/ch5_optimization/tests/test_ch5_extensions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+chapters/ch5_optimization/tests/test_ch5_extensions.py:4: in <module>
+    from chapters.ch5_optimization.src.convexity import sampled_jensen, hessian_convexity
+E   ModuleNotFoundError: No module named 'chapters.ch5_optimization.src.convexity'
+=========================== short test summary info ============================
+ERROR chapters/ch5_optimization/tests/test_ch5_extensions.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.20s

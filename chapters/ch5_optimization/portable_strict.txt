@@ -1,0 +1,7 @@
+Python 3.13.5 | Linux | x86_64
+Using /opt/pyvenv/bin/python
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from cvxopt import matrix, solvers
+ModuleNotFoundError: No module named 'cvxopt'
+CVXOPT ACCEPTANCE NOT PASSED: native backend unavailable. See README for conda-forge option.

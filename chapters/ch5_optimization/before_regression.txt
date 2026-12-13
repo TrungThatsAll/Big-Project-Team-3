@@ -1,0 +1,89 @@
+FF..F.F...FF.....F                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_psd_oracle[H0-True] ___________________________
+
+H = array([[2., 0.],
+       [0., 0.]]), expected = True
+
+    @pytest.mark.parametrize('H,expected',[(np.diag([2.,0]),True),(np.zeros((2,2)),True),(np.diag([0.,-1]),False),(np.array([[1.,2.],[2.,1.]]),False)])
+    def test_psd_oracle(H,expected):
+        result,_=check_quadratic_convexity(H)
+>       assert result is expected and result==bool(np.min(np.linalg.eigvalsh(H))>=-1e-10)
+E       assert (False is True)
+
+chapters/ch5_optimization/tests/test_ch5_regression.py:10: AssertionError
+___________________________ test_psd_oracle[H1-True] ___________________________
+
+H = array([[0., 0.],
+       [0., 0.]]), expected = True
+
+    @pytest.mark.parametrize('H,expected',[(np.diag([2.,0]),True),(np.zeros((2,2)),True),(np.diag([0.,-1]),False),(np.array([[1.,2.],[2.,1.]]),False)])
+    def test_psd_oracle(H,expected):
+        result,_=check_quadratic_convexity(H)
+>       assert result is expected and result==bool(np.min(np.linalg.eigvalsh(H))>=-1e-10)
+E       assert (False is True)
+
+chapters/ch5_optimization/tests/test_ch5_regression.py:10: AssertionError
+______________________________ test_odd_exact_cut ______________________________
+
+    def test_odd_exact_cut():
+        P,k,w=solve_cutting_stock_milp(10,[4],[7])
+>       assert np.allclose(P.T@k,[7]) and k.sum()==4 and w==12
+E       assert (False)
+E        +  where False = <function allclose at 0x7f7b17fe82b0>((array([[2.]]) @ array([4.])), [7])
+E        +    where <function allclose at 0x7f7b17fe82b0> = np.allclose
+E        +    and   array([[2.]]) = array([[2.]]).T
+
+chapters/ch5_optimization/tests/test_ch5_regression.py:14: AssertionError
+_____________________ test_cut_invalid[lengths0-demands0] ______________________
+
+lengths = [4], demands = [1.5]
+
+    @pytest.mark.parametrize('lengths,demands',[([4],[1.5]),([4,3],[1]),([],[]),([np.nan],[2])])
+    def test_cut_invalid(lengths,demands):
+>       with pytest.raises(ValueError): solve_cutting_stock_milp(10,lengths,demands)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch5_optimization/tests/test_ch5_regression.py:22: Failed
+______________________________ test_star_rejected ______________________________
+
+    def test_star_rejected():
+        theta=np.arange(5)*2*np.pi/5
+        points=np.column_stack([np.cos(theta),np.sin(theta)])[[0,2,4,1,3]]
+>       with pytest.raises(ValueError,match='lồi'): polygon_to_halfspaces(points)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch5_optimization/tests/test_ch5_regression.py:27: Failed
+______________________ test_polygon_degenerate[vertices0] ______________________
+
+vertices = [[0, 0], [1, 0], [1, 0], [0, 1]]
+
+    @pytest.mark.parametrize('vertices',[[[0,0],[1,0],[1,0],[0,1]],[[0,0],[1,0],[2,0]]])
+    def test_polygon_degenerate(vertices):
+>       with pytest.raises(ValueError): polygon_to_halfspaces(vertices)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch5_optimization/tests/test_ch5_regression.py:31: Failed
+______________________________ test_halfspace_nan ______________________________
+
+    def test_halfspace_nan():
+>       with pytest.raises(ValueError): verify_halfspace_convexity([1],3,[np.nan],[2],.5)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+chapters/ch5_optimization/tests/test_ch5_regression.py:45: Failed
+=========================== short test summary info ============================
+FAILED chapters/ch5_optimization/tests/test_ch5_regression.py::test_psd_oracle[H0-True] - assert (False is True)
+FAILED chapters/ch5_optimization/tests/test_ch5_regression.py::test_psd_oracle[H1-True] - assert (False is True)
+FAILED chapters/ch5_optimization/tests/test_ch5_regression.py::test_odd_exact_cut - assert (False)
+ +  where False = <function allclose at 0x7f7b17fe82b0>((array([[2.]]) @ array([4.])), [7])
+ +    where <function allclose at 0x7f7b17fe82b0> = np.allclose
+ +    and   array([[2.]]) = array([[2.]]).T
+FAILED chapters/ch5_optimization/tests/test_ch5_regression.py::test_cut_invalid[lengths0-demands0] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch5_optimization/tests/test_ch5_regression.py::test_star_rejected - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch5_optimization/tests/test_ch5_regression.py::test_polygon_degenerate[vertices0] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED chapters/ch5_optimization/tests/test_ch5_regression.py::test_halfspace_nan - Failed: DID NOT RAISE <class 'ValueError'>
+7 failed, 11 passed in 1.92s
