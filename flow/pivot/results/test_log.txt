@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/trungtran/Documents/pivot
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.11.0
+collecting ... collected 7 items
+
+tests/test_pilot.py::test_oracle1_manual_rectangular PASSED              [ 14%]
+tests/test_pilot.py::test_oracle2_algebraic_properties PASSED            [ 28%]
+tests/test_pilot.py::test_oracle3_random_seed_42 PASSED                  [ 42%]
+tests/test_pilot.py::test_edge_1x1_and_row_col_vectors PASSED            [ 57%]
+tests/test_pilot.py::test_edge_dimension_mismatch_and_invalid_ndim PASSED [ 71%]
+tests/test_pilot.py::test_edge_empty_nan_inf PASSED                      [ 85%]
+tests/test_pilot.py::test_immutability PASSED                            [100%]
+
+============================== 7 passed in 0.53s ===============================

@@ -1,0 +1,18 @@
+=== PILOT (MỤC A7): NHÂN HAI MA TRẬN C = A * B ===
+Chọn chế độ:
+  1. Tự nhập ma trận A và B từ bàn phím
+  2. Chạy ví dụ mẫu (Oracle 1: A 2x3, B 3x2)
+Nhập lựa chọn (1 hoặc 2, mặc định 1): 
+--- ĐẦU VÀO ---
+Ma trận A (shape=(2, 3)):
+[[1. 2. 3.]
+ [4. 5. 6.]]
+Ma trận B (shape=(3, 2)):
+[[ 7.  8.]
+ [ 9. 10.]
+ [11. 12.]]
+
+--- KẾT QUẢ (OUTPUT) ---
+Ma trận tích C = A * B (shape=(2, 2), dtype=float64):
+[[ 58.  64.]
+ [139. 154.]]
