@@ -25,3 +25,9 @@ Yêu cầu thực tế: “fix để mọi máy chạy hok vướng” và nhấ
 
 ## Đồng bộ repo mới
 Log người dùng: `chapters/mathml.py: No such file or directory`, `chapters/test_ch5.py: No such file or directory`, `requirements.txt: patch does not apply`. Snapshot mới cho thấy file đã chuyển vào Ch5; Ch6 có bản sao, pilot chuyển vào src; requirements đã đủ. Sửa namespace, chuyển test Ch5 sang tên riêng, giữ các chương khác. Đối chiếu PDF trang 10–11: cắt đúng nhu cầu, vận tải mở S<R có điểm phát giả. Thêm 2 oracle test. Kiểm thử theo tiến trình riêng để không che lỗi hợp đồng cũ.
+
+
+## 13/12/2026 — sửa bản upload bị làm phẳng
+- Prompt người dùng: “fix ch5 cho chạy mượt đi ạ”.
+- ChatGPT: tái hiện 3 lỗi collection, khôi phục cấu trúc và mã nguồn từ ZIP lồng, khôi phục bridge, tách import CH4, sửa runner; không chỉnh assertions của bộ test CH5 hiện hành.
+- Kết quả: 87 passed, 4 skipped (CH5); 647 passed, 4 skipped (toàn repo), CVXOPT native chưa nghiệm thu. Xem evidence/repair_*.txt.

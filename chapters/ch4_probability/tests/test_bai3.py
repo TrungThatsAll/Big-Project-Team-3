@@ -12,8 +12,8 @@ import numpy as np
 import pytest
 from sklearn.naive_bayes import CategoricalNB
 
-import main_bai3
-from main_bai3 import (
+from chapters.ch4_probability.src import main_bai3
+from chapters.ch4_probability.src.main_bai3 import (
     main,
     solve_mvn_experiment,
     solve_naive_bayes_manual_oracle,

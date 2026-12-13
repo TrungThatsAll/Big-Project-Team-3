@@ -1,0 +1,38 @@
+
+==================================== ERRORS ====================================
+____________ ERROR collecting chapters/ch5_optimization/test_ch5.py ____________
+ImportError while importing test module '/mnt/data/ch5_work/Big-Project-Team-3-main/chapters/ch5_optimization/test_ch5.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+chapters/ch5_optimization/test_ch5.py:4: in <module>
+    from mathml import (
+E   ModuleNotFoundError: No module named 'mathml'
+______ ERROR collecting chapters/ch5_optimization/test_ch5_extensions.py _______
+ImportError while importing test module '/mnt/data/ch5_work/Big-Project-Team-3-main/chapters/ch5_optimization/test_ch5_extensions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+chapters/ch5_optimization/test_ch5_extensions.py:5: in <module>
+    from chapters.ch5_optimization.src.convexity import sampled_jensen, hessian_convexity
+E   ModuleNotFoundError: No module named 'chapters.ch5_optimization.src'
+_______ ERROR collecting chapters/ch5_optimization/test_ch5_portable.py ________
+ImportError while importing test module '/mnt/data/ch5_work/Big-Project-Team-3-main/chapters/ch5_optimization/test_ch5_portable.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+chapters/ch5_optimization/test_ch5_portable.py:4: in <module>
+    from chapters.ch5_optimization.src import models
+E   ModuleNotFoundError: No module named 'chapters.ch5_optimization.src'
+=========================== short test summary info ============================
+ERROR chapters/ch5_optimization/test_ch5.py
+ERROR chapters/ch5_optimization/test_ch5_extensions.py
+ERROR chapters/ch5_optimization/test_ch5_portable.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.14s
