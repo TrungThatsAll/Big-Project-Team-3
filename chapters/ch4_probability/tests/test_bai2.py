@@ -13,8 +13,8 @@ import numpy as np
 import pytest
 from scipy import stats
 
-import main_bai2
-from main_bai2 import (
+from chapters.ch4_probability.src import main_bai2
+from chapters.ch4_probability.src.main_bai2 import (
     main,
     solve_distributions_summary,
     solve_investment_1d,

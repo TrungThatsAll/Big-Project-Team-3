@@ -1,3 +1,5 @@
+> **Cập nhật 13/12/2026:** xem [HUONG_DAN_BAN_FIX.md](HUONG_DAN_BAN_FIX.md) và `evidence/repair_*.txt` cho cấu trúc, hướng dẫn và kết quả mới nhất. Các số liệu dưới đây là lịch sử.
+
 # Báo cáo kiểm thử
 
 Đọc log thực trong `evidence/`; không tính skipped là đạt. Python 3.13.5 Linux, chi tiết `environment.txt`. Bản cũ 20 pass. Bản cập nhật 73 pass, 1 skipped (CVXOPT thiếu). Ch4 chạy riêng 31 pass. Test tích hợp gồm pilot chạy từ gốc với `--ignore=chapters/ch4_probability`; xem log mới nhất `integration_excluding_ch4.txt`.

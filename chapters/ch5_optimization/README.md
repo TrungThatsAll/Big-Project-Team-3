@@ -1,3 +1,5 @@
+> **Cập nhật 13/12/2026:** xem [HUONG_DAN_BAN_FIX.md](HUONG_DAN_BAN_FIX.md) và `evidence/repair_*.txt` cho cấu trúc, hướng dẫn và kết quả mới nhất. Các số liệu dưới đây là lịch sử.
+
 # Chương 5 – Các bài toán tối ưu
 
 Bản mở rộng từ bốn bài cũ; giữ API trong `chapters/ch5_optimization/mathml.py`, dùng namespace riêng cho thuật toán mới. `mathml.py` gốc là cầu nối tương thích (Ch3/pilot); không nhân đôi thuật toán. Chạy từ **thư mục gốc repo**, cần Ch2, Ch3 và pilot cùng phiên bản tương thích.

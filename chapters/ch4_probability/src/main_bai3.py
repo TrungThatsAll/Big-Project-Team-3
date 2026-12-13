@@ -11,7 +11,12 @@ from typing import Any
 
 import numpy as np
 
-from mathml import (
+if not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from chapters.ch4_probability.src.mathml import (
     CategoricalNaiveBayes,
     cholesky,
     estimate_mvn_params,
