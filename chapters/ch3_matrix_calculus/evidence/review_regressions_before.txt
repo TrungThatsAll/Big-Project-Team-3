@@ -1,0 +1,591 @@
+FFFFF..F.......FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..FFFFFF.FFFF      [100%]
+=================================== FAILURES ===================================
+___________________ test_jacobian_shared_callback_buffer[x0] ___________________
+tests/test_review_regressions.py:22: in test_jacobian_shared_callback_buffer
+    np.testing.assert_allclose(c.numerical_jacobian(f, x), [[2*a, b], [1., a]], atol=1e-8, rtol=1e-7)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-08
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Max absolute difference among violations: 2.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[0., 0.],
+E          [0., 0.]])
+E    DESIRED: array([[2., 2.],
+E          [1., 1.]])
+___________________ test_jacobian_shared_callback_buffer[x1] ___________________
+tests/test_review_regressions.py:22: in test_jacobian_shared_callback_buffer
+    np.testing.assert_allclose(c.numerical_jacobian(f, x), [[2*a, b], [1., a]], atol=1e-8, rtol=1e-7)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-08
+E   
+E   Mismatched elements: 3 / 4 (75%)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[0., 0.],
+E          [0., 0.]])
+E    DESIRED: array([[-4.,  0.],
+E          [ 1., -2.]])
+___________________ test_jacobian_shared_callback_buffer[x2] ___________________
+tests/test_review_regressions.py:22: in test_jacobian_shared_callback_buffer
+    np.testing.assert_allclose(c.numerical_jacobian(f, x), [[2*a, b], [1., a]], atol=1e-8, rtol=1e-7)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-08
+E   
+E   Mismatched elements: 1 / 4 (25%)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[0., 0.],
+E          [0., 0.]])
+E    DESIRED: array([[0., 0.],
+E          [1., 0.]])
+___________________ test_jacobian_shared_callback_buffer[x3] ___________________
+tests/test_review_regressions.py:22: in test_jacobian_shared_callback_buffer
+    np.testing.assert_allclose(c.numerical_jacobian(f, x), [[2*a, b], [1., a]], atol=1e-8, rtol=1e-7)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-08
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Max absolute difference among violations: 2.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[0., 0.],
+E          [0., 0.]])
+E    DESIRED: array([[ 2., -1.],
+E          [ 1.,  1.]])
+___________________ test_jacobian_shared_callback_buffer[x4] ___________________
+tests/test_review_regressions.py:22: in test_jacobian_shared_callback_buffer
+    np.testing.assert_allclose(c.numerical_jacobian(f, x), [[2*a, b], [1., a]], atol=1e-8, rtol=1e-7)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-08
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Max absolute difference among violations: 3.65351312
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[0., 0.],
+E          [0., 0.]])
+E    DESIRED: array([[ 3.653513, -3.078332],
+E          [ 1.      ,  1.826757]])
+_________________ test_example_contract[wrong_shape-hess_f1-3] _________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_example_contract[wrong_shape-grad_g2b-2] _________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_example_contract[wrong_shape-f5-2] ____________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_example_contract[wrong_shape-grad_f5-2] _________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_example_contract[wrong_shape-hess_f5-2] _________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_example_contract[nonfinite-f1-3] _____________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_example_contract[nonfinite-grad_f1-3] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_example_contract[nonfinite-hess_f1-3] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_example_contract[nonfinite-f2a-3] ____________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_example_contract[nonfinite-grad_f2a-3] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_example_contract[nonfinite-g2a-3] ____________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_example_contract[nonfinite-grad_g2a-3] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_example_contract[nonfinite-f2b-2] ____________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_example_contract[nonfinite-grad_f2b-2] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_example_contract[nonfinite-g2b-2] ____________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_example_contract[nonfinite-grad_g2b-2] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_example_contract[nonfinite-f5-2] _____________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_example_contract[nonfinite-grad_f5-2] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_example_contract[nonfinite-hess_f5-2] __________________
+tests/test_review_regressions.py:31: in test_example_contract
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_delta_must_be_real_scalar[delta0-numerical_gradient] ___________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:36: in numerical_gradient
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+                                 ^^^^^^^^^^
+E   TypeError: '<=' not supported between instances of 'list' and 'int'
+___________ test_delta_must_be_real_scalar[delta0-numerical_hessian] ___________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:82: in numerical_hessian
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+                                 ^^^^^^^^^^
+E   TypeError: '<=' not supported between instances of 'list' and 'int'
+__________ test_delta_must_be_real_scalar[delta0-numerical_jacobian] ___________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:55: in numerical_jacobian
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+                                 ^^^^^^^^^^
+E   TypeError: '<=' not supported between instances of 'list' and 'int'
+____________ test_delta_must_be_real_scalar[bad-numerical_gradient] ____________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:36: in numerical_gradient
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+           ^^^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+____________ test_delta_must_be_real_scalar[bad-numerical_hessian] _____________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:82: in numerical_hessian
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+           ^^^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+____________ test_delta_must_be_real_scalar[bad-numerical_jacobian] ____________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:55: in numerical_jacobian
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+           ^^^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+__________ test_delta_must_be_real_scalar[(1+2j)-numerical_gradient] ___________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:36: in numerical_gradient
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+                                 ^^^^^^^^^^
+E   TypeError: '<=' not supported between instances of 'complex' and 'int'
+___________ test_delta_must_be_real_scalar[(1+2j)-numerical_hessian] ___________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:82: in numerical_hessian
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+                                 ^^^^^^^^^^
+E   TypeError: '<=' not supported between instances of 'complex' and 'int'
+__________ test_delta_must_be_real_scalar[(1+2j)-numerical_jacobian] ___________
+tests/test_review_regressions.py:40: in test_delta_must_be_real_scalar
+    fn(f, [1.], delta=delta)
+src/ch3calc/numerical.py:55: in numerical_jacobian
+    _check_delta(delta)
+src/ch3calc/numerical.py:15: in _check_delta
+    if not np.isfinite(delta) or delta <= 0:
+                                 ^^^^^^^^^^
+E   TypeError: '<=' not supported between instances of 'complex' and 'int'
+____________ test_ridge_lambda_must_be_real_scalar[lam0-ridge_loss] ____________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:29: in ridge_loss
+    X, y, w = _check(X, y, lam, w)
+              ^^^^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'list' and 'int'
+____________ test_ridge_lambda_must_be_real_scalar[lam0-ridge_grad] ____________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:38: in ridge_grad
+    X, y, w = _check(X, y, lam, w)
+              ^^^^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'list' and 'int'
+__________ test_ridge_lambda_must_be_real_scalar[lam0-ridge_hessian] ___________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:49: in ridge_hessian
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'list' and 'int'
+___________ test_ridge_lambda_must_be_real_scalar[lam0-ridge_solve] ____________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:77: in ridge_solve
+    X, y, _ = _check(X, y, lam)
+              ^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'list' and 'int'
+____________ test_ridge_lambda_must_be_real_scalar[bad-ridge_loss] _____________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:29: in ridge_loss
+    X, y, w = _check(X, y, lam, w)
+              ^^^^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+           ^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+____________ test_ridge_lambda_must_be_real_scalar[bad-ridge_grad] _____________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:38: in ridge_grad
+    X, y, w = _check(X, y, lam, w)
+              ^^^^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+           ^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+___________ test_ridge_lambda_must_be_real_scalar[bad-ridge_hessian] ___________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:49: in ridge_hessian
+    if not np.isfinite(lam) or lam < 0:
+           ^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+____________ test_ridge_lambda_must_be_real_scalar[bad-ridge_solve] ____________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:77: in ridge_solve
+    X, y, _ = _check(X, y, lam)
+              ^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+           ^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+___________ test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_loss] ___________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:29: in ridge_loss
+    X, y, w = _check(X, y, lam, w)
+              ^^^^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'complex' and 'int'
+___________ test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_grad] ___________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:38: in ridge_grad
+    X, y, w = _check(X, y, lam, w)
+              ^^^^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'complex' and 'int'
+_________ test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_hessian] __________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:49: in ridge_hessian
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'complex' and 'int'
+__________ test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_solve] ___________
+tests/test_review_regressions.py:49: in test_ridge_lambda_must_be_real_scalar
+    fn(*args)
+src/ch3calc/ridge.py:77: in ridge_solve
+    X, y, _ = _check(X, y, lam)
+              ^^^^^^^^^^^^^^^^^
+src/ch3calc/ridge.py:16: in _check
+    if not np.isfinite(lam) or lam < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'complex' and 'int'
+____________________ test_pd_tol_must_be_real_scalar[tol0] _____________________
+tests/test_review_regressions.py:61: in test_pd_tol_must_be_real_scalar
+    c.is_positive_definite([[1.]], tol=tol)
+src/ch3calc/ridge.py:61: in is_positive_definite
+    if not np.isfinite(tol) or tol < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'list' and 'int'
+_____________________ test_pd_tol_must_be_real_scalar[bad] _____________________
+tests/test_review_regressions.py:61: in test_pd_tol_must_be_real_scalar
+    c.is_positive_definite([[1.]], tol=tol)
+src/ch3calc/ridge.py:61: in is_positive_definite
+    if not np.isfinite(tol) or tol < 0:
+           ^^^^^^^^^^^^^^^^
+E   TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+___________________ test_pd_tol_must_be_real_scalar[(1+2j)] ____________________
+tests/test_review_regressions.py:61: in test_pd_tol_must_be_real_scalar
+    c.is_positive_definite([[1.]], tol=tol)
+src/ch3calc/ridge.py:61: in is_positive_definite
+    if not np.isfinite(tol) or tol < 0:
+                               ^^^^^^^
+E   TypeError: '<' not supported between instances of 'complex' and 'int'
+______________ test_norm_avoids_square_underflow_overflow[1e-200] ______________
+tests/test_review_regressions.py:67: in test_norm_avoids_square_underflow_overflow
+    assert _norm2(v) == pytest.approx(math.hypot(*v), rel=1e-14, abs=0)
+E   assert 0.0 == 5e-200 ± 5.0e-214
+E     
+E     comparison failed
+E     Obtained: 0.0
+E     Expected: 5e-200 ± 5.0e-214
+______________ test_norm_avoids_square_underflow_overflow[1e+200] ______________
+tests/test_review_regressions.py:67: in test_norm_avoids_square_underflow_overflow
+    assert _norm2(v) == pytest.approx(math.hypot(*v), rel=1e-14, abs=0)
+E   assert inf == 4.99999999999...200 ± 5.0e+186
+E     
+E     comparison failed
+E     Obtained: inf
+E     Expected: 4.9999999999999995e+200 ± 5.0e+186
+__________________ test_error_vs_delta_linear_scaled[1e-200] ___________________
+tests/test_review_regressions.py:75: in test_error_vs_delta_linear_scaled
+    result = c.error_vs_delta(f, g, np.array([0.]), np.array([.5, .25]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/ch3calc/analysis_tools.py:32: in error_vs_delta
+    raise ValueError("gradient đúng bằng 0, không tính được sai số tương đối")
+E   ValueError: gradient đúng bằng 0, không tính được sai số tương đối
+_____________________ test_det_small_nonzero_minor[1e-13] ______________________
+tests/test_review_regressions.py:83: in test_det_small_nonzero_minor
+    assert c.det_gauss(A) == pytest.approx(small, rel=1e-14, abs=0)
+E   assert 0.0 == 1e-13 ± 1.0e-27
+E     
+E     comparison failed
+E     Obtained: 0.0
+E     Expected: 1e-13 ± 1.0e-27
+_____________________ test_det_small_nonzero_minor[1e-16] ______________________
+tests/test_review_regressions.py:83: in test_det_small_nonzero_minor
+    assert c.det_gauss(A) == pytest.approx(small, rel=1e-14, abs=0)
+E   assert 0.0 == 1e-16 ± 1.0e-30
+E     
+E     comparison failed
+E     Obtained: 0.0
+E     Expected: 1e-16 ± 1.0e-30
+___________________ test_cofactor_small_nonzero_minor[1e-13] ___________________
+tests/test_review_regressions.py:92: in test_cofactor_small_nonzero_minor
+    np.testing.assert_allclose(c.cofactor_matrix(np.array(M, dtype=float)), expected, rtol=1e-14, atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-14, atol=0
+E   
+E   Mismatched elements: 2 / 9 (22.2%)
+E   Max absolute difference among violations: 1.e-13
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[ 0., -0.,  0.],
+E          [-0.,  0., -0.],
+E          [ 0., -0.,  1.]])
+E    DESIRED: array([[1.e-13, 0.e+00, 0.e+00],
+E          [0.e+00, 1.e-13, 0.e+00],
+E          [0.e+00, 0.e+00, 1.e+00]])
+___________________ test_cofactor_small_nonzero_minor[1e-16] ___________________
+tests/test_review_regressions.py:92: in test_cofactor_small_nonzero_minor
+    np.testing.assert_allclose(c.cofactor_matrix(np.array(M, dtype=float)), expected, rtol=1e-14, atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-14, atol=0
+E   
+E   Mismatched elements: 2 / 9 (22.2%)
+E   Max absolute difference among violations: 1.e-16
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[ 0., -0.,  0.],
+E          [-0.,  0., -0.],
+E          [ 0., -0.,  1.]])
+E    DESIRED: array([[1.e-16, 0.e+00, 0.e+00],
+E          [0.e+00, 1.e-16, 0.e+00],
+E          [0.e+00, 0.e+00, 1.e+00]])
+=============================== warnings summary ===============================
+tests/test_review_regressions.py::test_norm_avoids_square_underflow_overflow[1e+200]
+tests/test_review_regressions.py::test_error_vs_delta_linear_scaled[1e+200]
+  /mnt/data/ch3_repair_work/candidate/chapters/ch3_matrix_calculus/src/ch3calc/analysis_tools.py:15: RuntimeWarning: overflow encountered in square
+    return float(np.sqrt(np.sum(np.asarray(v, dtype=np.float64) ** 2)))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_review_regressions.py::test_jacobian_shared_callback_buffer[x0] - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 4 / 4 (100%)
+Max absolute difference among violations: 2.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0., 0.],
+       [0., 0.]])
+ DESIRED: array([[2., 2.],
+       [1., 1.]])
+FAILED tests/test_review_regressions.py::test_jacobian_shared_callback_buffer[x1] - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 3 / 4 (75%)
+Max absolute difference among violations: 4.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0., 0.],
+       [0., 0.]])
+ DESIRED: array([[-4.,  0.],
+       [ 1., -2.]])
+FAILED tests/test_review_regressions.py::test_jacobian_shared_callback_buffer[x2] - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 1 / 4 (25%)
+Max absolute difference among violations: 1.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0., 0.],
+       [0., 0.]])
+ DESIRED: array([[0., 0.],
+       [1., 0.]])
+FAILED tests/test_review_regressions.py::test_jacobian_shared_callback_buffer[x3] - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 4 / 4 (100%)
+Max absolute difference among violations: 2.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0., 0.],
+       [0., 0.]])
+ DESIRED: array([[ 2., -1.],
+       [ 1.,  1.]])
+FAILED tests/test_review_regressions.py::test_jacobian_shared_callback_buffer[x4] - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 4 / 4 (100%)
+Max absolute difference among violations: 3.65351312
+Max relative difference among violations: 1.
+ ACTUAL: array([[0., 0.],
+       [0., 0.]])
+ DESIRED: array([[ 3.653513, -3.078332],
+       [ 1.      ,  1.826757]])
+FAILED tests/test_review_regressions.py::test_example_contract[wrong_shape-hess_f1-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[wrong_shape-grad_g2b-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[wrong_shape-f5-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[wrong_shape-grad_f5-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[wrong_shape-hess_f5-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-f1-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-grad_f1-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-hess_f1-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-f2a-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-grad_f2a-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-g2a-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-grad_g2a-3] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-f2b-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-grad_f2b-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-g2b-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-grad_g2b-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-f5-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-grad_f5-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_example_contract[nonfinite-hess_f5-2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[delta0-numerical_gradient] - TypeError: '<=' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[delta0-numerical_hessian] - TypeError: '<=' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[delta0-numerical_jacobian] - TypeError: '<=' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[bad-numerical_gradient] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[bad-numerical_hessian] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[bad-numerical_jacobian] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[(1+2j)-numerical_gradient] - TypeError: '<=' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[(1+2j)-numerical_hessian] - TypeError: '<=' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_delta_must_be_real_scalar[(1+2j)-numerical_jacobian] - TypeError: '<=' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[lam0-ridge_loss] - TypeError: '<' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[lam0-ridge_grad] - TypeError: '<' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[lam0-ridge_hessian] - TypeError: '<' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[lam0-ridge_solve] - TypeError: '<' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[bad-ridge_loss] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[bad-ridge_grad] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[bad-ridge_hessian] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[bad-ridge_solve] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_loss] - TypeError: '<' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_grad] - TypeError: '<' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_hessian] - TypeError: '<' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_ridge_lambda_must_be_real_scalar[(1+2j)-ridge_solve] - TypeError: '<' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_pd_tol_must_be_real_scalar[tol0] - TypeError: '<' not supported between instances of 'list' and 'int'
+FAILED tests/test_review_regressions.py::test_pd_tol_must_be_real_scalar[bad] - TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED tests/test_review_regressions.py::test_pd_tol_must_be_real_scalar[(1+2j)] - TypeError: '<' not supported between instances of 'complex' and 'int'
+FAILED tests/test_review_regressions.py::test_norm_avoids_square_underflow_overflow[1e-200] - assert 0.0 == 5e-200 ± 5.0e-214
+  
+  comparison failed
+  Obtained: 0.0
+  Expected: 5e-200 ± 5.0e-214
+FAILED tests/test_review_regressions.py::test_norm_avoids_square_underflow_overflow[1e+200] - assert inf == 4.99999999999...200 ± 5.0e+186
+  
+  comparison failed
+  Obtained: inf
+  Expected: 4.9999999999999995e+200 ± 5.0e+186
+FAILED tests/test_review_regressions.py::test_error_vs_delta_linear_scaled[1e-200] - ValueError: gradient đúng bằng 0, không tính được sai số tương đối
+FAILED tests/test_review_regressions.py::test_det_small_nonzero_minor[1e-13] - assert 0.0 == 1e-13 ± 1.0e-27
+  
+  comparison failed
+  Obtained: 0.0
+  Expected: 1e-13 ± 1.0e-27
+FAILED tests/test_review_regressions.py::test_det_small_nonzero_minor[1e-16] - assert 0.0 == 1e-16 ± 1.0e-30
+  
+  comparison failed
+  Obtained: 0.0
+  Expected: 1e-16 ± 1.0e-30
+FAILED tests/test_review_regressions.py::test_cofactor_small_nonzero_minor[1e-13] - AssertionError: 
+Not equal to tolerance rtol=1e-14, atol=0
+
+Mismatched elements: 2 / 9 (22.2%)
+Max absolute difference among violations: 1.e-13
+Max relative difference among violations: 1.
+ ACTUAL: array([[ 0., -0.,  0.],
+       [-0.,  0., -0.],
+       [ 0., -0.,  1.]])
+ DESIRED: array([[1.e-13, 0.e+00, 0.e+00],
+       [0.e+00, 1.e-13, 0.e+00],
+       [0.e+00, 0.e+00, 1.e+00]])
+FAILED tests/test_review_regressions.py::test_cofactor_small_nonzero_minor[1e-16] - AssertionError: 
+Not equal to tolerance rtol=1e-14, atol=0
+
+Mismatched elements: 2 / 9 (22.2%)
+Max absolute difference among violations: 1.e-16
+Max relative difference among violations: 1.
+ ACTUAL: array([[ 0., -0.,  0.],
+       [-0.,  0., -0.],
+       [ 0., -0.,  1.]])
+ DESIRED: array([[1.e-16, 0.e+00, 0.e+00],
+       [0.e+00, 1.e-16, 0.e+00],
+       [0.e+00, 0.e+00, 1.e+00]])
+55 failed, 12 passed, 2 warnings in 0.76s

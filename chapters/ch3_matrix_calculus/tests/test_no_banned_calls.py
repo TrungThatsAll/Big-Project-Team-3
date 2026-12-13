@@ -7,7 +7,7 @@ import ast
 import pathlib
 
 SRC = pathlib.Path(__file__).resolve().parents[1] / "src"
-BANNED_MODULES = {"scipy", "sympy", "sklearn", "torch", "jax"}
+BANNED_MODULES = {"scipy", "sympy", "sklearn", "torch", "jax", "autograd"}
 BANNED_ATTR_CHAINS = {"np.linalg", "numpy.linalg", "np.gradient", "np.cov", "np.var", "np.mean", "np.std",
                       "numpy.gradient", "numpy.cov", "numpy.var", "numpy.mean", "numpy.std"}
 
@@ -77,3 +77,8 @@ def test_scanner_catches_alias_and_direct_import():
     assert violations('import numpy.linalg as la\nx = la.det(a)')
     assert violations('from numpy import polyfit\nx = polyfit(a,b,1)')
     assert not violations('import numpy as n\nx = n.sum(a)')
+
+
+def test_scanner_catches_autograd_from_team_rules():
+    assert violations('import autograd as ag\nx = ag.grad(f)(x)')
+    assert violations('from autograd import grad')
