@@ -38,3 +38,8 @@ Trước cập nhật, `python -m pytest -q` dừng khi thu thập vì 3 lỗi:
 - `evidence/team3_*.txt`: kết quả thực tế. Hash input ZIP được lưu trong `team3_input_hashes.txt` để xác định snapshot.
 - 5 bài chưa đổi công thức/đề so với bản cũ. Tolerance sai phân có giới hạn; không đảm bảo đúng mọi thang số hay ma trận kém điều kiện.
 - Không chỉnh sửa Ch1, Ch2, Ch5, Ch6, flow hoặc mathml.py. Chưa commit/push bản cập nhật và chưa kiểm tra live repo. Không tự merge trước khi nhóm chấp nhận.
+
+
+## 13/12/2026 – Đối chiếu requirements và Chương 4
+
+Đọc snapshot mới cùng ZIP Ch5, `requirements.txt`, RULES, README/spec/prompt log và mã/test Ch4. Tham khảo cách Ch4 có chương trình chạy ví dụ và log kết quả; bổ sung demo 5 bài (`scripts/run_examples_ch3.py`) và `TEST_RESULT.md` cho Ch3, không thêm bài xác suất vào Ch3. NumPy/SciPy/SymPy/Matplotlib/pytest đã có; `scikit-learn>=1.4` được đề xuất bổ sung cho Oracle Ch4. Python 3.10+ theo Flow, khuyến nghị 3.13.x đã kiểm thử. Không pin cứng môi trường của mọi thành viên. Ch3 299 pass; repo trừ Ch4/pilot 542 pass, Ch4 riêng 31 pass, pilot riêng 7 pass. Lệnh gốc vẫn 5 lỗi thu thập Ch4/pilot. Giữ nguyên mã toán học, API và tests. Xem TEST_RESULT.md và evidence/requirements_*.txt. Không tự xác nhận Cổng 2 hoặc nghiệm thu toàn repo.

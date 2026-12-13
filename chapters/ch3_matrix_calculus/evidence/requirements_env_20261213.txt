@@ -1,0 +1,9 @@
+Python 3.13.5
+numpy==2.3.5
+scipy==1.17.0
+sympy==1.14.0
+matplotlib==3.10.8
+pytest==9.0.2
+scikit-learn==1.8.0
+
+Các phiên bản thực sự dùng trong phiên rà soát Linux. Không phải danh sách pin bắt buộc cho nhóm; chưa chạy lại trong môi trường Python 3.10 sạch.

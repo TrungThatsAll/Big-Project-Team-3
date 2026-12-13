@@ -17,3 +17,8 @@
 | 11 | Git commit theo bước nhỏ | Bản cũ đã nộp theo xác nhận người dùng; bản cập nhật chưa push. Không dựng lịch sử giả. |
 
 **Tích hợp:** 479 test pass khi loại pilot, 7 pilot pass khi chạy riêng đúng module. `pytest` toàn repo vẫn lỗi pilot từ snapshot gốc. Không sửa phần nhóm ngoài Chương 3. Chưa được coi là đủ điều kiện hợp nhất chính thức nếu nhóm chưa giải quyết lỗi pilot và các cổng còn thiếu.
+
+
+## 13/12/2026 – Đối chiếu requirements và Chương 4
+
+Đọc snapshot mới cùng ZIP Ch5, `requirements.txt`, RULES, README/spec/prompt log và mã/test Ch4. Tham khảo cách Ch4 có chương trình chạy ví dụ và log kết quả; bổ sung demo 5 bài (`scripts/run_examples_ch3.py`) và `TEST_RESULT.md` cho Ch3, không thêm bài xác suất vào Ch3. NumPy/SciPy/SymPy/Matplotlib/pytest đã có; `scikit-learn>=1.4` được đề xuất bổ sung cho Oracle Ch4. Python 3.10+ theo Flow, khuyến nghị 3.13.x đã kiểm thử. Không pin cứng môi trường của mọi thành viên. Ch3 299 pass; repo trừ Ch4/pilot 542 pass, Ch4 riêng 31 pass, pilot riêng 7 pass. Lệnh gốc vẫn 5 lỗi thu thập Ch4/pilot. Giữ nguyên mã toán học, API và tests. Xem TEST_RESULT.md và evidence/requirements_*.txt. Không tự xác nhận Cổng 2 hoặc nghiệm thu toàn repo.

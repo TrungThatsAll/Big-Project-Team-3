@@ -4,3 +4,6 @@ scipy>=1.10
 sympy>=1.12
 matplotlib>=3.8
 pytest>=8.0
+
+# Oracle CategoricalNB for Chapter 4 (tests only)
+scikit-learn>=1.4
