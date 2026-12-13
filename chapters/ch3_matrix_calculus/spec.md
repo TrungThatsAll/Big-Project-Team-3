@@ -31,7 +31,7 @@ NumPy cơ bản được dùng trong mã; SymPy/SciPy và các hàm NumPy bị c
 | `taylor1(f, grad, x0)`, `taylor2(f, grad, hess, x0)` | Trả callable xấp xỉ Taylor bậc 1, 2 |
 
 Công thức: ∂f/∂xᵢ ≈ [f(x+δeᵢ) − f(x−δeᵢ)]/(2δ) (sai số O(δ²)); sai phân tiến [f(x+δeᵢ) − f(x)]/δ (sai số O(δ)).
-Biên: n=1; x chứa 0; f trả về `int`; `delta<=0`; `x` không phải mảng 1 chiều.
+Biên: n=1; x chứa 0; f trả về `int`; `delta<=0`; `x` rỗng hoặc vô hướng; riêng Jacobian/Hessian yêu cầu mảng 1 chiều.
 
 ---
 
@@ -162,6 +162,26 @@ Bản spec này đã có **mã + test** (161 test chương pass ngày 10/12/2026
 ## 4. Bổ sung hợp đồng kiểm chứng (10/12/2026)
 - Dữ liệu số thực, không rỗng, hữu hạn; dữ liệu hoặc output callback sai kiểu/shape/NaN/Inf bị từ chối bằng ValueError. Jacobian yêu cầu vector đầu ra có shape cố định (m,), kể cả m=1.
 - Taylor kiểm tra shape trước khi trừ để không broadcasting; lưu bản sao gradient/Hessian ở tâm.
-- Khử Gauss dùng ngưỡng pivot tương đối 1e-12 so với max |A|; rất gần suy biến vẫn có thể bị coi là suy biến. Kiểm tra SPD dùng Sylvester trên H đã chuẩn hóa, ngưỡng định thức con mặc định 1e-10, đối xứng atol=1e-9 trên H chuẩn hóa. Đây là quyết định số học thực dụng, không phải chứng minh mọi ma trận SPD trong mọi thang/điều kiện.
+- Bộ giải hệ `solve_gauss` dùng ngưỡng pivot tương đối 1e-12 so với max |A|; rất gần suy biến vẫn có thể bị coi là suy biến. Từ bản rà soát 13/12/2026, `det_gauss` chỉ trả 0 khi pivot tính được bằng 0, không dùng ngưỡng của bộ giải hệ để làm mất định thức nhỏ khác 0; vẫn chịu sai số dấu phẩy động. Kiểm tra SPD dùng Sylvester trên H đã chuẩn hóa, ngưỡng định thức con mặc định 1e-10, đối xứng atol=1e-9 trên H chuẩn hóa. Đây là quyết định số học thực dụng, không phải chứng minh mọi ma trận SPD trong mọi thang/điều kiện.
 - Bậc hội tụ dùng công thức slope bình phương tối thiểu tự cài trên log10, không gọi polyfit trong src.
 - API gốc giữ nguyên; chưa có mathml.py của repo nên chưa xác nhận tương thích liên chương.
+
+
+## 5. Hợp đồng hồi quy bổ sung – 13/12/2026
+
+- `delta`, `lam`, `tol` phải là vô hướng thực hữu hạn, không phải vector một phần tử; delta > 0, lam và tol ≥ 0. Sai kiểu, shape hoặc miền → `ValueError`.
+- `numerical_jacobian`: f có thể trả lại cùng một buffer ở nhiều lần gọi. Phải lưu f(x+δ) trước khi gọi f(x−δ); oracle cho f=(x²+y,xy) là [[2x,y],[1,x]]. Không đổi layout n×m.
+- Các hàm ví dụ `examples.py` có input là vector 2 hoặc 3 chiều cố định, thực, hữu hạn. Hàm gradient/hessian hằng cũng kiểm input. Trả float hoặc float64 theo shape đặc tả.
+- `det_gauss` và `solve_gauss` khác nhau về ngưỡng: với A=diag(1,s), s=10⁻¹³, det=s (không làm tròn thành 0); bộ giải vẫn được phép từ chối ma trận kém điều kiện theo hợp đồng cũ. Với X=diag(1,1,s), gradient det là diag(s,s,1), oracle SymPy cofactor số hữu tỉ.
+- Chuẩn Euclid dùng scale=max |v|, nếu scale=0 trả 0, ngược lại scale·sqrt(Σ(v_i/scale)²). Oracle math.hypot với v=(3s,4s), s=10⁻²⁰⁰ và 10²⁰⁰. Công thức giảm underflow/overflow trung gian khi kết quả còn biểu diễn được.
+- `ridge_loss` và `ridge_grad` bắt buộc có w đúng shape; w=None chỉ dành cho helper nội bộ khi giải hệ. Không đổi công thức ridge.
+- Giới hạn: tính toán float64 không bảo đảm cho mọi số cực đoan hoặc ma trận kém điều kiện; SPD giữ ngưỡng Sylvester thực dụng đã mô tả. Chưa xác nhận các hợp đồng này tương thích với `mathml.py` và Flow mới của Trung.
+
+
+## Cập nhật hợp đồng theo Flow và mathml.py thực tế (13/12/2026)
+- Đã đọc snapshot nhóm; các ghi chú thiếu file trước đây là lịch sử. Không đổi 5 bài hoặc API công khai. Mathml.py gốc hiện là các API tối ưu, không định nghĩa gradient/Jacobian Ch3; giữ quy ước n×m trong spec (cần xác nhận từ Trung).
+- `finite_array(value,name)` phải trả bản sao np.float64 độc lập; oracle so mảng gốc trước/sau khi thay đổi đầu ra. Các hàm dùng chung helper này.
+- Chuẩn NumPy docstring: Parameters, Returns, Raises, Complexity; có annotation. Scanner cấm autograd theo RULES.
+- Tích hợp: H=2(XᵀX+λI), rhs=−∇L(0)/2; nghiệm Ch1 giải (H/2)w=rhs, so NumPy; hàm kiểm lồi mathml cho H xác định dương thông thường. Chiếu đa giác: f=||x−a||²/2, ∇f=x−a, H=I. So vị trí chiếu với tính tay trên hình vuông.
+- Dung sai: solve_gauss dùng 1e-12 tương đối; det không bỏ pivot khác 0 để giữ đạo hàm cofactor. Ngoại lệ cần nhóm duyệt theo checklist. Các ca Hessian cũ có dung sai riêng vì sai phân bậc hai; xem CHECKLIST_CH3.md.
+- Kiểm thử repo: tên test_ch3_numerical.py duy nhất, log Windows UTF-8. Pilot lỗi import ngoài phạm vi Ch3; xem FLOW_EXECUTION.md.

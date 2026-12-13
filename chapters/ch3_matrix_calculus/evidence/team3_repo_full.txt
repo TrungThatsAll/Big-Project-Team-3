@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting flow/pivot/tests/test_pilot.py ________________
+ImportError while importing test module '/tmp/team3audit/Big-Project-Team-3-main/flow/pivot/tests/test_pilot.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flow/pivot/tests/test_pilot.py:6: in <module>
+    from mathml import matrix_multiply
+E   ImportError: cannot import name 'matrix_multiply' from 'mathml' (/tmp/team3audit/Big-Project-Team-3-main/mathml.py)
+=========================== short test summary info ============================
+ERROR flow/pivot/tests/test_pilot.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.61s
