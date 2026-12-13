@@ -8,7 +8,7 @@ Từ thư mục repo nhóm:
 ```powershell
 cd chapters\ch1_linear_algebra
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r ..\..\requirements.txt
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe run_examples.py
 .\.venv\Scripts\python.exe benchmark_ch1.py
@@ -36,4 +36,4 @@ Bản này đã qua kiểm thử cục bộ, chưa phải xác nhận Gate 2. Ng
 - `results/baseline_original.txt`, `regression_before_fix.txt`, `regression_after_fix.txt`: đầu ra kiểm thử đã lưu của vòng sửa trước, phân biệt với lần chạy V2.
 - `PROMPT_LOG.md`: thêm các prompt thực tế phiên V2, không thay thế log phiên đầu nếu chưa có bằng chứng.
 
-Không đổi cấu trúc sang Chapter 3; giữ `src/ch1.py`, `tests/`, `results/`, các script và tên requirements như bản trước.
+Không đổi cấu trúc sang Chapter 3; giữ `src/ch1.py`, `tests/`, `results/`, các script như bản trước. Requirements gộp chung ở `requirements.txt` tại gốc repo.

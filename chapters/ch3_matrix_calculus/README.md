@@ -20,7 +20,7 @@ python chapters/ch3_matrix_calculus/scripts/make_figures.py   # sinh figures/*.p
 ## Chạy độc lập (không cần đổi pytest.ini của nhóm)
 Từ thư mục `ch3_matrix_calculus`:
 ```bash
-python -m pip install -r requirements-ch3.txt
+python -m pip install -r ../../requirements.txt
 python -m pytest tests -v
 python scripts/make_figures.py
 ```
